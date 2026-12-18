@@ -22,12 +22,12 @@ jobs:
         with:
           repository: dotcom-dotcom/big-world-3
           ref: main
-          path: /tmp/big-world-3
+          path: big-world-3
       - name: Restore missing artwork without overwriting existing files
         shell: bash
         run: |
           mkdir -p public/art/cards
-          cp -an /tmp/big-world-3/public/art/cards/. public/art/cards/
+          cp -an big-world-3/public/art/cards/. public/art/cards/
           git add public/art/cards
           if git diff --cached --quiet; then
             echo "No missing artwork files to restore."
