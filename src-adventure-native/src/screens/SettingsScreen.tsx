@@ -34,6 +34,24 @@ export function SettingsScreen({
       />
 
       <div className="settings-grid">
+        <div className="fantasy-panel realm-settings">
+          <h2>{t('Animated background')}</h2>
+          <p>{t('Choose a landscape for the game')}</p>
+          <div className="realm-options">
+            {([
+              ['mountains', 'Mountains and river', '/realm-landscape.svg'],
+              ['forest', 'Forest', '/realm-forest.svg'],
+              ['ocean', 'Ocean', '/realm-ocean.svg'],
+              ['off', 'No landscape', ''],
+            ] as const).map(([id, label, image]) => (
+              <button type="button" key={id} className={'realm-option ' + (settings.background === id ? 'is-selected' : '')}
+                aria-pressed={settings.background === id} onClick={() => onChange({ ...settings, background: id })}>
+                <span className="realm-preview" style={image ? { backgroundImage: 'url(' + image + ')' } : undefined} />
+                <strong>{t(label)}</strong>{settings.background === id && <span className="realm-check" aria-hidden="true">✓</span>}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="fantasy-panel setting-row">
           <div><strong>{t('Language')}</strong><div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{t('Apply language across the game')}</div></div>
           <div className="settings-language-choice">
