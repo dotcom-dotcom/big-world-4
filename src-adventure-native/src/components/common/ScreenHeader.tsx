@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n.tsx';
 import type { ReactElement } from 'react';
 
 interface ScreenHeaderProps {
@@ -13,6 +14,7 @@ export function ScreenHeader({
   onBack,
   rightSlot,
 }: ScreenHeaderProps): ReactElement {
+  const { t } = useI18n();
   return (
     <header className="screen-header">
       <div className="screen-header-left">
@@ -21,7 +23,7 @@ export function ScreenHeader({
           className="fantasy-btn fantasy-btn--ghost"
           onClick={onBack}
         >
-          ← Menu
+          {t('← Menu')}
         </button>
         <div>
           <h1 className="screen-title">{title}</h1>
