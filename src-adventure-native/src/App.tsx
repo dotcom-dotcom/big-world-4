@@ -52,7 +52,7 @@ function AppContent(): ReactElement {
   }, [activeScreen]);
 
   return (
-    <div data-realm={settings.background} data-still={settings.reducedMotion ? 'true' : 'false'} className={`app-shell ${activeScreen === 'menu' ? 'home-atmosphere' : ''}`}>
+    <div className={`app-shell ${activeScreen === 'menu' ? 'home-atmosphere' : ''}`}>
       <div className="app-language-switcher" role="group" aria-label="Language / Ngôn ngữ">
         <span>LANG</span>
         <button type="button" className={language === "vi" ? "is-active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}>VI</button>
