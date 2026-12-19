@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n.tsx';
 import type { ReactElement } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
 import { CardArtwork } from '../cards/CardArtwork.tsx';
@@ -25,12 +26,12 @@ const STATUS_LABEL: Record<string, string> = {
 
 function Statuses({ who }: { who: CombatantState }): ReactElement {
   const entries = Object.entries(who.statuses).filter(([, value]) => value !== undefined);
-  if (entries.length === 0) return <div className="adv-statuses adv-statuses--empty">No status effects</div>;
+  if (entries.length === 0) return <div className="adv-statuses adv-statuses--empty">{t('No status effects')}</div>;
   return (
     <div className="adv-statuses">
       {entries.map(([name, value]) => (
         <span key={name} className="adv-chip" title={`${name}: ${value?.stacks}${value?.durationTurns ? `, ${value.durationTurns} turn(s) left` : ''}`}>
-          {STATUS_LABEL[name] ?? name} {value?.stacks}{value?.durationTurns ? ` · ${value.durationTurns}t` : ''}
+          {t(STATUS_LABEL[name] ?? name)} {value?.stacks}{value?.durationTurns ? ` · ${value.durationTurns}t` : ''}
         </span>
       ))}
     </div>
@@ -47,6 +48,7 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
 }
 
 export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onLeave }: BattleViewProps): ReactElement {
+  const { t } = useI18n();
   const intent = getCurrentEnemyIntent(battle, enemy);
   const attackTotal = intent.effects.reduce((sum, effect) => sum + (effect.kind === 'damage' ? effect.amount * effect.hits : 0), 0);
   const over = battle.result !== undefined;
@@ -59,7 +61,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 Block {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
         {!over && (
           <div className={`adv-intent adv-intent--${intent.kind}`}>
-            <strong>Next:</strong> {intent.label}{attackTotal > 0 ? ` (${attackTotal} damage)` : ''}
+            <strong>{t('Next:')}</strong> {intent.label}{attackTotal > 0 ? ` (${attackTotal} damage)`.replace('damage', t('damage')) : ''}
           </div>
         )}
       </section>
@@ -71,18 +73,18 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
       <section className="fantasy-panel adv-player">
         <div className="adv-row adv-row--space">
-          <strong>You · Turn {battle.turn}</strong>
-          <span className="adv-energy" title="Energy">{Array.from({ length: Math.max(3, battle.energy.energy) }, (_, i) => (
+          <strong>{t('You')} · {t('Turn')} {battle.turn}</strong>
+          <span className="adv-energy" title={t('Energy')}>{Array.from({ length: Math.max(3, battle.energy.energy) }, (_, i) => (
             <i key={i} className={i < battle.energy.energy ? 'adv-energy__dot adv-energy__dot--full' : 'adv-energy__dot'} />
           ))} <b>{battle.energy.energy}</b></span>
         </div>
         <Bar value={battle.player.hp} max={battle.player.maxHp} kind="player" />
         <div className="adv-row">{battle.player.block > 0 && <span className="adv-chip adv-chip--block">🛡 Block {battle.player.block}</span>}<Statuses who={battle.player} /></div>
-        <div className="adv-piles">Draw {battle.drawPile.length} · Discard {battle.discardPile.length}</div>
-        {battle.playerActionSkipped && !over && <div className="adv-notice">You are Stunned and cannot play cards this turn.</div>}
+        <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
+        {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
 
-      <section className="adv-hand" aria-label="Your hand">
+      <section className="adv-hand" aria-label={t("Your hand")}>
         {battle.hand.map((id, index) => {
           const card = cardDefinitionsV1.find((item) => item.id === id);
           if (!card) return null;
@@ -93,21 +95,21 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
               <span className="adv-card__cost">{card.energyCost}</span>
               <span className="adv-card__art"><CardArtwork cardId={card.id} cardName={card.name} /></span>
               <span className="adv-card__name">{card.name}</span>
-              <span className="adv-card__type">{card.cardType}</span>
-              <span className="adv-card__text">{card.effectText}</span>
+              <span className="adv-card__type">{t(card.cardType)}</span>
+              <span className="adv-card__text">{t(card.effectText)}</span>
             </button>
           );
         })}
       </section>
 
-      {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" onClick={onEndTurn}>End Turn</button></div>}
+      {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" onClick={onEndTurn}>{t("End Turn")}</button></div>}
 
       {over && (
         <div className="adv-overlay" role="dialog" aria-modal="true">
           <div className="fantasy-panel fantasy-panel--gold adv-overlay__box">
-            <h2>{battle.result === 'victory' ? 'Victory!' : 'Defeated'}</h2>
-            <p>{battle.result === 'victory' ? `${enemy.name} falls. You have ${battle.player.hp} HP left.` : 'Your journey ends here.'}</p>
-            <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={onLeave}>Continue</button>
+            <h2>{battle.result === 'victory' ? t('Victory!') : t('Defeated')}</h2>
+            <p>{battle.result === 'victory' ? `${enemy.name} ${t('falls. You have')} ${battle.player.hp} HP ${t('left.')}` : t('Your journey ends here.')}</p>
+            <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={onLeave}>{t("Continue")}</button>
           </div>
         </div>
       )}
