@@ -3,6 +3,12 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Animated background": "Nền động",
+  "Choose a landscape for the game": "Chọn phong cảnh cho trò chơi",
+  "Mountains and river": "Núi và sông",
+  "Forest": "Rừng xanh",
+  "Ocean": "Biển",
+  "No landscape": "Tắt phong cảnh",
   "Journey guide": "Hướng dẫn hành trình",
   "Start adventure": "Bắt đầu phiêu lưu",
   "Start an adventure, collect rewards, then refine your deck before entering the arena.": "Bắt đầu phiêu lưu, thu thập phần thưởng rồi tinh chỉnh bộ bài trước khi vào đấu trường.",
