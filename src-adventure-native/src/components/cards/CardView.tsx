@@ -1,4 +1,3 @@
-import { CardFrameOrnaments } from "./CardFrameOrnaments.tsx";
 import type { ReactElement } from 'react';
 import { RARITY_LABELS } from '../../engine/cardRules.ts';
 import type { OwnedCard } from '../../types/card.ts';
@@ -29,7 +28,6 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
       >
         {card.energyCost}
       </span>
-      <CardFrameOrnaments />
         <div className="card-inner-bezel">
         <div className="card-top-bar">
           <span className="card-element-pill" data-element={card.element}>
