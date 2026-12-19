@@ -99,8 +99,8 @@ export function ShopScreen({ onBack }: ShopScreenProps): ReactElement {
       </section>
 
       <nav className="shop-main-tabs" aria-label={t("Shop sections")}>
-        <button type="button" className={mainTab === 'shop' ? 'shop-main-tab is-active' : 'shop-main-tab'} onClick={() => setMainTab('shop')}>🏪 {t("Cửa hàng")}</button>
-        <button type="button" className={mainTab === 'recruitment' ? 'shop-main-tab is-active' : 'shop-main-tab'} onClick={() => setMainTab('recruitment')}>✦ {t("Khu chiêu mộ")}</button>
+        <button type="button" className={mainTab === 'shop' ? 'shop-main-tab is-active' : 'shop-main-tab'} onClick={() => setMainTab('shop')}>🏪 {t("Shop")}</button>
+        <button type="button" className={mainTab === 'recruitment' ? 'shop-main-tab is-active' : 'shop-main-tab'} onClick={() => setMainTab('recruitment')}>✦ {t("Recruitment")}</button>
       </nav>
 
       {notice && <div className={`shop-notice ${notice.success ? 'shop-notice--success' : 'shop-notice--error'}`} role="status"><span>{notice.success ? '✓' : '!'}</span>{notice.message}<button type="button" aria-label={t("Dismiss message")} onClick={() => setNotice(null)}>×</button></div>}
