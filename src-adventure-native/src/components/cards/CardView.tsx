@@ -25,7 +25,7 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
     >
       <span
         className="card-energy-cost-badge"
-        title={`Energy Cost: ${card.energyCost}`}
+        title={`${t("Energy Cost")}: ${card.energyCost}`}
         aria-hidden="true"
       >
         {card.energyCost}
@@ -38,9 +38,9 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
           </span>
           <span
             className={`card-quantity-pill ${quantity === 0 ? 'card-quantity-pill--unowned' : ''}`}
-            title={quantity > 0 ? 'Owned copies' : 'Not yet recruited'}
+            title={quantity > 0 ? t('Owned copies') : t('Not yet recruited')}
           >
-            {quantity > 0 ? `×${quantity}` : 'UNOWNED'}
+            {quantity > 0 ? `×${quantity}` : t('UNOWNED')}
           </span>
         </div>
 
