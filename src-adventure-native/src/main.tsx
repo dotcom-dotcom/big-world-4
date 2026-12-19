@@ -19,3 +19,5 @@ import './styles/visual-overhaul.css';
 
 import './styles/card-frame-refinement.css';
 import './styles/adventure.css';
+
+import './styles/card-atelier.css';
