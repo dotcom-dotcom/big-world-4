@@ -803,3 +803,16 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 @media(max-width:600px){.deck-art-grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}}
 
 .deck-art-cell{position:relative;min-width:0}.deck-art-cell>.deck-art-tile{width:100%}.deck-art-extra{position:absolute;bottom:5px;right:5px;border:1px solid #ffffffaa;border-radius:6px;background:#17334d;color:white;font-size:12px;font-weight:700;padding:3px 6px;cursor:pointer}.deck-art-extra:disabled{display:none}
+
+/* High contrast deck editor */
+#root .deck-builder-screen :is(.deck-panel-heading h2,.deck-panel-heading small,.deck-panel-heading p,.deck-overview-panel label,.deck-overview-panel p,.deck-overview-bottom span,.deck-empty-hint,.deck-empty-library h2,.deck-empty-library p,.deck-empty-library strong,.deck-catalogue-count,.deck-panel-heading b,.deck-notice,.deck-list-item b,.deck-list-item span) {
+ color:#102c40 !important; opacity:1 !important; text-shadow:none !important;
+}
+#root .deck-builder-screen .deck-list-item.active :is(b,span){color:#fff !important}
+#root .deck-builder-screen :is(.fantasy-input,.fantasy-select){color:#102c40 !important;background:#fff !important;opacity:1 !important}
+#root .deck-builder-screen .deck-art-tile{opacity:1 !important;isolation:isolate}
+#root .deck-builder-screen .deck-art-tile .card-art-stage{display:block;width:100%;height:100%;position:relative}
+#root .deck-builder-screen .deck-art-tile .card-art-stage :is(img,svg){display:block;width:100%;height:100%;object-fit:cover}
+#root .deck-builder-screen .deck-art-tile:disabled{opacity:.85 !important}
+#root .deck-builder-screen .deck-art-tick{z-index:3;color:#fff;background:#087744}
+#root .deck-builder-screen .deck-art-count{z-index:3}
