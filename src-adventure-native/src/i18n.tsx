@@ -3,6 +3,9 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Journey guide": "Hướng dẫn hành trình",
+  "Start adventure": "Bắt đầu phiêu lưu",
+  "Start an adventure, collect rewards, then refine your deck before entering the arena.": "Bắt đầu phiêu lưu, thu thập phần thưởng rồi tinh chỉnh bộ bài trước khi vào đấu trường.",
   "Settings": "Cài đặt",
   "Preferences are saved locally on this device": "Tùy chọn được lưu trên thiết bị này",
   "Restore Defaults": "Khôi phục mặc định",
