@@ -21,7 +21,7 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
       data-element={card.element}
       data-rarity={card.rarity}
       onClick={() => onInspect(item)}
-      aria-label={`${card.name}, ${card.element} ${card.rarity} ${card.cardType}, cost ${card.energyCost}. ${card.effectText}`}
+      aria-label={`${card.name}, ${t(card.element.charAt(0).toUpperCase()+card.element.slice(1))} ${t(RARITY_LABELS[card.rarity])} ${t(card.cardType.charAt(0).toUpperCase()+card.cardType.slice(1))}, ${t("cost")} ${card.energyCost}. ${t(card.effectText)}`}
     >
       <span
         className="card-energy-cost-badge"
