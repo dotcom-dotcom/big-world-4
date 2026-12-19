@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.tsx';
 import type { ReactElement } from 'react';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
 import { DEFAULT_SETTINGS } from '../engine/settingsStorage.ts';
@@ -14,11 +15,12 @@ export function SettingsScreen({
   onChange,
   onBack,
 }: SettingsScreenProps): ReactElement {
+  const { t, language, setLanguage } = useI18n();
   return (
     <section>
       <ScreenHeader
-        title="Settings"
-        subtitle="Preferences are saved locally on this device"
+        title={t('Settings')}
+        subtitle={t('Preferences are saved locally on this device')}
         onBack={onBack}
         rightSlot={
           <button
@@ -26,15 +28,22 @@ export function SettingsScreen({
             className="fantasy-btn fantasy-btn--ghost"
             onClick={() => onChange(DEFAULT_SETTINGS)}
           >
-            Restore Defaults
+            {t('Restore Defaults')}
           </button>
         }
       />
 
       <div className="settings-grid">
         <div className="fantasy-panel setting-row">
+          <div><strong>{t('Language')}</strong><div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{t('Apply language across the game')}</div></div>
+          <div className="settings-language-choice">
+            <button type="button" className={language === 'vi' ? 'fantasy-btn fantasy-btn--primary' : 'fantasy-btn fantasy-btn--ghost'} aria-pressed={language === 'vi'} onClick={() => setLanguage('vi')}>VI · Tiếng Việt</button>
+            <button type="button" className={language === 'en' ? 'fantasy-btn fantasy-btn--primary' : 'fantasy-btn fantasy-btn--ghost'} aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN · English</button>
+          </div>
+        </div>
+        <div className="fantasy-panel setting-row">
           <div>
-            <strong>Music Volume</strong>
+            <strong>{t('Music Volume')}</strong>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
               {settings.musicVolume}%
             </div>
@@ -47,13 +56,13 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, musicVolume: Number(e.target.value) })
             }
-            aria-label="Music Volume"
+            aria-label="{t('Music Volume')}"
           />
         </div>
 
         <div className="fantasy-panel setting-row">
           <div>
-            <strong>Sound Effects Volume</strong>
+            <strong>{t('Sound Effects Volume')}</strong>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
               {settings.sfxVolume}%
             </div>
@@ -66,15 +75,15 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, sfxVolume: Number(e.target.value) })
             }
-            aria-label="Sound Effects Volume"
+            aria-label="{t('Sound Effects Volume')}"
           />
         </div>
 
         <div className="fantasy-panel setting-row">
           <div>
-            <strong>Animation Speed</strong>
+            <strong>{t('Animation Speed')}</strong>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-              Choose combat & card transition pace
+              {t('Choose combat & card transition pace')}
             </div>
           </div>
           <select
@@ -86,18 +95,18 @@ export function SettingsScreen({
                 animationSpeed: e.target.value === 'fast' ? 'fast' : 'normal',
               })
             }
-            aria-label="Animation Speed"
+            aria-label="{t('Animation Speed')}"
           >
-            <option value="normal">Normal</option>
-            <option value="fast">Fast</option>
+            <option value="normal">{t('Normal')}</option>
+            <option value="fast">{t('Fast')}</option>
           </select>
         </div>
 
         <div className="fantasy-panel setting-row">
           <div>
-            <strong>Reduced Motion</strong>
+            <strong>{t('Reduced Motion')}</strong>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-              Minimize hover and transition effects
+              {t('Minimize hover and transition effects')}
             </div>
           </div>
           <input
@@ -106,15 +115,15 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, reducedMotion: e.target.checked })
             }
-            aria-label="Reduced Motion"
+            aria-label="{t('Reduced Motion')}"
           />
         </div>
 
         <div className="fantasy-panel setting-row">
           <div>
-            <strong>Keyboard Shortcuts</strong>
+            <strong>{t('Keyboard Shortcuts')}</strong>
             <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-              Show keybind hints on PC
+              {t('Show keybind hints on PC')}
             </div>
           </div>
           <input
@@ -123,7 +132,7 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, showKeyboardHints: e.target.checked })
             }
-            aria-label="Keyboard Shortcuts"
+            aria-label="{t('Keyboard Shortcuts')}"
           />
         </div>
       </div>
