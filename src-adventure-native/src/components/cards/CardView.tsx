@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n.tsx';
 import type { ReactElement } from 'react';
 import { RARITY_LABELS } from '../../engine/cardRules.ts';
 import type { OwnedCard } from '../../types/card.ts';
@@ -10,6 +11,7 @@ interface CardViewProps {
 }
 
 export function CardView({ item, onInspect }: CardViewProps): ReactElement {
+  const { t } = useI18n();
   const { card, quantity } = item;
 
   return (
@@ -32,7 +34,7 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
         <div className="card-top-bar">
           <span className="card-element-pill" data-element={card.element}>
             <ElementIcon element={card.element} size={13} />
-            <span>{card.element}</span>
+            <span>{t(card.element.charAt(0).toUpperCase() + card.element.slice(1))}</span>
           </span>
           <span
             className={`card-quantity-pill ${quantity === 0 ? 'card-quantity-pill--unowned' : ''}`}
@@ -48,20 +50,20 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
 
         <div className="card-title-row">
           <h3 className="card-name">{card.name}</h3>
-          <span className="card-type-tag">{card.cardType}</span>
+          <span className="card-type-tag">{t(card.cardType.charAt(0).toUpperCase() + card.cardType.slice(1))}</span>
         </div>
 
         <div className="card-effect-box">
-          <span className="card-skill-label">Card Effect</span>
-          <p className="card-skill-text">{card.effectText}</p>
+          <span className="card-skill-label">{t('Card Effect')}</span>
+          <p className="card-skill-text">{t(card.effectText)}</p>
         </div>
 
         <div className="card-bottom-row">
           <span className={`card-rarity-label rarity-${card.rarity}`}>
             <span className="card-rarity-dot" aria-hidden="true" />
-            {RARITY_LABELS[card.rarity]}
+            {t(RARITY_LABELS[card.rarity])}
           </span>
-          <span className="card-inspect-hint">Inspect card ↗</span>
+          <span className="card-inspect-hint"{t('Inspect card ↗')}</span>
         </div>
       </div>
     </button>
