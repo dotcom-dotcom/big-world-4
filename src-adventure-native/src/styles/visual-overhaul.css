@@ -476,3 +476,53 @@ button:focus-visible,input:focus-visible,select:focus-visible {
   .title-screen { animation: title-reveal .8s ease-out both; }
   @keyframes title-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 }
+
+/* Home: remove the enclosing frame, retain individual menu buttons. */
+.menu-screen .menu-nav-panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.menu-screen .menu-nav-panel::before,
+.menu-screen .menu-nav-panel::after { content: none; }
+
+/* A short portal-like wipe on entering the game. */
+.title-screen--entering {
+  pointer-events: none;
+  animation: none;
+}
+.title-screen--entering > * {
+  animation: title-exit .6s ease-in forwards;
+}
+.title-screen--entering::after {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: 1000;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #fff4c9 0%, #e6b960 13%, #45315c 37%, #090d20 68%);
+  animation: portal-close .65s ease-in-out both;
+}
+@keyframes title-exit {
+  to { opacity: 0; transform: scale(1.12); filter: blur(5px); }
+}
+@keyframes portal-close {
+  0% { opacity: 0; transform: scale(.15); }
+  65%, 100% { opacity: 1; transform: scale(1.5); }
+}
+.home-atmosphere .menu-screen,
+.app-shell:not(.home-atmosphere) > .starter-screen {
+  animation: game-arrive .55s ease-out both;
+}
+@keyframes game-arrive {
+  from { opacity: 0; filter: brightness(1.8); transform: scale(1.025); }
+  to { opacity: 1; filter: brightness(1); transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .title-screen--entering > *, .title-screen--entering::after,
+  .home-atmosphere .menu-screen, .app-shell:not(.home-atmosphere) > .starter-screen {
+    animation-duration: .01ms;
+  }
+}
