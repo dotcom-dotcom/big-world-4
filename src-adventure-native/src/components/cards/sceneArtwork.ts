@@ -67,3 +67,35 @@ export const SCENES: Record<string,string> = {
   "dark-void-reaper": "M235 360L255 100 270 95 250 365Z|M260 95Q370 50 445 160Q360 105 275 155Z|M205 325L270 340 265 355 200 340Z",
   "dark-grave-offering": "M100 340L155 255H355L415 340Z|M180 255L195 180H315L330 255Z|M215 180Q185 125 250 75Q240 135 280 125Q315 160 280 180Z"
 };
+
+const PALETTES: Record<string, [string,string,string]> = {
+ fire:["#210d19","#b83d24","#ffe19a"], water:["#06172b","#167b9e","#b8f6ff"],
+ nature:["#0b211a","#47894c","#e0f6a2"], lightning:["#14152d","#6659b8","#e0e8ff"],
+ earth:["#211713","#856044","#f0c88c"], light:["#292039","#bc913f","#fff2bd"],
+ dark:["#100d20","#65367f","#e2b3ff"]
+};
+// Each scene is independently composed; the shared code supplies only lighting and material.
+export function sceneArtwork(id: string): string | undefined {
+ const scene = SCENES[id]; if (!scene) return undefined;
+ const [dark,mid,light] = PALETTES[id.split("-")[0]];
+ const layers=scene.split("|");
+ const shapes=layers.map((d,i)=>{
+   const closed=/Z\\s*$/i.test(d);
+   return '<path d="'+d+'" fill="'+(closed?'url(#paint'+(i%3)+')':'none')+'" stroke="'+(i===0?mid:light)+'" stroke-width="'+(i===0?3:4)+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+(i===0?1:0.92)+'"/>';
+ }).join("");
+ // Subtle engraved hatching and drifting motes, not a substitute for the scene.
+ const seed=[...id].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const motes=Array.from({length:18},(_,i)=>{
+   const x=24+(seed*17+i*73)%464, y=28+(seed*11+i*47)%350;
+   return '<circle cx="'+x+'" cy="'+y+'" r="'+(1+i%3)+'" fill="'+light+'" opacity="'+(0.12+(i%4)*0.07)+'"/>';
+ }).join("");
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 420"><defs>'+
+ '<radialGradient id="sky" cx="52%" cy="39%" r="70%"><stop stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>'+
+ '<linearGradient id="paint0" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+light+'"/><stop offset=".36" stop-color="'+mid+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>'+
+ '<linearGradient id="paint1" x1="0" y1="1" x2="1" y2="0"><stop stop-color="'+dark+'"/><stop offset=".5" stop-color="'+mid+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient>'+
+ '<linearGradient id="paint2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+mid+'"/></linearGradient>'+
+ '</defs><rect width="512" height="420" fill="url(#sky)"/>'+
+ '<path d="M0 340Q90 305 175 330T340 325T512 315V420H0Z" fill="'+dark+'" opacity=".45"/>'+
+ motes+shapes+'</svg>';
+ return "data:image/svg+xml,"+encodeURIComponent(svg);
+}
