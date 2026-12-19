@@ -21,7 +21,7 @@ export function DeckBuilderScreen({items,onBack}:Props):ReactElement{
  const complete=Boolean(deck&&deck.cardIds.length>0&&deck.cardIds.length<=MAX_DECK_BUILDER_SIZE&&!errors.length);
  const persist=(s:DeckStore)=>{setStore(s);saveDeckStore(s);};
  const update=(fn:(d:SavedDeck)=>SavedDeck)=>{if(deck)persist({...store,decks:store.decks.map(d=>d.id===deck.id?fn(d):d)});};
- const create=()=>{const d=makeDeck(store.decks.length+1);persist({decks:[...store.decks,d],activeDeckId:d.id});setNotice(t('Deck created — choose cards from your collection.'));};
+ const create=()=>{const d={...makeDeck(store.decks.length+1),name:`${t('New Deck')} ${store.decks.length+1}`};persist({decks:[...store.decks,d],activeDeckId:d.id});setNotice(t('Deck created — choose cards from your collection.'));};
  const add=(item:OwnedCard)=>{if(!deck)return;if(!canAddCard(item.card.id,item.card.rarity,deck.cardIds,item.quantity)){setNotice(t('Deck size or copy limit reached.'));return;}update(d=>({...d,cardIds:[...d.cardIds,item.card.id],updatedAt:Date.now()}));setNotice(item.card.name+' '+t('added.'));};
  const remove=(id:string)=>{if(!deck)return;const index=deck.cardIds.lastIndexOf(id);update(d=>({...d,cardIds:d.cardIds.filter((_,i)=>i!==index),updatedAt:Date.now()}));};
  const total=items.reduce((n,i)=>n+i.quantity,0);
