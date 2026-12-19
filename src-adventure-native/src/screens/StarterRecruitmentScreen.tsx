@@ -39,7 +39,7 @@ export function StarterRecruitmentScreen({ progress, onOpenPack, onContinue }: P
               <span className="starter-pack__number">PACK 0{index + 1}</span>
               <span className="starter-pack__seal" aria-hidden="true"><span>✦</span></span>
               <strong>{pack.name}</strong><small>{pack.subtitle}</small>
-              <span className="starter-pack__action">{opened ? '{t("✓ OPENED · VIEW CARDS")}' : '{t("OPEN PACK · 3 CARDS")}'}</span>
+              <span className="starter-pack__action">{opened ? t("✓ OPENED · VIEW CARDS") : t("OPEN PACK · 3 CARDS")}</span>
             </button>
           );
         })}
