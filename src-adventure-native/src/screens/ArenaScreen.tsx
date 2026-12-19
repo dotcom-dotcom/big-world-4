@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.tsx';
 import { useEffect, useRef, useState } from 'react';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
 
@@ -12,6 +13,7 @@ async function request(path: string, token: string, body?: object, signal?: Abor
   return data;
 }
 export function ArenaScreen({onBack}:{onBack:()=>void}) {
+  const { t } = useI18n();
   const [room,setRoom] = useState<Room|null>(null);
   const [code,setCode] = useState('');
   const [busy,setBusy] = useState(false);
@@ -70,20 +72,20 @@ export function ArenaScreen({onBack}:{onBack:()=>void}) {
   const id=token.current.split('.')[0];
   const players=room?Object.entries(room.players):[];
   return <section className="adv-screen">
-    <ScreenHeader title="Online Arena" subtitle="Private multiplayer rooms" onBack={back}/>
+    <ScreenHeader title={t("Online Arena")} subtitle={t("Private multiplayer rooms")} onBack={back}/>
     <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
       {error && <p role="alert">{error}</p>}
       {!room ? <>
-        <h2>Multiplayer lobby</h2>
-        <button className="fantasy-btn fantasy-btn--primary" disabled={busy} onClick={()=>void action('/rooms',{})}>Create room</button>
-        <p><input aria-label="Room code" placeholder="Room code" value={code} maxLength={8} onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-F0-9]/g,''))}/></p>
-        <button className="fantasy-btn" disabled={busy||code.length!==8} onClick={()=>void action('/join',{room:code})}>Join room</button>
+        <h2>{t("Multiplayer lobby")}</h2>
+        <button className="fantasy-btn fantasy-btn--primary" disabled={busy} onClick={()=>void action('/rooms',{})}>{t("Create room")}</button>
+        <p><input aria-label={t("Room code")} placeholder={t("Room code")} value={code} maxLength={8} onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-F0-9]/g,''))}/></p>
+        <button className="fantasy-btn" disabled={busy||code.length!==8} onClick={()=>void action('/join',{room:code})}>{t("Join room")}</button>
       </> : <>
-        <h2>Room: {room.room}</h2><p>Share this code with your friend.</p>
-        {players.map(([pid,p])=><p key={pid}>{pid===id?'You':'Opponent'} {pid===room.host?' · Host':''} — {p.ready?'Ready':'Waiting'}</p>)}
-        <p>{room.status==='ready'?'Both players ready. Battle integration pending.':'Waiting for players / readiness…'}</p>
-        <button className="fantasy-btn fantasy-btn--primary" disabled={busy} onClick={()=>void action('/ready',{room:room.room,ready:!room.players[id]?.ready})}>{room.players[id]?.ready?'Not ready':'Ready'}</button>
-        <button className="fantasy-btn" disabled={busy} onClick={()=>void leave()}>Leave room</button>
+        <h2>Room: {room.room}</h2><p>{t("Share this code with your friend.")}</p>
+        {players.map(([pid,p])=><p key={pid}>{pid===id?t('You'):t('Opponent')} {pid===room.host?' · '+t('Host'):''} — {p.ready?'Ready':'Waiting'}</p>)}
+        <p>{room.status==='ready'?t('Both players ready. Battle integration pending.'):t('Waiting for players / readiness…')}</p>
+        <button className="fantasy-btn fantasy-btn--primary" disabled={busy} onClick={()=>void action('/ready',{room:room.room,ready:!room.players[id]?.ready})}>{room.players[id]?.ready?t('Not ready'):t('Ready')}</button>
+        <button className="fantasy-btn" disabled={busy} onClick={()=>void leave()}>{t("Leave room")}</button>
       </>}
     </div>
   </section>;
