@@ -97,3 +97,32 @@
 @media (max-width: 560px) {
   .card-frame.card-frame--action { --frame-width: 5px; }
 }
+
+/* Catalogue repair: let content determine height; never crop the lower frame. */
+.card-frame.card-frame--action:not(.card-frame--modal) {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+.card-frame--action:not(.card-frame--modal) .card-inner-bezel {
+  min-height: 0;
+  height: auto;
+  flex: 1 0 auto;
+  box-sizing: border-box;
+}
+.card-frame--action:not(.card-frame--modal) .card-effect-box {
+  flex: 1 0 auto;
+  min-height: 74px;
+  max-height: none;
+  overflow: visible;
+}
+.card-frame--action:not(.card-frame--modal) .card-skill-text {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+.card-frame--action:not(.card-frame--modal) .card-bottom-row {
+  flex-shrink: 0;
+}
