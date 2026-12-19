@@ -18,6 +18,7 @@ import { LanguageProvider, useI18n } from './i18n.tsx';
 
 function AppContent(): ReactElement {
   const { language, setLanguage } = useI18n();
+  const [started, setStarted] = useState(false);
   const [activeScreen, setActiveScreen] = useState<ScreenId>('menu');
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [starterProgress, setStarterProgress] = useState(() => loadStarterProgress());
@@ -42,13 +43,23 @@ function AppContent(): ReactElement {
   }, [activeScreen]);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${activeScreen === 'menu' ? 'home-atmosphere' : ''}`}>
       <div className="app-language-switcher" role="group" aria-label="Language / Ngôn ngữ">
         <span>LANG</span>
         <button type="button" className={language === "vi" ? "is-active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}>VI</button>
         <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
       </div>
-      {!starterProgress.completed ? (
+      {!started ? (
+        <main className="title-screen">
+          <div className="title-screen__sigil" aria-hidden="true">✧</div>
+          <p className="title-screen__eyebrow">{t('Cartoon Fantasy Card RPG')}</p>
+          <h1>LEGENDS OF THE<br />ETERNAL DECK</h1>
+          <p className="title-screen__tagline">{t('Master the seven primal elements')}</p>
+          <button className="title-screen__enter" type="button" onClick={() => setStarted(true)}>
+            {language === 'vi' ? 'BẮT ĐẦU' : 'ENTER GAME'} <span aria-hidden="true">→</span>
+          </button>
+        </main>
+      ) : !starterProgress.completed ? (
         <StarterRecruitmentScreen progress={starterProgress}
           onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
           onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
