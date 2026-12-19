@@ -73,7 +73,7 @@ function AppContent(): ReactElement {
           onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
           onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
       ) : <>
-        {activeScreen === 'menu' && <MainMenuScreen totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
+        {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
         {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'adventure' && (
           <AdventureScreen ownedQuantities={ownedQuantities} onBack={() => setActiveScreen('menu')} />
