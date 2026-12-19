@@ -19,6 +19,15 @@ import { LanguageProvider, useI18n } from './i18n.tsx';
 function AppContent(): ReactElement {
   const { language, setLanguage, t } = useI18n();
   const [started, setStarted] = useState(false);
+  const [entering, setEntering] = useState(false);
+  useEffect(() => {
+    if (!entering) return;
+    const timer = window.setTimeout(() => {
+      setStarted(true);
+      setEntering(false);
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [entering]);
   const [activeScreen, setActiveScreen] = useState<ScreenId>('menu');
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [starterProgress, setStarterProgress] = useState(() => loadStarterProgress());
@@ -50,12 +59,12 @@ function AppContent(): ReactElement {
         <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
       </div>
       {!started ? (
-        <main className="title-screen">
+        <main className={`title-screen ${entering ? 'title-screen--entering' : ''}`}>
           <div className="title-screen__sigil" aria-hidden="true">✧</div>
           <p className="title-screen__eyebrow">{t('Cartoon Fantasy Card RPG')}</p>
           <h1>LEGENDS OF THE<br />ETERNAL DECK</h1>
           <p className="title-screen__tagline">{t('Master the seven primal elements')}</p>
-          <button className="title-screen__enter" type="button" onClick={() => setStarted(true)}>
+          <button className="title-screen__enter" type="button" disabled={entering} onClick={() => setEntering(true)}>
             {language === 'vi' ? 'BẮT ĐẦU' : 'ENTER GAME'} <span aria-hidden="true">→</span>
           </button>
         </main>
