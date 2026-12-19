@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n.tsx';
 import type { ReactElement } from 'react';
 import type { AdventureMap } from '../../adventure/types.ts';
 import { NODE_ICON, NODE_LABEL } from './nodeInfo.ts';
@@ -13,6 +14,7 @@ const xOf = (map: AdventureMap, lane: number): number => ((lane + 0.5) / map.lan
 const yOf = (map: AdventureMap, floor: number): number => ((map.floors - floor + 0.5) / (map.floors + 1)) * 100;
 
 export function MapView({ map, available, visited, onChoose }: MapViewProps): ReactElement {
+  const { t } = useI18n();
   const nodes = Object.values(map.nodes);
   return (
     <div className="adv-map" style={{ height: `${(map.floors + 1) * 64}px` }}>
@@ -34,7 +36,7 @@ export function MapView({ map, available, visited, onChoose }: MapViewProps): Re
           <button key={node.id} type="button" disabled={!isAvailable}
             className={`adv-node adv-node--${node.type} adv-node--${state}`}
             style={{ left: `${xOf(map, node.lane)}%`, top: `${yOf(map, node.floor)}%` }}
-            title={`${NODE_LABEL[node.type]} (floor ${node.floor + 1})`} aria-label={`${NODE_LABEL[node.type]}, floor ${node.floor + 1}, ${state}`}
+            title={`${t(NODE_LABEL[node.type])} (floor ${node.floor + 1})`} aria-label={`${t(NODE_LABEL[node.type])}, ${t('Floor')} ${node.floor + 1}, ${t(state)}`}
             onClick={() => onChoose(node.id)}>
             <span aria-hidden="true">{NODE_ICON[node.type]}</span>
           </button>
