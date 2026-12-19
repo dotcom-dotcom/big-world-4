@@ -1,3 +1,4 @@
+import { useI18n } from '../../i18n.tsx';
 import { useEffect, type ReactElement } from 'react';
 import { RARITY_COPY_LIMITS, RARITY_LABELS } from '../../engine/cardRules.ts';
 import type { OwnedCard } from '../../types/card.ts';
@@ -10,6 +11,7 @@ interface CardDetailModalProps {
 }
 
 export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactElement | null {
+  const { t } = useI18n();
   useEffect(() => {
     if (!item) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -48,17 +50,17 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
               <div className="card-meta-line">
                 <span className="card-element-pill" data-element={card.element}>
                   <ElementIcon element={card.element} size={13} />
-                  <span>{card.element}</span>
+                  <span>{t(card.element.charAt(0).toUpperCase() + card.element.slice(1))}</span>
                 </span>
-                <span className="card-type-tag">{card.cardType}</span>
+                <span className="card-type-tag">{t(card.cardType.charAt(0).toUpperCase() + card.cardType.slice(1))}</span>
                 <span className={`card-rarity-label rarity-${card.rarity}`}>
                   <span className="card-rarity-dot" aria-hidden="true" />
-                  {RARITY_LABELS[card.rarity]}
+                  {t(RARITY_LABELS[card.rarity])}
                 </span>
               </div>
             </div>
             <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={onClose}>
-              Close
+              {t('Close')}
             </button>
           </div>
 
@@ -67,8 +69,8 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
           </div>
 
           <section className="card-detail-section" aria-labelledby="card-effect-heading">
-            <h3 id="card-effect-heading">Card Effect</h3>
-            <p className="card-skill-text">{card.effectText}</p>
+            <h3 id="card-effect-heading">{t('Card Effect')}</h3>
+            <p className="card-skill-text">{t(card.effectText)}</p>
           </section>
 
           <blockquote className="card-lore-quote">
