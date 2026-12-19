@@ -22,11 +22,11 @@ export function StarterRecruitmentScreen({ progress, onOpenPack, onContinue }: P
     <main className="starter-recruitment">
       <div className="starter-recruitment__glow" aria-hidden="true" />
       <header className="starter-recruitment__header">
-        <span className="starter-recruitment__eyebrow">THE FIRST GIFT OF THE ETERNAL REALMS</span>
+        <span className="starter-recruitment__eyebrow">{t('THE FIRST GIFT OF THE ETERNAL REALMS')}</span>
         <h1>{t("Your journey begins with nine cards")}</h1>
         <p>{t("Three sealed packs. Three cards in each. Open them to discover your first collection.")}</p>
         <div className="starter-recruitment__progress"><span style={{ width: `${openedCount / 3 * 100}%` }} /></div>
-        <small>{openedCount} OF 3 PACKS OPENED · {openedCount * 3}/9 CARDS REVEALED</small>
+        <small>{openedCount} {t('OF 3 PACKS OPENED')} · {openedCount * 3}/9 {t('CARDS REVEALED')}</small>
       </header>
       <section className="starter-pack-grid" aria-label={t("STARTER CARD PACKS")}>
         {STARTER_PACKS.map((pack, index) => {
@@ -36,9 +36,9 @@ export function StarterRecruitmentScreen({ progress, onOpenPack, onContinue }: P
             <button key={pack.id} type="button" className={`starter-pack starter-pack--${pack.id} ${opened ? 'is-opened' : ''} ${active ? 'is-active' : ''}`}
               style={{ '--pack-accent': pack.accent } as CSSProperties}
               onClick={() => handlePack(pack.id)} aria-label={opened ? `${t("View")} ${pack.name} ${t("results")}` : `${t("Open")} ${pack.name}`}>
-              <span className="starter-pack__number">PACK 0{index + 1}</span>
+              <span className="starter-pack__number">{t("PACK")} 0{index + 1}</span>
               <span className="starter-pack__seal" aria-hidden="true"><span>✦</span></span>
-              <strong>{pack.name}</strong><small>{pack.subtitle}</small>
+              <strong>{t(pack.name)}</strong><small>{t(pack.subtitle)}</small>
               <span className="starter-pack__action">{opened ? t("✓ OPENED · VIEW CARDS") : t("OPEN PACK · 3 CARDS")}</span>
             </button>
           );
@@ -47,8 +47,8 @@ export function StarterRecruitmentScreen({ progress, onOpenPack, onContinue }: P
       {selectedPack && revealed.length > 0 && (
         <section className="starter-reveal" aria-live="polite">
           <div className="starter-reveal__heading">
-            <div><small>{t("YOUR NEW ACQUISITIONS")}</small><h2>{STARTER_PACKS.find((pack) => pack.id === selectedPack)?.name}</h2></div>
-            <span>3 / 3 CARDS</span>
+            <div><small>{t("YOUR NEW ACQUISITIONS")}</small><h2>{t(STARTER_PACKS.find((pack) => pack.id === selectedPack)?.name ?? '')}</h2></div>
+            <span>{t('3 / 3 CARDS')}</span>
           </div>
           <div className="starter-card-grid">
             {revealed.map((item, index) => (
