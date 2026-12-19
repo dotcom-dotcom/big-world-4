@@ -56,7 +56,7 @@ export function AdventureScreen({ ownedQuantities, onBack }: AdventureScreenProp
           <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
             <h2>{NODE_ICON[node.type]} {t(NODE_LABEL[node.type])}</h2>
             {node.type === 'rest'
-              ? <p>{t("You rest by a quiet campfire and recover")} {REST_HEAL} HP (never above your maximum).</p>
+              ? <p>{t("You rest by a quiet campfire and recover")} {REST_HEAL} HP {t('(never above your maximum).')}</p>
               : <p>{t("This kind of node is not playable yet in this build, so you pass through unharmed.")}</p>}
             <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(leaveNode(session))}>
               {node.type === 'rest' ? t('Rest and continue') : t('Continue')}
