@@ -801,3 +801,5 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 .deck-art-tick{top:5px;right:5px;width:25px;height:25px;border-radius:50%;background:#168753;border:2px solid white}
 .deck-art-count{bottom:4px;left:4px;background:#152335df;border-radius:6px;padding:2px 6px;font-size:12px}
 @media(max-width:600px){.deck-art-grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}}
+
+.deck-art-cell{position:relative;min-width:0}.deck-art-cell>.deck-art-tile{width:100%}.deck-art-extra{position:absolute;bottom:5px;right:5px;border:1px solid #ffffffaa;border-radius:6px;background:#17334d;color:white;font-size:12px;font-weight:700;padding:3px 6px;cursor:pointer}.deck-art-extra:disabled{display:none}
