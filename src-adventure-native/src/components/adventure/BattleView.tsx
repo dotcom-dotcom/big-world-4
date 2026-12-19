@@ -25,6 +25,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 function Statuses({ who }: { who: CombatantState }): ReactElement {
+  const { t } = useI18n();
   const entries = Object.entries(who.statuses).filter(([, value]) => value !== undefined);
   if (entries.length === 0) return <div className="adv-statuses adv-statuses--empty">{t('No status effects')}</div>;
   return (
