@@ -852,3 +852,15 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 }
 @keyframes realm-pan {from{transform:scale(1.02) translateX(-.4%)}to{transform:scale(1.08) translateX(.4%)}}
 @media(prefers-reduced-motion:reduce){#root .app-shell::before{animation:none;transform:none}}
+
+#root .app-shell[data-realm=forest]::before{background-image:url('/realm-forest.svg')}
+#root .app-shell[data-realm=ocean]::before{background-image:url('/realm-ocean.svg')}
+#root .app-shell[data-realm=off]::before{background:#dbeaf0;animation:none}
+#root .app-shell[data-still=true]::before{animation:none}
+.realm-settings{grid-column:1/-1;padding:20px}
+.realm-settings h2,.realm-settings p{color:#15364a!important}
+.realm-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:12px}
+.realm-option{position:relative;display:flex;flex-direction:column;gap:8px;padding:8px;border:2px solid #9ab4c4;border-radius:12px;background:#f4f9fb;color:#17364b;cursor:pointer;text-align:left}
+.realm-option.is-selected{border-color:#087744;box-shadow:0 0 0 2px #08774444}
+.realm-preview{display:block;width:100%;aspect-ratio:16/9;background:#c7d9e1 center/cover no-repeat;border-radius:7px}
+.realm-check{position:absolute;top:12px;right:12px;background:#087744;color:white;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:bold}
