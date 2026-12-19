@@ -74,7 +74,7 @@ export function ArenaScreen({onBack}:{onBack:()=>void}) {
   return <section className="adv-screen">
     <ScreenHeader title={t("Online Arena")} subtitle={t("Private multiplayer rooms")} onBack={back}/>
     <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{t(error)}</p>}
       {!room ? <>
         <h2>{t("Multiplayer lobby")}</h2>
         <button className="fantasy-btn fantasy-btn--primary" disabled={busy} onClick={()=>void action('/rooms',{})}>{t("Create room")}</button>
