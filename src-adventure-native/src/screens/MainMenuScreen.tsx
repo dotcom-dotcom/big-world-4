@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.tsx';
 import type { ReactElement } from 'react';
 import { MAIN_MENU_ITEMS } from '../data/menuConfig.ts';
 import type { ScreenId } from '../types/navigation.ts';
@@ -46,33 +47,33 @@ export function MainMenuScreen({
   totalOwnedCopies,
   onNavigate,
 }: MainMenuScreenProps): ReactElement {
+  const { t } = useI18n();
   return (
     <main className="menu-screen">
       <section className="menu-hero">
-        <span className="menu-eyebrow">Cartoon Fantasy Card RPG</span>
+        <span className="menu-eyebrow">{t('Cartoon Fantasy Card RPG')}</span>
         <h1 className="menu-title">LEGENDS OF THE ETERNAL DECK</h1>
         <p className="menu-tagline">
-          Master the seven primal elements, forge a deck of up to 29 cards, and
-          challenge the Whispering Emberwood in tactical turn-based card battles.
+          {t('Master the seven primal elements, forge a deck of up to 29 cards, and challenge the Whispering Emberwood in tactical turn-based card battles.')}
         </p>
 
         <div className="menu-showcase">
           <div className="menu-stat-pill">
             <strong>{totalUniqueCards}</strong>
-            <span>Unique Sample Cards</span>
+            <span>{t('Unique Sample Cards')}</span>
           </div>
           <div className="menu-stat-pill">
             <strong>{totalOwnedCopies}</strong>
-            <span>Total Copies Owned</span>
+            <span>{t('Total Copies Owned')}</span>
           </div>
           <div className="menu-stat-pill">
-            <strong>7 Elements</strong>
-            <span>5 Rarity Tiers</span>
+            <strong>{t('7 Elements')}</strong>
+            <span>{t('5 Rarity Tiers')}</span>
           </div>
         </div>
       </section>
 
-      <nav className="fantasy-panel fantasy-panel--gold menu-nav-panel" aria-label="Main Menu">
+      <nav className="fantasy-panel fantasy-panel--gold menu-nav-panel" aria-label={t("Main Menu")}>
         {MAIN_MENU_ITEMS.map((item) => {
           const isFeatured = item.id === 'adventure';
           const isShop = item.id === 'shop';
@@ -91,8 +92,8 @@ export function MainMenuScreen({
               <div className="menu-nav-left">
                 <span className="menu-nav-icon">{renderMenuIcon(item.id)}</span>
                 <span>
-                  <span className="menu-nav-title">{item.label}</span>
-                  <span className="menu-nav-sub">{item.subtitle}</span>
+                  <span className="menu-nav-title">{t(item.label)}</span>
+                  <span className="menu-nav-sub">{t(item.subtitle)}</span>
                 </span>
               </div>
 
