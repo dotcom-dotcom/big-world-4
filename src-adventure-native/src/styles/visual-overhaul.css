@@ -769,3 +769,22 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
   #root .app-shell:not(.home-atmosphere) .fantasy-panel { border-radius: 12px; }
   #root .app-shell:not(.home-atmosphere) .setting-row { padding: 14px; }
 }
+
+/* Readability pass: dark ink on daylight surfaces; preserve illustrated card faces. */
+#root .app-shell:not(.home-atmosphere) :is(.screen-title,.screen-subtitle,.screen-header h1,.screen-header p,.setting-row strong,.deck-panel-heading h2,.deck-panel-heading small,.shop-intro h2,.summon-copy h2,.shop-resource strong,.shop-wallet strong,.shop-main-tab,.shop-kicker,.adv-node-panel h2,.adv-reward-card strong,.starter-recruitment__header h1,.starter-recruitment__eyebrow) {
+  color:#17364b !important; text-shadow:none !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.screen-subtitle,.shop-kicker,.deck-panel-heading small,.setting-row,.adv-hint,.adv-legend,.shop-prototype-note,.adv-reward-card span) {
+  color:#304f63 !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.shop-main-tab,.recruitment-banner-tab,.filter-chip,.deck-list-item) {
+  color:#24465d !important; background:#edf6fa !important; text-shadow:none !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.shop-main-tab.is-active,.recruitment-banner-tab.is-active,.filter-chip--active,.deck-list-item.active) {
+  color:#fff !important; background:#285c78 !important; border-color:#285c78 !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.fantasy-input,.fantasy-select) {color:#17364b !important; background:#fff !important;}
+#root .app-shell:not(.home-atmosphere) :is(.fantasy-input,.fantasy-select)::placeholder {color:#526b7a; opacity:1;}
+#root .app-shell:not(.home-atmosphere) .fantasy-btn--ghost {color:#21465e !important;}
+#root .app-shell:not(.home-atmosphere) .fantasy-btn--primary {color:#fff !important;}
+#root .app-shell:not(.home-atmosphere) .fantasy-panel {backdrop-filter:none;}
