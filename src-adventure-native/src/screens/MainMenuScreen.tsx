@@ -83,7 +83,7 @@ export function MainMenuScreen({
               disabled={item.locked}
               className={`menu-nav-btn ${isFeatured ? 'menu-nav-btn--featured' : ''} ${isShop ? 'menu-nav-btn--shop' : ''}`}
               onClick={() => {
-                if (!item.locked && item.id !== 'arena') {
+                if (!item.locked) {
                   onNavigate(item.id);
                 }
               }}
