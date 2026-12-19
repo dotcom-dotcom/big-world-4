@@ -59,17 +59,17 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
       <section className="fantasy-panel adv-enemy">
         <h2>{enemy.name}</h2>
         <Bar value={battle.enemy.hp} max={battle.enemy.maxHp} kind="enemy" />
-        <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 Block {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
+        <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
         {!over && (
           <div className={`adv-intent adv-intent--${intent.kind}`}>
-            <strong>{t('Next:')}</strong> {intent.label}{attackTotal > 0 ? ` (${attackTotal} damage)`.replace('damage', t('damage')) : ''}
+            <strong>{t('Next:')}</strong> {t(intent.label)}{attackTotal > 0 ? ` (${attackTotal} damage)`.replace('damage', t('damage')) : ''}
           </div>
         )}
       </section>
 
       <section className="fantasy-panel adv-log" aria-live="polite">
-        {log.map((line, index) => <div key={`${index}-${line}`}>{line}</div>)}
-        {notice && <div className="adv-notice">{notice}</div>}
+        {log.map((line, index) => <div key={`${index}-${line}`}>{t(line)}</div>)}
+        {notice && <div className="adv-notice">{t(notice)}</div>}
       </section>
 
       <section className="fantasy-panel adv-player">
@@ -80,7 +80,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           ))} <b>{battle.energy.energy}</b></span>
         </div>
         <Bar value={battle.player.hp} max={battle.player.maxHp} kind="player" />
-        <div className="adv-row">{battle.player.block > 0 && <span className="adv-chip adv-chip--block">🛡 Block {battle.player.block}</span>}<Statuses who={battle.player} /></div>
+        <div className="adv-row">{battle.player.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.player.block}</span>}<Statuses who={battle.player} /></div>
         <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
@@ -96,7 +96,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
               <span className="adv-card__cost">{card.energyCost}</span>
               <span className="adv-card__art"><CardArtwork cardId={card.id} cardName={card.name} /></span>
               <span className="adv-card__name">{card.name}</span>
-              <span className="adv-card__type">{t(card.cardType)}</span>
+              <span className="adv-card__type">{t(card.cardType.charAt(0).toUpperCase()+card.cardType.slice(1))}</span>
               <span className="adv-card__text">{t(card.effectText)}</span>
             </button>
           );
