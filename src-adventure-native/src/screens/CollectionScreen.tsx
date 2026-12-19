@@ -104,7 +104,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
           <input
             type="search"
             className="fantasy-input"
-            placeholder="{t("Search relic name, effect, or element...")}"
+            placeholder={t("Search relic name, effect, or element...")}
             value={filter.search}
             onChange={(e) => setFilter((prev) => ({ ...prev, search: e.target.value }))}
             aria-label={t("Search cards")}
@@ -152,7 +152,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
             className={`filter-chip ${filter.element === 'all' ? 'filter-chip--active' : ''}`}
             onClick={() => setFilter((prev) => ({ ...prev, element: 'all' }))}
           >
-            All Elements
+            {t('All Elements')}
           </button>
           {ELEMENTS.map((el) => (
             <button
@@ -162,7 +162,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
               onClick={() => setFilter((prev) => ({ ...prev, element: el }))}
             >
               <ElementIcon element={el} size={14} />
-              {el}
+              {t(el.charAt(0).toUpperCase() + el.slice(1))}
             </button>
           ))}
         </div>
@@ -173,7 +173,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
             className={`filter-chip ${filter.rarity === 'all' ? 'filter-chip--active' : ''}`}
             onClick={() => setFilter((prev) => ({ ...prev, rarity: 'all' }))}
           >
-            All Rarities
+            {t('All Rarities')}
           </button>
           {RARITIES.map((rarity) => (
             <button
@@ -192,7 +192,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
         <div className="fantasy-panel placeholder-panel">
           <h2 style={{ margin: 0 }}>{t("No matching relics")}</h2>
           <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-            Try clearing your search query or switching to All Cards.
+            {t('Try clearing your search query or switching to All Cards.')}
           </p>
         </div>
       ) : (
