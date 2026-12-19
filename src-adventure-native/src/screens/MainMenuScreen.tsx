@@ -71,6 +71,14 @@ export function MainMenuScreen({
             <span>{t('5 Rarity Tiers')}</span>
           </div>
         </div>
+        <div className="home-guide">
+          <div className="home-guide__heading"><span aria-hidden="true">✦</span> {t('Journey guide')}</div>
+          <p>{t('Start an adventure, collect rewards, then refine your deck before entering the arena.')}</p>
+          <div className="home-guide__actions">
+            <button type="button" onClick={() => onNavigate('adventure')}>{t('Start adventure')} <span aria-hidden="true">→</span></button>
+            <button type="button" onClick={() => onNavigate('deck-builder')}>{t('Deck Builder')} <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
       </section>
 
       <nav className="fantasy-panel fantasy-panel--gold menu-nav-panel" aria-label={t("Main Menu")}>
