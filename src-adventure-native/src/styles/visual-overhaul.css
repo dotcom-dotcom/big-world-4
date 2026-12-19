@@ -577,3 +577,57 @@ button:focus-visible,input:focus-visible,select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   #root:has(.home-atmosphere)::after { animation: none; opacity: 0; }
 }
+
+
+/* Home layout: compact corner wordmark, no enclosing or glowing button frames. */
+#root .home-atmosphere .menu-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 80px);
+  padding: 12px clamp(8px, 2vw, 32px) 32px;
+}
+#root .home-atmosphere .menu-hero {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 12px; max-width: 460px;
+}
+#root .home-atmosphere .menu-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  line-height: 1.2; letter-spacing: .045em;
+  color: #fff5db !important; -webkit-text-fill-color: #fff5db !important;
+  background: none !important; filter: none !important;
+  text-shadow: 0 2px 5px #24394e !important;
+  margin: 0; max-width: 100%;
+}
+#root .home-atmosphere .menu-eyebrow {
+  border: 0; background: none; box-shadow: none; padding: 0;
+  animation: none; color: #fff2cf;
+}
+#root .home-atmosphere .menu-nav-panel {
+  border: 0 !important; background: none !important;
+  box-shadow: none !important; outline: 0 !important;
+  padding: 0 !important; backdrop-filter: none !important;
+}
+#root .home-atmosphere .menu-nav-panel::before,
+#root .home-atmosphere .menu-nav-panel::after { display: none !important; }
+#root .home-atmosphere .menu-nav-btn,
+#root .home-atmosphere .menu-nav-btn--featured {
+  border: 0 !important; outline: 0; box-shadow: none !important;
+  border-radius: 10px; background: #29445b !important;
+}
+#root .home-atmosphere .menu-nav-btn--featured { background: #775c3e !important; }
+#root .home-atmosphere .menu-nav-btn:hover:not(:disabled) { filter: brightness(1.12); }
+#root .home-atmosphere .menu-nav-btn:focus-visible { outline: 2px solid #fff0c4; outline-offset: 3px; }
+#root .home-atmosphere .menu-nav-icon,
+#root .home-atmosphere .menu-badge {
+  border: 0 !important; box-shadow: none !important;
+  background: transparent !important;
+}
+#root .home-atmosphere .menu-nav-icon { width: 36px; height: 36px; }
+#root .home-atmosphere .menu-stat-pill {
+  border: 0; box-shadow: none; background: #29445bbd;
+}
+@media (max-width: 900px) {
+  #root .home-atmosphere .menu-screen { grid-template-columns: 1fr; gap: 20px; }
+}
