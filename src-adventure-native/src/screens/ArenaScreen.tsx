@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n.tsx';
 import { useEffect, useRef, useState } from 'react';
+import '../styles/arena-waiting.css';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
 
 const API = 'https://legend-of-card.onrender.com';
@@ -73,7 +74,7 @@ export function ArenaScreen({onBack}:{onBack:()=>void}) {
   const players=room?Object.entries(room.players):[];
   return <section className="adv-screen">
     <ScreenHeader title={t("Online Arena")} subtitle={t("Private multiplayer rooms")} onBack={back}/>
-    <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
+    <div className={room ? "arena-waiting" : "fantasy-panel fantasy-panel--gold adv-node-panel"}>
       {error && <p role="alert">{t(error)}</p>}
       {!room ? <>
         <h2>{t("Multiplayer lobby")}</h2>
@@ -81,9 +82,9 @@ export function ArenaScreen({onBack}:{onBack:()=>void}) {
         <p><input aria-label={t("Room code")} placeholder={t("Room code")} value={code} maxLength={8} onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-F0-9]/g,''))}/></p>
         <button className="fantasy-btn" disabled={busy||code.length!==8} onClick={()=>void action('/join',{room:code})}>{t("Join room")}</button>
       </> : <>
-        <h2>{t('Room:')} {room.room}</h2><p>{t("Share this code with your friend.")}</p>
-        {players.map(([pid,p])=><p key={pid}>{pid===id?t('You'):t('Opponent')} {pid===room.host?' · '+t('Host'):''} — {p.ready?t('Ready'):t('Waiting')}</p>)}
-        <p>{room.status==='ready'?t('Both players ready. Battle integration pending.'):t('Waiting for players / readiness…')}</p>
+        <h2 className="arena-waiting__title">{t('Room:')} {room.room}</h2><p className="arena-waiting__subtitle">{t("Share this code with your friend.")}</p>
+        {players.map(([pid,p])=><p className="arena-waiting__player" key={pid}>{pid===id?t('You'):t('Opponent')} {pid===room.host?' · '+t('Host'):''} — {p.ready?t('Ready'):t('Waiting')}</p>)}
+        <p className="arena-waiting__status">{room.status==='ready'?t('Both players ready. Battle integration pending.'):t('Waiting for players / readiness…')}</p>
         <button className="fantasy-btn fantasy-btn--primary" disabled={busy} onClick={()=>void action('/ready',{room:room.room,ready:!room.players[id]?.ready})}>{room.players[id]?.ready?t('Not ready'):t('Ready')}</button>
         <button className="fantasy-btn" disabled={busy} onClick={()=>void leave()}>{t("Leave room")}</button>
       </>}
