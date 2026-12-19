@@ -1,5 +1,7 @@
 import { useI18n } from '../i18n.tsx';
 import type { ReactElement } from 'react';
+import { RealmPicker } from '../components/RealmPicker.tsx';
+import type { GameSettings } from '../types/settings.ts';
 import { MAIN_MENU_ITEMS } from '../data/menuConfig.ts';
 import type { ScreenId } from '../types/navigation.ts';
 import {
@@ -11,6 +13,8 @@ import {
 } from '../components/icons/FantasyIcons.tsx';
 
 interface MainMenuScreenProps {
+  settings: GameSettings;
+  onSettingsChange: (next: GameSettings) => void;
   totalUniqueCards: number;
   totalOwnedCopies: number;
   onNavigate: (screen: ScreenId) => void;
@@ -43,6 +47,7 @@ function renderMenuIcon(id: string): ReactElement {
 }
 
 export function MainMenuScreen({
+  settings, onSettingsChange,
   totalUniqueCards,
   totalOwnedCopies,
   onNavigate,
@@ -114,6 +119,7 @@ export function MainMenuScreen({
           );
         })}
       </nav>
+      <RealmPicker settings={settings} onChange={onSettingsChange} />
     </main>
   );
 }
