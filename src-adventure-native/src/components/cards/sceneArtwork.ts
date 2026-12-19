@@ -1,3 +1,4 @@
+import { waterIllustration } from "./waterIllustrations";
 // Original, individually composed vector scenes. Artwork only; no gameplay state.
 export const SCENES: Record<string,string> = {
 "fire-scorch-script": "M95 85L365 60 420 325 140 365Z|M135 115L335 95 380 295 160 330Z|M165 155L200 135 220 165 245 130 275 155 310 125 M175 205L205 180 240 205 270 175 315 195 M185 260L225 230 250 255 285 220 335 240",
@@ -81,6 +82,7 @@ const PALETTES: Record<string, [string,string,string]> = {
 };
 // Each scene is independently composed; the shared code supplies only lighting and material.
 export function sceneArtwork(id: string): string | undefined {
+ const illustrated = waterIllustration(id); if (illustrated) return illustrated;
  const scene = SCENES[id]; if (!scene) return undefined;
  const [dark,mid,light] = PALETTES[id.split("-")[0]];
  const layers=scene.split("|");
