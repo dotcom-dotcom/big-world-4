@@ -526,3 +526,36 @@ button:focus-visible,input:focus-visible,select:focus-visible {
     animation-duration: .01ms;
   }
 }
+
+/* Bright, frameless home with drifting illustrated scenery. */
+#root:has(.home-atmosphere) {
+  background: linear-gradient(90deg,rgba(18,39,64,.26),rgba(28,48,70,.08)),
+    url('../assets/sky-realm.svg') center center / cover fixed;
+}
+#root:has(.home-atmosphere)::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 72% 20%, #fff1bf55, transparent 42%),
+    radial-gradient(circle at 20% 65%, #c2f6ff44 0 2px, transparent 4px),
+    radial-gradient(circle at 78% 42%, #fff3c9aa 0 2px, transparent 4px),
+    radial-gradient(circle at 48% 75%, #fff5dbaa 0 2px, transparent 4px);
+  background-size: 100% 100%, 190px 210px, 250px 240px, 310px 280px;
+  animation: realm-motes 14s ease-in-out infinite alternate;
+}
+#root .app-shell.home-atmosphere { z-index: 1; }
+.menu-screen .menu-nav-panel {
+  border: none !important; outline: none !important; box-shadow: none !important;
+  background: none !important; backdrop-filter: none !important;
+}
+.menu-screen .menu-nav-panel::before, .menu-screen .menu-nav-panel::after { display: none !important; }
+.home-atmosphere .menu-hero, .home-atmosphere .title-screen {
+  text-shadow: 0 2px 5px #17283e, 0 3px 16px #23324caa;
+}
+.home-atmosphere .menu-nav-btn { background: linear-gradient(110deg,#344e69ed,#243650ed); }
+.home-atmosphere .menu-nav-btn--featured { background: linear-gradient(110deg,#8b6437ed,#43516bed); }
+@keyframes realm-motes {
+  from { opacity: .5; transform: translateY(0); }
+  to { opacity: .95; transform: translateY(-12px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root:has(.home-atmosphere)::before { animation: none; }
+}
