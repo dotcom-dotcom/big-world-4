@@ -10,6 +10,7 @@ import { DeckBuilderScreen } from './screens/DeckBuilderScreen.tsx';
 import { MainMenuScreen } from './screens/MainMenuScreen.tsx';
 import { SettingsScreen } from './screens/SettingsScreen.tsx';
 import { StarterRecruitmentScreen } from './screens/StarterRecruitmentScreen.tsx';
+import { ArenaScreen } from './screens/ArenaScreen.tsx';
 import { ShopScreen } from './screens/ShopScreen.tsx';
 import type { ScreenId } from './types/navigation.ts';
 import type { GameSettings } from './types/settings.ts';
@@ -51,6 +52,7 @@ export function App(): ReactElement {
           <AdventureScreen ownedQuantities={ownedQuantities} onBack={() => setActiveScreen('menu')} />
         )}
         {activeScreen === 'deck-builder' && <DeckBuilderScreen items={collection} onBack={() => setActiveScreen('menu')} />}
+        {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'shop' && <ShopScreen onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
       </>}
