@@ -1,0 +1,18 @@
+.app-language-switcher {
+  display:flex; align-items:center; justify-content:flex-end; gap:5px;
+  width:min(100% - 24px, 1400px); margin:0 auto; padding:10px 0 4px;
+  color:#9eabc5; font:700 .65rem/1 system-ui,sans-serif; letter-spacing:.14em;
+}
+.app-language-switcher span { margin-right:5px; opacity:.7; }
+.app-language-switcher button {
+  min-width:38px; padding:7px 10px; border:1px solid #64748b88;
+  border-radius:7px; color:#cbd5e1; background:linear-gradient(180deg,#1c2940,#101827);
+  font:800 .68rem/1 system-ui,sans-serif; letter-spacing:.08em; cursor:pointer;
+  box-shadow:inset 0 1px 0 #ffffff18,0 2px 5px #0006;
+}
+.app-language-switcher button.is-active {
+  color:#fff4cd; border-color:#d7b96e;
+  background:linear-gradient(180deg,#795b2b,#382916);
+  box-shadow:0 0 10px #d7b96e35,inset 0 1px 0 #fff6;
+}
+.app-language-switcher button:focus-visible { outline:2px solid #f3d58a; outline-offset:2px; }
