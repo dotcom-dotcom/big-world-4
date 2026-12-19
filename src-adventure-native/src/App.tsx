@@ -17,7 +17,7 @@ import type { GameSettings } from './types/settings.ts';
 import { LanguageProvider, useI18n } from './i18n.tsx';
 
 function AppContent(): ReactElement {
-  const { language, setLanguage } = useI18n();
+  const { language, setLanguage, t } = useI18n();
   const [started, setStarted] = useState(false);
   const [activeScreen, setActiveScreen] = useState<ScreenId>('menu');
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
