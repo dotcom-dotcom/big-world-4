@@ -126,3 +126,51 @@
 .card-frame--action:not(.card-frame--modal) .card-bottom-row {
   flex-shrink: 0;
 }
+
+/* Illustration clarity and restrained elemental motes. */
+.card-art-stage {
+  --mote: #e2d5ff; --mote-glow: #a77dff;
+  display:block; position:relative; width:100%; height:100%;
+  isolation:isolate; overflow:hidden;
+}
+.card-art-stage[data-art-element="fire"] { --mote:#fff1ad; --mote-glow:#ff6827; }
+.card-art-stage[data-art-element="water"] { --mote:#d0fbff; --mote-glow:#29caff; }
+.card-art-stage[data-art-element="nature"] { --mote:#e0ffab; --mote-glow:#63d94d; }
+.card-art-stage[data-art-element="lightning"] { --mote:#e8eaff; --mote-glow:#8b80ff; }
+.card-art-stage[data-art-element="earth"] { --mote:#ffe4b1; --mote-glow:#d89548; }
+.card-art-stage[data-art-element="light"] { --mote:#fff8cf; --mote-glow:#ffc54d; }
+.card-frame--action .card-art-stage > .card-art-img {
+  display:block; width:100%; height:100%; object-fit:contain; object-position:center;
+  filter:contrast(1.12) saturate(1.08);
+}
+.card-art-particles {
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+}
+.card-art-particles i {
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:var(--mote); box-shadow:0 0 5px 1px var(--mote-glow);
+  opacity:.6;
+}
+.card-art-particles i:nth-child(3n) { width:5px; height:5px; opacity:.8; }
+.card-art-particles i:nth-child(4n) { border-radius:0; transform:rotate(45deg); }
+/* Sparks follow the frame edges, never covering card text or intercepting clicks. */
+.card-frame--action.card-frame--owned::before {
+  content:""; position:absolute; inset:2px; z-index:5; border:0;
+  border-radius:15px; pointer-events:none; opacity:.8;
+  background:
+    radial-gradient(circle at 2% 20%,var(--foil-light) 0 1px,transparent 3px),
+    radial-gradient(circle at 98% 34%,var(--foil-light) 0 1px,transparent 3px),
+    radial-gradient(circle at 2% 74%,var(--foil-light) 0 1px,transparent 3px),
+    radial-gradient(circle at 98% 83%,var(--foil-light) 0 1px,transparent 3px);
+  box-shadow:none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card-art-particles i { animation:card-mote-drift 3.5s ease-in-out infinite; }
+  .card-frame--action.card-frame--owned::before { animation:card-edge-glimmer 4s ease-in-out infinite; }
+  @keyframes card-mote-drift {
+    0%,100% { opacity:.35; translate:0 2px; }
+    50% { opacity:.9; translate:1px -5px; }
+  }
+  @keyframes card-edge-glimmer { 0%,100% { opacity:.35; } 50% { opacity:.95; } }
+}
+.card-frame--unowned .card-art-particles { display:none; }
