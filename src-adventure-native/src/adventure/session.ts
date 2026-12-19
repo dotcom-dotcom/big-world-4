@@ -8,7 +8,8 @@ import { endPlayerTurn, getCurrentEnemyIntent, playCard } from '../engine/combat
 import type { CardDefinitionV1, EnemyDefinitionV1 } from '../types/cardEffects.ts';
 import type { BattleState } from '../types/combat.ts';
 import { finishNodeBattle, isCombatNode, startNodeBattle } from './combat.ts';
-import { availableNodeIds, enterNode, resolveNonCombatNode, startRun } from './run.ts';
+import { availableNodeIds, enterNode, completeNode, resolveNonCombatNode, startRun } from './run.ts';
+import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import type { RunState } from './types.ts';
 
 export type Session =
@@ -99,4 +100,33 @@ export function leaveNode(session: Session): Session {
   if (session.kind !== 'node') throw new Error('There is no node to resolve.');
   const run = resolveNonCombatNode(session.run);
   return run.status === 'active' ? { kind: 'map', run } : { kind: 'over', run };
+}
+
+/** Rewards are temporary to this run, never added to the permanent collection. */
+export function nodeRewardCards(session: Session): CardDefinitionV1[] {
+  if (session.kind !== 'node') return [];
+  const deck = session.run.runDeck;
+  const pool = cardDefinitionsV1.filter(card =>
+    validateBattleDeck([...deck, card.id], cardDefinitionsV1).valid);
+  if (!pool.length) return [];
+  const offset = (session.run.seed + session.run.visited.length * 7) % pool.length;
+  return Array.from({ length: Math.min(3, pool.length) }, (_, i) => pool[(offset + i) % pool.length]);
+}
+
+export function resolveNodeChoice(session: Session, choice: 'heal' | 'reward' | 'leave', cardId?: string): Session {
+  if (session.kind !== 'node') return session;
+  const run = session.run;
+  const node = run.map.nodes[run.pending as string];
+  if (node.type === 'rest') return leaveNode(session);
+  let hp = run.hp;
+  let deck = [...run.runDeck];
+  if (choice === 'heal' && node.type === 'event') hp = Math.min(run.maxHp, hp + 6);
+  if (choice === 'reward' && (node.type === 'treasure' || node.type === 'shop' || node.type === 'event')) {
+    if (!nodeRewardCards(session).some(card => card.id === cardId)) return session;
+    if (node.type === 'shop' && hp <= 3) return session;
+    if (node.type === 'shop') hp -= 3;
+    deck.push(cardId as string);
+  }
+  const next = completeNode({ ...run, runDeck: deck }, { playerHp: hp });
+  return next.status === 'active' ? { kind: 'map', run: next } : { kind: 'over', run: next };
 }
