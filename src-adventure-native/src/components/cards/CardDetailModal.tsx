@@ -1,4 +1,3 @@
-import { CardFrameOrnaments } from "./CardFrameOrnaments.tsx";
 import { useEffect, type ReactElement } from 'react';
 import { RARITY_COPY_LIMITS, RARITY_LABELS } from '../../engine/cardRules.ts';
 import type { OwnedCard } from '../../types/card.ts';
@@ -39,8 +38,7 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
         data-rarity={card.rarity}
         onClick={(event) => event.stopPropagation()}
       >
-        <CardFrameOrnaments />
-        <div className="card-inner-bezel card-detail-inner">
+          <div className="card-inner-bezel card-detail-inner">
           <div className="card-detail-heading">
             <span className="energy-crystal" title={`Energy Cost: ${card.energyCost}`}>
               {card.energyCost}
