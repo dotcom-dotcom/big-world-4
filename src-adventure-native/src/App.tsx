@@ -31,7 +31,7 @@ function AppContent(): ReactElement {
   const [activeScreen, setActiveScreen] = useState<ScreenId>('menu');
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [starterProgress, setStarterProgress] = useState(() => loadStarterProgress());
-  const [shopSave] = useState(() => loadShopSave());
+  const [shopSave, setShopSave] = useState(() => loadShopSave());
   const collection = useMemo(() => CARD_CATALOGUE.map((item) => ({
     ...item,
     quantity: (starterProgress.ownedQuantities[item.card.id] ?? 0) + (shopSave.recruitedCards[item.card.id] ?? 0),
@@ -80,7 +80,7 @@ function AppContent(): ReactElement {
         )}
         {activeScreen === 'deck-builder' && <DeckBuilderScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
-        {activeScreen === 'shop' && <ShopScreen onBack={() => setActiveScreen('menu')} />}
+        {activeScreen === 'shop' && <ShopScreen onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
       </>}
     </div>
