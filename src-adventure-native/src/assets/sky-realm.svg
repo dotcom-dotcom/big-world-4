@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#78b8e7"/><stop offset=".58" stop-color="#f6d9a1"/><stop offset="1" stop-color="#b6d9d5"/></linearGradient><linearGradient id="rock" x2=".3" y2="1"><stop stop-color="#749ca3"/><stop offset="1" stop-color="#354c69"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff9d9"/><stop offset="1" stop-color="#ffdf99" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M0 0h1600v900H0z"/><circle cx="1140" cy="190" r="220" fill="url(#sun)"/><circle cx="1140" cy="190" r="57" fill="#fff4cb"/>
+<g fill="#fff" opacity=".48"><path d="M0 180q80-70 160-20 70-65 160-10 80-25 130 30H0z"/><path d="M870 280q90-70 170-15 100-55 190 0 110-35 200 15z"/></g>
+<path fill="#a3bfc7" d="M0 490 160 320 270 440 420 270 580 450 720 330 870 470 1050 340 1220 480 1400 300 1600 450V900H0z"/>
+<path fill="#d8e5dc" d="m340 358 80-88 80 89-80-33zM1325 365l75-65 70 80-70-29z"/>
+<path fill="#759ba5" d="M0 580 200 410 390 560 580 400 780 570 980 440 1170 550 1390 390 1600 530V900H0z"/>
+<g transform="translate(1050 340)"><path fill="url(#rock)" d="m-180 130 95 100 80 60 110-90 85-70z"/><path fill="#78ad92" d="m-190 130 70-34 170-8 145 42-85 24-180 6z"/><g fill="#e9d4a8"><path d="M-100 104V30h35v74zM-40 100V-25h55v125zM30 105V20h42v85zM85 110V52h30v58z"/></g><g fill="#476b9a"><path d="m-108 30 26-50 25 50zM-50-25l38-76 38 76zM22 20l29-55 29 55zM78 52l22-43 22 43z"/></g><g fill="#f5b95f"><path d="M-22 15h12v24h-12zM-89 53h9v17h-9zM45 48h10v18H45z"/></g></g>
+<path fill="#5e8d91" d="M0 720 180 590 320 680 510 540 710 710 920 590 1110 720 1350 570 1600 670V900H0z"/>
+<path fill="#416f72" d="M0 750q200-110 400 10t400 10q200-130 400-35t400-35v200H0z"/>
+<g fill="#315d62"><path d="m30 780 50-170 50 170h-35v65H65v-65zM130 800l55-185 55 185h-40v60h-30v-60zM1430 760l55-200 55 200h-40v70h-30v-70zM1510 780l55-180 55 180z"/></g>
+<path fill="#254f59" d="M0 850q240-100 480 0t500 0q260-80 620-20v70H0z"/>
+</svg>
