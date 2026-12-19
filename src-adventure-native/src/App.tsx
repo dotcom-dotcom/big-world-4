@@ -14,8 +14,10 @@ import { ArenaScreen } from './screens/ArenaScreen.tsx';
 import { ShopScreen } from './screens/ShopScreen.tsx';
 import type { ScreenId } from './types/navigation.ts';
 import type { GameSettings } from './types/settings.ts';
+import { LanguageProvider, useI18n } from './i18n.tsx';
 
-export function App(): ReactElement {
+function AppContent(): ReactElement {
+  const { language, setLanguage } = useI18n();
   const [activeScreen, setActiveScreen] = useState<ScreenId>('menu');
   const [settings, setSettings] = useState<GameSettings>(() => loadSettings());
   const [starterProgress, setStarterProgress] = useState(() => loadStarterProgress());
@@ -41,6 +43,11 @@ export function App(): ReactElement {
 
   return (
     <div className="app-shell">
+      <div className="app-language-switcher" role="group" aria-label="Language / Ngôn ngữ">
+        <span>LANG</span>
+        <button type="button" className={language === "vi" ? "is-active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}>VI</button>
+        <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
+      </div>
       {!starterProgress.completed ? (
         <StarterRecruitmentScreen progress={starterProgress}
           onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
@@ -60,3 +67,6 @@ export function App(): ReactElement {
   );
 }
 export default App;
+export function App(): ReactElement {
+  return <LanguageProvider><AppContent /></LanguageProvider>;
+}
