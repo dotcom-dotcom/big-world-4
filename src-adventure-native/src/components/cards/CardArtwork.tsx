@@ -29,7 +29,7 @@ interface CardArtworkProps {
   cardName: string;
 }
 
-export function CardArtwork({
+function CardArtworkImage({
   cardId,
   cardName,
 }: CardArtworkProps): ReactElement {
@@ -209,5 +209,23 @@ export function CardArtwork({
       <path d="M256 40V76 M256 424V460 M46 250H82 M430 250H466" stroke={palette.bright} strokeWidth="7" strokeLinecap="round" />
       <rect x="13" y="13" width="486" height="486" rx="25" fill="none" stroke={palette.bright} strokeWidth="5" />
     </svg>
+  );
+}
+
+/** Lightweight edge sparks; the illustration stays unobstructed and accessible. */
+export function CardArtwork({ cardId, cardName }: CardArtworkProps): ReactElement {
+  const element = cardId.split('-')[0];
+  const seed = Array.from(cardId).reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return (
+    <span className="card-art-stage" data-art-element={element}>
+      <CardArtworkImage cardId={cardId} cardName={cardName} />
+      <span className="card-art-particles" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => {
+          const x = i < 6 ? 3 + ((seed + i * 13) % 15) : 82 + ((seed + i * 7) % 15);
+          const y = 7 + ((seed + i * 29) % 86);
+          return <i key={i} style={{ left: x + '%', top: y + '%', animationDelay: -(i * .37) + 's', animationDuration: (2.8 + (i % 4) * .45) + 's' }} />;
+        })}
+      </span>
+    </span>
   );
 }
