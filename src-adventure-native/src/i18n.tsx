@@ -294,6 +294,10 @@ const VI: Record<string,string> = {
   "Dusksteel Buckle": "Khóa Thắt Lưng Thép Hoàng Hôn",
   "Opponent": "Đối thủ",
   "Node": "Điểm",
+  "cost": "chi phí",
+  "Pack": "Gói",
+  "FLOOR": "TẦNG",
+  "ROOM": "PHÒNG",
 };
 const EN: Record<string,string> = Object.fromEntries(Object.entries(VI).map(([en,vi])=>[vi,en]));
 const I18N_KEY = 'big-world-4-language';
