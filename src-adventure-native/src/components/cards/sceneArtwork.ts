@@ -80,7 +80,7 @@ export function sceneArtwork(id: string): string | undefined {
  const [dark,mid,light] = PALETTES[id.split("-")[0]];
  const layers=scene.split("|");
  const shapes=layers.map((d,i)=>{
-   const closed=/Z\\s*$/i.test(d);
+   const closed=d.trim().toUpperCase().endsWith("Z");
    return '<path d="'+d+'" fill="'+(closed?'url(#paint'+(i%3)+')':'none')+'" stroke="'+(i===0?mid:light)+'" stroke-width="'+(i===0?3:4)+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+(i===0?1:0.92)+'"/>';
  }).join("");
  // Subtle engraved hatching and drifting motes, not a substitute for the scene.
