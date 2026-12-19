@@ -8,12 +8,12 @@ import {
   saveShopSave, SHOP_ITEMS, summonCard, type ShopCategory, type ShopItem, type ShopSave, type PullResult,
 } from '../engine/shopStorage.ts';
 
-interface ShopScreenProps { onBack: () => void; }
+interface ShopScreenProps { onBack: () => void; onSaveChange: (save: ShopSave) => void; }
 type MainTab = 'shop' | 'recruitment';
 type Banner = 'standard' | 'premium' | 'limited';
 type ShopFilter = 'all' | ShopCategory;
 
-export function ShopScreen({ onBack }: ShopScreenProps): ReactElement {
+export function ShopScreen({ onBack, onSaveChange }: ShopScreenProps): ReactElement {
   const { t } = useI18n();
   const [save, setSave] = useState<ShopSave>(() => loadShopSave());
   const [mainTab, setMainTab] = useState<MainTab>('shop');
@@ -33,6 +33,7 @@ export function ShopScreen({ onBack }: ShopScreenProps): ReactElement {
   const commitSave = (next: ShopSave) => {
     setSave(next);
     saveShopSave(next);
+    onSaveChange(next);
   };
 
   const handlePurchase = (item: ShopItem) => {
