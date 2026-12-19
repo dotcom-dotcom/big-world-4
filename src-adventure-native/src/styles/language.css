@@ -16,3 +16,10 @@
   box-shadow:0 0 10px #d7b96e35,inset 0 1px 0 #fff6;
 }
 .app-language-switcher button:focus-visible { outline:2px solid #f3d58a; outline-offset:2px; }
+
+.settings-language-choice { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:7px; }
+.settings-language-choice .fantasy-btn { min-width:118px; }
+@media(max-width:560px) {
+  .settings-language-choice { justify-content:flex-start; }
+  .settings-language-choice .fantasy-btn { min-width:0; flex:1 1 auto; }
+}
