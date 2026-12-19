@@ -71,3 +71,205 @@
 .adv-card__art { display: block; height: 84px; margin: 0 -0.05rem 0.2rem; border-radius: 8px; overflow: hidden; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--accent); }
 .adv-card__art > * { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .adv-card__cost { z-index: 2; box-shadow: 0 0 6px rgba(0, 0, 0, 0.6); }
+
+
+/* Card cast: bring the exact card artwork to the foreground at the moment it is played. */
+.adv-cast-overlay {
+  --cast-core: #b7a0ff;
+  --cast-edge: #e6d9ff;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: auto;
+  background: rgba(3, 5, 15, 0.68);
+  animation: adv-cast-vignette 1.22s ease both;
+}
+.adv-cast-overlay--fire { --cast-core: #ff782d; --cast-edge: #ffe1a0; }
+.adv-cast-overlay--water { --cast-core: #32c8ff; --cast-edge: #d4fbff; }
+.adv-cast-overlay--nature { --cast-core: #72d65a; --cast-edge: #e4ffc0; }
+.adv-cast-overlay--lightning { --cast-core: #9a8cff; --cast-edge: #f1efff; }
+.adv-cast-overlay--earth { --cast-core: #c88b4c; --cast-edge: #ffe2af; }
+.adv-cast-overlay--light { --cast-core: #ffd15b; --cast-edge: #fff8d6; }
+.adv-cast-overlay--dark { --cast-core: #a66af5; --cast-edge: #f0d6ff; }
+.adv-cast-overlay::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--cast-core) 27%, transparent), transparent 42%);
+  animation: adv-cast-aura 1.22s ease-out both;
+}
+.adv-cast-overlay__flare {
+  position: absolute;
+  width: min(92vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cast-core) 35%, transparent) 0%, color-mix(in srgb, var(--cast-core) 13%, transparent) 32%, transparent 68%);
+  filter: blur(5px);
+  animation: adv-cast-flare 1.22s cubic-bezier(.16,.8,.25,1) both;
+}
+.adv-cast-card {
+  --cast-foil: var(--cast-core);
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  width: min(78vw, 310px);
+  max-height: min(82vh, 610px);
+  padding: 10px 12px 14px;
+  overflow: hidden;
+  border: 2px solid var(--cast-edge);
+  border-radius: 22px;
+  color: #f8f4ff;
+  background:
+    linear-gradient(145deg, #ffffff18, transparent 19% 72%, #0008),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--cast-core) 30%, transparent), transparent 55%),
+    linear-gradient(155deg, #20263b, #0d1222 68%, #080c18);
+  box-shadow:
+    0 28px 85px #000d,
+    0 0 0 4px #060b18,
+    0 0 0 6px color-mix(in srgb, var(--cast-core) 68%, #fff),
+    0 0 42px color-mix(in srgb, var(--cast-core) 65%, transparent),
+    inset 0 1px 0 #fff9,
+    inset 0 0 22px #0009;
+  transform-origin: 50% 62%;
+  animation: adv-card-cast 1.22s cubic-bezier(.18,.82,.25,1) both;
+}
+.adv-cast-card[data-rarity="rare"] { --cast-foil: #52caff; }
+.adv-cast-card[data-rarity="epic"] { --cast-foil: #bd86ff; }
+.adv-cast-card[data-rarity="legendary"] { --cast-foil: #ffd36b; }
+.adv-cast-card[data-rarity="mythic"] { --cast-foil: #ff9ac8; }
+.adv-cast-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 26px;
+  color: var(--cast-edge);
+  text-shadow: 0 1px 6px #000;
+}
+.adv-cast-card__sigil {
+  font-size: 1.12rem;
+  color: var(--cast-edge);
+  text-shadow: 0 0 12px var(--cast-foil);
+}
+.adv-cast-card__cost {
+  display: inline-grid;
+  min-width: 32px;
+  min-height: 30px;
+  place-items: center;
+  padding: 0 7px;
+  border: 1px solid var(--cast-edge);
+  border-radius: 999px;
+  color: #061323;
+  font-weight: 900;
+  background: radial-gradient(circle at 35% 25%, #fff, #8fe5ff 56%, #2775b2);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cast-core) 60%, transparent);
+}
+.adv-cast-card__art {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  height: clamp(150px, 30vh, 230px);
+  overflow: hidden;
+  border: 2px solid var(--cast-edge);
+  border-radius: 12px;
+  background: #060a14;
+  box-shadow: 0 0 0 2px #080d19, 0 0 0 3px color-mix(in srgb, var(--cast-core) 60%, transparent), inset 0 0 22px #0009;
+}
+.adv-cast-card__art .card-art-stage,
+.adv-cast-card__art .card-art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.adv-cast-card__art .card-art-img { object-fit: contain; object-position: center; }
+.adv-cast-card__name {
+  margin: 0.1rem 0 0;
+  text-align: center;
+  color: var(--cast-edge);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.18;
+  text-shadow: 0 2px 5px #000, 0 0 15px color-mix(in srgb, var(--cast-core) 65%, transparent);
+}
+.adv-cast-card__type {
+  align-self: center;
+  padding: 0.16rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--cast-edge) 62%, transparent);
+  border-radius: 999px;
+  color: var(--cast-edge);
+  background: #0006;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.adv-cast-card__effect {
+  margin: 0;
+  padding: 0.62rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--cast-foil) 42%, transparent);
+  border-radius: 9px;
+  color: #f2efff;
+  background: linear-gradient(135deg, #080d1be8, #1a2034e8);
+  font-size: 0.84rem;
+  line-height: 1.38;
+  text-align: center;
+  box-shadow: inset 0 1px 0 #fff2;
+}
+.adv-cast-overlay__shockwave {
+  position: absolute;
+  z-index: 1;
+  width: min(42vw, 250px);
+  aspect-ratio: 1;
+  border: 2px solid color-mix(in srgb, var(--cast-edge) 80%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 18px var(--cast-core), inset 0 0 18px var(--cast-core);
+  opacity: 0;
+  animation: adv-cast-shockwave 0.62s ease-out 0.34s both;
+}
+@keyframes adv-cast-vignette {
+  0% { opacity: 0; }
+  13%, 72% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes adv-cast-aura {
+  0%, 100% { opacity: 0; transform: scale(.65); }
+  24%, 66% { opacity: 1; transform: scale(1); }
+}
+@keyframes adv-cast-flare {
+  0% { opacity: 0; transform: scale(.25) rotate(-25deg); }
+  28% { opacity: .95; transform: scale(1.05) rotate(0); }
+  72% { opacity: .55; transform: scale(1.3) rotate(15deg); }
+  100% { opacity: 0; transform: scale(1.55) rotate(25deg); }
+}
+@keyframes adv-card-cast {
+  0% { opacity: 0; transform: translate3d(0, 42vh, 0) rotate(-13deg) scale(.42); filter: blur(5px) brightness(1.8); }
+  17% { opacity: 1; transform: translate3d(0, 0, 0) rotate(4deg) scale(1.06); filter: blur(0) brightness(1.2); }
+  30%, 62% { opacity: 1; transform: translate3d(0, -5px, 0) rotate(0) scale(1); filter: brightness(1); }
+  100% { opacity: 0; transform: translate3d(0, -43vh, 0) rotate(9deg) scale(.58); filter: blur(3px) brightness(1.5); }
+}
+@keyframes adv-cast-shockwave {
+  0% { opacity: 0; transform: scale(.15); }
+  18% { opacity: .9; }
+  100% { opacity: 0; transform: scale(3.8); }
+}
+@media (max-width: 560px) {
+  .adv-cast-card { width: min(82vw, 290px); padding: 8px 9px 11px; gap: 0.42rem; }
+  .adv-cast-card__art { height: clamp(140px, 27vh, 190px); }
+  .adv-cast-card__name { font-size: 1.05rem; }
+  .adv-cast-card__effect { font-size: 0.78rem; padding: 0.5rem 0.58rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adv-cast-overlay,
+  .adv-cast-overlay::before,
+  .adv-cast-overlay__flare,
+  .adv-cast-card,
+  .adv-cast-overlay__shockwave { animation-duration: 0.01ms; }
+  .adv-cast-card { opacity: 1; transform: none; filter: none; }
+}
