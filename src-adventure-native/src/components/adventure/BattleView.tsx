@@ -1,9 +1,9 @@
 import { useI18n } from '../../i18n.tsx';
-import type { ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
 import { CardArtwork } from '../cards/CardArtwork.tsx';
 import { getCurrentEnemyIntent } from '../../engine/combat/battleEngine.ts';
-import type { EnemyDefinitionV1 } from '../../types/cardEffects.ts';
+import type { CardDefinitionV1, EnemyDefinitionV1 } from '../../types/cardEffects.ts';
 import type { BattleState, CombatantState } from '../../types/combat.ts';
 import type { Session } from '../../adventure/session.ts';
 import { canPlay } from '../../adventure/session.ts';
@@ -50,10 +50,24 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
 
 export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onLeave }: BattleViewProps): ReactElement {
   const { t } = useI18n();
+  const [castingCard, setCastingCard] = useState<CardDefinitionV1 | null>(null);
+  useEffect(() => {
+    if (!castingCard) return undefined;
+    const timeout = window.setTimeout(() => setCastingCard(null), 1220);
+    return () => window.clearTimeout(timeout);
+  }, [castingCard]);
+
   const intent = getCurrentEnemyIntent(battle, enemy);
   const attackTotal = intent.effects.reduce((sum, effect) => sum + (effect.kind === 'damage' ? effect.amount * effect.hits : 0), 0);
   const over = battle.result !== undefined;
-  const locked = over || battle.playerActionSkipped;
+  const locked = over || battle.playerActionSkipped || castingCard !== null;
+
+  const playCardWithAnimation = (card: CardDefinitionV1): void => {
+    if (castingCard !== null) return;
+    setCastingCard(card);
+    onPlay(card.id);
+  };
+
   return (
     <div className="adv-battle">
       <section className="fantasy-panel adv-enemy">
@@ -91,7 +105,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           if (!card) return null;
           const verdict = canPlay(session, id);
           return (
-            <button key={`${id}-${index}`} type="button" disabled={locked || !verdict.ok} onClick={() => onPlay(id)} title={verdict.ok ? undefined : verdict.reason}
+            <button key={`${id}-${index}`} type="button" disabled={locked || !verdict.ok} onClick={() => playCardWithAnimation(card)} title={verdict.ok ? undefined : verdict.reason}
               className={`adv-card adv-card--${card.element}${verdict.ok ? '' : ' adv-card--dim'}`}>
               <span className="adv-card__cost">{card.energyCost}</span>
               <span className="adv-card__art"><CardArtwork cardId={card.id} cardName={card.name} /></span>
@@ -103,7 +117,26 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         })}
       </section>
 
-      {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" onClick={onEndTurn}>{t("End Turn")}</button></div>}
+      {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={castingCard !== null} onClick={onEndTurn}>{t("End Turn")}</button></div>}
+
+      {castingCard && (
+        <div className={`adv-cast-overlay adv-cast-overlay--${castingCard.element}`} role="status" aria-label={castingCard.name}>
+          <div className="adv-cast-overlay__flare" />
+          <div className="adv-cast-card" data-rarity={castingCard.rarity}>
+            <div className="adv-cast-card__top">
+              <span className="adv-cast-card__sigil" aria-hidden="true">✦</span>
+              <span className="adv-cast-card__cost">{castingCard.energyCost} ✧</span>
+            </div>
+            <div className="adv-cast-card__art">
+              <CardArtwork cardId={castingCard.id} cardName={castingCard.name} />
+            </div>
+            <h2 className="adv-cast-card__name">{castingCard.name}</h2>
+            <span className="adv-cast-card__type">{t(castingCard.cardType.charAt(0).toUpperCase()+castingCard.cardType.slice(1))}</span>
+            <p className="adv-cast-card__effect">{t(castingCard.effectText)}</p>
+          </div>
+          <div className="adv-cast-overlay__shockwave" />
+        </div>
+      )}
 
       {over && (
         <div className="adv-overlay" role="dialog" aria-modal="true">
