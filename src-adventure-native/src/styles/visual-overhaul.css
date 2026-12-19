@@ -656,3 +656,47 @@ button:focus-visible,input:focus-visible,select:focus-visible {
 }
 #root .home-guide__actions button:hover { background: #597d98; }
 #root .home-guide__actions button:focus-visible { outline: 2px solid #fff1b9; outline-offset: 2px; }
+
+/* Daylight palette for all interior screens; keep battle art readable. */
+:root {
+  --bg-deep:#dbeef5; --bg-panel:#e5f2f7; --bg-panel-elevated:#f1f8fa;
+  --bg-parchment:#e4f1f5; --text-primary:#20384d; --text-secondary:#38566c;
+  --text-muted:#49657a; --border-arcane:#a7c7d7; --border-gold:#b9985d;
+  color-scheme:light;
+}
+html, body { background:#dcecf4; color:#20384d; }
+body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
+#root:has(.app-shell:not(.home-atmosphere):has(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen)) {
+  background:linear-gradient(110deg,rgba(230,244,250,.90),rgba(217,236,246,.83)),url('../assets/sky-realm.svg') center / cover fixed;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) {
+  color:#20384d;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) .fantasy-panel {
+  background:linear-gradient(145deg,#f2f8faed,#d8eaf2f2) !important;
+  border-color:#a9c7d7 !important; color:#20384d;
+  box-shadow:0 8px 24px #3e67821c;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) :is(h1,h2,h3,h4,.shop-kicker,.shop-item-category,.adv-hint,.shop-prototype-note,.deck-panel-heading small) {
+  color:#24475e !important; text-shadow:none !important;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) :is(p,small,.shop-item-copy,.shop-item-stock,.shop-item-reward,.shop-resource,.shop-wallet,.adv-legend) {
+  color:#35566b !important;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) :is(input,select) {
+  background:#f7fbfd; color:#20384d; border-color:#a1c0d0;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) .fantasy-btn--primary {
+  background:#316b89 !important; color:#fff !important; border-color:#316b89 !important;
+}
+#root .app-shell :is(.adv-screen,.eternal-vault,.deck-builder-screen,.shop-screen) .fantasy-btn--ghost {
+  background:#e4f1f6 !important; color:#24475e !important; border-color:#9dbccc !important;
+}
+#root .app-shell :is(.shop-screen,.deck-builder-screen,.eternal-vault) :is(.shop-intro,.shop-resource-strip,.shop-item-card,.summon-panel,.limited-banner-panel,.recruitment-banner-tab,.shop-main-tab,.deck-empty-library,.collection-toolbar) {
+  background:#e6f2f7 !important; color:#25465b !important; border-color:#a7c7d7 !important;
+}
+#root .app-shell :is(.shop-screen,.deck-builder-screen,.eternal-vault) :is(.is-active,.active) {
+  border-color:#4985a5 !important;
+}
+#root .app-shell .recruitment-card-front { background:#e8f2f7; color:#20384d; }
+#root .app-shell .recruitment-card-front :is(b,small) { color:#20384d !important; }
