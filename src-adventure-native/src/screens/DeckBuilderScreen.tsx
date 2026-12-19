@@ -2,7 +2,7 @@ import { useI18n } from '../i18n.tsx';
 import {useMemo,useState,type ReactElement} from 'react';
 import {CardArtwork} from '../components/cards/CardArtwork.tsx';
 import {ScreenHeader} from '../components/common/ScreenHeader.tsx';
-import {filterAndSortCollection,RARITY_COPY_LIMITS,RARITY_LABELS,MAX_DECK_BUILDER_SIZE} from '../engine/cardRules.ts';
+import {filterAndSortCollection,RARITY_LABELS,MAX_DECK_BUILDER_SIZE} from '../engine/cardRules.ts';
 import {canAddCard,getDeckCardCounts,loadDeckStore,saveDeckStore,validateDeck,type DeckStore,type SavedDeck} from '../engine/deckStorage.ts';
 import type {CollectionFilter,ElementType,OwnedCard,RarityType} from '../types/card.ts';
 interface Props{items:readonly OwnedCard[];onBack:()=>void;}
