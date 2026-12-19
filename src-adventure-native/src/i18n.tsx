@@ -277,6 +277,23 @@ const VI: Record<string,string> = {
   "✓ OPENED · VIEW CARDS": "✓ ĐÃ MỞ · XEM THẺ",
   "Room": "Phòng",
   "Join room": "Vào phòng",
+  "Ember Pack": "Gói Tro Lửa",
+  "Tidal Pack": "Gói Thủy Triều",
+  "Wild Pack": "Gói Hoang Dã",
+  "A spark of the first forge": "Tia lửa từ lò rèn đầu tiên",
+  "Treasures carried by the deep": "Báu vật được dòng nước sâu mang đến",
+  "A little mystery from every realm": "Một bí ẩn nhỏ từ mọi cõi",
+  "NEVER ABOVE YOUR MAXIMUM": "KHÔNG VƯỢT QUÁ MỨC TỐI ĐA",
+  "(never above your maximum).": "(không vượt quá mức tối đa).",
+  "Not ready": "Chưa sẵn sàng",
+  "Leave room": "Rời phòng",
+  "Emberforged Ring": "Nhẫn Lò Lửa",
+  "Tideglass Pendant": "Mặt dây Thủy Tinh",
+  "Rootbound Charm": "Bùa Rễ Cổ Thụ",
+  "Stormcall Band": "Nhẫn Gọi Bão",
+  "Dusksteel Buckle": "Khóa Thắt Lưng Thép Hoàng Hôn",
+  "Opponent": "Đối thủ",
+  "Node": "Điểm",
 };
 const EN: Record<string,string> = Object.fromEntries(Object.entries(VI).map(([en,vi])=>[vi,en]));
 const I18N_KEY = 'big-world-4-language';
