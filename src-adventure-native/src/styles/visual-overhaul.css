@@ -374,3 +374,40 @@ button:focus-visible,input:focus-visible,select:focus-visible {
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
 }
+
+
+/* Main menu: ornamental outer frame, independent of the individual buttons. */
+.menu-screen .menu-nav-panel {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid #bd9653;
+  border-radius: 24px;
+  padding: 1.35rem;
+  background: linear-gradient(145deg, #242b43, #10182c 65%, #192039);
+  box-shadow: 0 0 0 3px #101527, 0 0 0 4px #715b38,
+    0 12px 36px #0008, inset 0 0 22px #c49a4820;
+}
+.menu-screen .menu-nav-panel::before,
+.menu-screen .menu-nav-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  inset: 5px;
+  border: 1px solid #e4bd6b66;
+  border-radius: 18px;
+}
+.menu-screen .menu-nav-panel::after {
+  inset: -5px;
+  border: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 13px 13px, #ffe1a0 0 2px, #98743c 3px 5px, transparent 6px) top left / 26px 26px,
+    radial-gradient(circle at 13px 13px, #ffe1a0 0 2px, #98743c 3px 5px, transparent 6px) top right / 26px 26px,
+    radial-gradient(circle at 13px 13px, #ffe1a0 0 2px, #98743c 3px 5px, transparent 6px) bottom left / 26px 26px,
+    radial-gradient(circle at 13px 13px, #ffe1a0 0 2px, #98743c 3px 5px, transparent 6px) bottom right / 26px 26px;
+  background-repeat: no-repeat;
+}
+@media (max-width:600px) {
+  .menu-screen .menu-nav-panel { padding: .85rem; }
+}
