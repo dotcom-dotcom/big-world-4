@@ -3,6 +3,7 @@ import type { GameSettings } from '../types/settings.ts';
 const SETTINGS_STORAGE_KEY = 'eternal_deck_settings_v1';
 
 export const DEFAULT_SETTINGS: GameSettings = {
+  background: 'mountains',
   musicVolume: 70,
   sfxVolume: 85,
   animationSpeed: 'normal',
@@ -16,6 +17,7 @@ export function loadSettings(): GameSettings {
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw) as Partial<GameSettings>;
     return {
+      background: parsed.background === 'forest' || parsed.background === 'ocean' || parsed.background === 'off' ? parsed.background : 'mountains',
       musicVolume: typeof parsed.musicVolume === 'number' ? clampVolume(parsed.musicVolume) : DEFAULT_SETTINGS.musicVolume,
       sfxVolume: typeof parsed.sfxVolume === 'number' ? clampVolume(parsed.sfxVolume) : DEFAULT_SETTINGS.sfxVolume,
       animationSpeed: parsed.animationSpeed === 'fast' ? 'fast' : 'normal',
