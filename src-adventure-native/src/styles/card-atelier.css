@@ -1,0 +1,65 @@
+/* Collectible card atelier: layered enamel, engraved trim and rarity foil. */
+.card-frame--action {
+  --foil: #a9b9cc;
+  --foil-light: #e3edf6;
+  --foil-dark: #354357;
+  --foil-glow: rgba(169,185,204,.22);
+  --foil-detail: 1;
+  background: linear-gradient(145deg,rgba(255,255,255,.45),transparent 18% 72%,rgba(0,0,0,.35)),linear-gradient(115deg,var(--foil-dark),var(--foil-light) 13%,var(--foil) 28%,var(--foil-dark) 55%,var(--foil) 78%,var(--foil-light) 92%,var(--foil-dark));
+  border: 1px solid var(--foil-light);
+  box-shadow: 0 10px 24px #0009, 0 0 12px var(--foil-glow), inset 0 1px 2px #fff9;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.card-frame--action[data-rarity="rare"] { --foil:#50b8ef; --foil-light:#d1f5ff; --foil-dark:#164675; --foil-glow:rgba(60,180,255,.36); }
+.card-frame--action[data-rarity="epic"] { --foil:#b679f5; --foil-light:#f3dcff; --foil-dark:#502577; --foil-glow:rgba(174,91,255,.42); }
+.card-frame--action[data-rarity="legendary"] { --foil:#e7ac43; --foil-light:#fff0b0; --foil-dark:#704218; --foil-glow:rgba(255,183,53,.48); }
+.card-frame--action[data-rarity="mythic"] { --foil:#ed80ac; --foil-light:#ffe6bc; --foil-dark:#692d65; --foil-glow:rgba(255,104,179,.48); }
+.card-frame--action::before {
+  inset: 4px; z-index: 4; border: 1px solid var(--foil-light);
+  box-shadow: inset 0 0 0 1px #1118, 0 0 3px var(--foil-glow);
+  opacity: .75;
+}
+.card-frame--action::after {
+  inset: 8px; z-index: 4; opacity: .85;
+  background:
+    radial-gradient(circle at 0 0,var(--foil-light) 0 2px,transparent 3px),
+    radial-gradient(circle at 100% 0,var(--foil-light) 0 2px,transparent 3px),
+    radial-gradient(circle at 0 100%,var(--foil-light) 0 2px,transparent 3px),
+    radial-gradient(circle at 100% 100%,var(--foil-light) 0 2px,transparent 3px);
+}
+.card-frame--action .card-inner-bezel {
+  position:relative; isolation:isolate;
+  background: radial-gradient(ellipse at 50% -15%,color-mix(in srgb,var(--card-accent,#94a3b8) 24%,transparent),transparent 55%),
+    repeating-linear-gradient(135deg,#ffffff04 0 1px,transparent 1px 7px),
+    linear-gradient(160deg,#20263c,#111426 60%,#090e1b);
+  box-shadow:inset 0 0 0 1px #ffffff25,inset 0 0 24px #0007;
+}
+.card-frame--action .card-art-box { position:relative; isolation:isolate; border:1px solid var(--foil); box-shadow:0 0 0 2px #080b15,0 0 0 3px var(--foil-dark),0 7px 18px #0009; }
+.card-frame--action .card-art-box::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:2; border-radius:inherit;
+  background:linear-gradient(155deg,#fff3 0%,transparent 19% 72%,#0005 100%);
+  box-shadow:inset 0 0 14px #0006,inset 0 0 0 1px #fff4;
+}
+.card-frame--action .card-name { color:var(--foil-light); text-shadow:0 1px 2px #000,0 0 12px var(--foil-glow); }
+.card-frame--action .card-effect-box {
+  background:linear-gradient(145deg,#080b16e8,#171b30e8);
+  border:1px solid color-mix(in srgb,var(--foil) 45%,transparent);
+  box-shadow:inset 0 1px 0 #fff2,inset 0 -1px 0 #0008;
+}
+.card-frame--action .card-skill-label { color:var(--foil-light); }
+.card-frame--action .card-bottom-row { border-top:1px solid color-mix(in srgb,var(--foil) 40%,transparent); }
+.card-frame--action .card-rarity-label { color:var(--foil-light); text-shadow:0 0 9px var(--foil-glow); }
+.card-frame--action .card-rarity-dot { background:var(--foil); box-shadow:0 0 8px var(--foil); }
+.card-frame--action .card-type-tag { border-color:color-mix(in srgb,var(--foil) 45%,transparent); color:var(--foil-light); background:#0005; }
+.card-frame--action.card-frame--owned:hover:not(.card-frame--modal) { transform:translateY(-6px); box-shadow:0 18px 32px #000a,0 0 24px var(--foil-glow); }
+.card-frame--action:focus-visible { outline:2px solid var(--foil-light); outline-offset:4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .card-frame--action[data-rarity="legendary"] .card-art-box::after,
+  .card-frame--action[data-rarity="mythic"] .card-art-box::after {
+    background:linear-gradient(115deg,transparent 28%,#ffffff18 42%,#fff5 49%,transparent 62%) 180% 0/250% 100%,linear-gradient(155deg,#fff2,transparent 25%,#0004);
+    animation:card-foil-sweep 6s ease-in-out infinite;
+  }
+  .card-frame--action[data-rarity="mythic"] .card-art-box::after { animation-duration:4s; }
+  @keyframes card-foil-sweep { 0%,35% {background-position:180% 0,0 0} 65%,100% {background-position:-80% 0,0 0} }
+}
+@media (prefers-reduced-motion: reduce) { .card-frame--action { transition:none; } }
