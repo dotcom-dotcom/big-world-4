@@ -1,7 +1,8 @@
+import { sceneArtwork } from "./sceneArtwork";
 /** Curated, hand-authored vector artwork for every playable card. Raster concept-art fallbacks are intentionally retired. */
 const BASE = import.meta.env.BASE_URL;
 
-export const CARD_ART_FILES: Readonly<Record<string, string>> = {
+const LEGACY_ART_FILES: Readonly<Record<string, string>> = {
   'fire-ember-slash': `${BASE}art/cards/vector-fire-ember-slash.svg`,
   'fire-cinder-guard': `${BASE}art/cards/vector-fire-cinder-guard.svg`,
   'fire-flame-juggler': `${BASE}art/cards/vector-fire-flame-juggler.svg`,
@@ -73,3 +74,8 @@ export const CARD_ART_FILES: Readonly<Record<string, string>> = {
   'dark-abyssal-throne': `${BASE}art/cards/vector-dark-abyssal-throne.svg`,
   'dark-nightfall': `${BASE}art/cards/vector-dark-nightfall.svg`,
 };
+
+// Prefer the original scene for every named card; keep old paths as a safe fallback.
+export const CARD_ART_FILES: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(LEGACY_ART_FILES).map(([id, fallback]) => [id, sceneArtwork(id) ?? fallback])
+);
