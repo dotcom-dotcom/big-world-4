@@ -864,3 +864,11 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 .realm-option.is-selected{border-color:#087744;box-shadow:0 0 0 2px #08774444}
 .realm-preview{display:block;width:100%;aspect-ratio:16/9;background:#c7d9e1 center/cover no-repeat;border-radius:7px}
 .realm-check{position:absolute;top:12px;right:12px;background:#087744;color:white;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:bold}
+
+/* Make scenery controls visible on the home screen; remove old competing backdrop. */
+#root:has(.home-atmosphere)::before,#root:has(.home-atmosphere)::after{display:none!important;animation:none!important}
+#root .home-atmosphere .menu-screen > .realm-settings{grid-column:1/-1;position:relative;z-index:3;background:#eef7f9!important;border:1px solid #8caebc!important;border-radius:16px;box-shadow:0 4px 16px #163a4d30}
+#root .home-atmosphere .realm-settings :is(h2,p,strong){color:#15364a!important;text-shadow:none!important}
+#root .home-atmosphere .realm-settings .realm-option{color:#17364b!important;background:#f4f9fb!important}
+#root .home-atmosphere .realm-settings .realm-option.is-selected{border-color:#087744}
+#root .home-atmosphere .menu-hero{background:rgba(25,49,66,.78);padding:16px;border-radius:12px}
