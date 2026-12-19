@@ -55,6 +55,7 @@ export function MainMenuScreen({
   const { t } = useI18n();
   return (
     <main className="menu-screen">
+      <RealmPicker settings={settings} onChange={onSettingsChange} />
       <section className="menu-hero">
         <span className="menu-eyebrow">{t('Cartoon Fantasy Card RPG')}</span>
         <h1 className="menu-title">LEGENDS OF THE ETERNAL DECK</h1>
@@ -119,7 +120,6 @@ export function MainMenuScreen({
           );
         })}
       </nav>
-      <RealmPicker settings={settings} onChange={onSettingsChange} />
     </main>
   );
 }
