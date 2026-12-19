@@ -42,7 +42,7 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
       >
           <div className="card-inner-bezel card-detail-inner">
           <div className="card-detail-heading">
-            <span className="energy-crystal" title={`Energy Cost: ${card.energyCost}`}>
+            <span className="energy-crystal" title={`${t("Energy Cost")}: ${card.energyCost}`}>
               {card.energyCost}
             </span>
             <div className="card-detail-title-group">
@@ -74,12 +74,12 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
           </section>
 
           <blockquote className="card-lore-quote">
-            “{card.loreText}”
+            “{t(card.loreText)}”
           </blockquote>
 
           <div className="card-stats-footer card-detail-footer">
-            <span className="stat-chip">Owned: ×{quantity}</span>
-            <span className="stat-chip">Copy limit: {copyLimit}</span>
+            <span className="stat-chip">{t("Owned:")} ×{quantity}</span>
+            <span className="stat-chip">{t("Copy limit:")} {copyLimit}</span>
             <span className="stat-chip">{card.id}</span>
           </div>
         </div>
