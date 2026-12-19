@@ -201,3 +201,118 @@
 @media (max-width:560px) {
   .card-frame-corner { width:22px; height:22px; }
 }
+
+/* FORGED OUTER FRAME — one continuous metal casting, not decorative stickers. */
+.card-frame.card-frame--action {
+  --foil:#aebdce;
+  --foil-light:#f1f6fb;
+  --foil-dark:#26364c;
+  --foil-glow:rgba(164,190,222,.25);
+  --frame-edge:9px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:var(--frame-edge);
+  border:2px solid transparent;
+  border-radius:23px;
+  background:
+    linear-gradient(150deg,#1d2b43 0%,#111a2b 48%,#080f1d 100%) padding-box,
+    linear-gradient(138deg,
+      #ffffff 0%,var(--foil-light) 2%,var(--foil) 5%,
+      var(--foil-dark) 10%,#172338 16%,var(--foil) 21%,
+      var(--foil-light) 24%,var(--foil-dark) 31%,
+      #0d1728 48%,var(--foil-dark) 65%,
+      var(--foil) 76%,var(--foil-light) 82%,
+      var(--foil-dark) 91%,#f7fbff 100%) border-box;
+  box-shadow:
+    0 18px 34px #000b,
+    0 4px 8px #0009,
+    0 0 0 1px #020713,
+    0 0 18px var(--foil-glow),
+    inset 0 1px 0 #ffffffa8,
+    inset 0 -3px 5px #000b;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.card-frame.card-frame--action[data-rarity="common"] {
+  --foil:#9aa9bb; --foil-light:#edf3fa; --foil-dark:#27374c; --foil-glow:rgba(169,190,216,.2);
+}
+.card-frame.card-frame--action[data-rarity="rare"] {
+  --foil:#47b8ec; --foil-light:#e0faff; --foil-dark:#123c67; --foil-glow:rgba(53,178,255,.38);
+}
+.card-frame.card-frame--action[data-rarity="epic"] {
+  --foil:#a96be5; --foil-light:#f3e4ff; --foil-dark:#45205f; --foil-glow:rgba(174,105,255,.42);
+}
+.card-frame.card-frame--action[data-rarity="legendary"] {
+  --foil:#d7a33e; --foil-light:#fff2bd; --foil-dark:#654018; --foil-glow:rgba(255,188,72,.48);
+}
+.card-frame.card-frame--action[data-rarity="mythic"] {
+  --foil:#d879a8; --foil-light:#ffe9da; --foil-dark:#542448; --foil-glow:rgba(255,115,181,.5);
+}
+/* Inner bevel: polished edge catches light; dark channel separates it from the plate. */
+.card-frame.card-frame--action::before {
+  content:"";
+  position:absolute;
+  inset:3px;
+  z-index:2;
+  border:1px solid color-mix(in srgb,var(--foil-light) 78%,transparent);
+  border-radius:17px;
+  box-shadow:
+    inset 0 1px 0 #ffffff85,
+    inset 0 0 0 2px color-mix(in srgb,var(--foil-dark) 80%,transparent),
+    inset 0 -2px 5px #0009,
+    0 0 0 1px #030916;
+  opacity:.94;
+  pointer-events:none;
+}
+/* Four inset rivets and fine corner engraving are part of the metal rail. */
+.card-frame.card-frame--action::after {
+  content:"";
+  position:absolute;
+  inset:1px;
+  z-index:3;
+  border-radius:20px;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 11px 11px,var(--foil-light) 0 1.6px,var(--foil-dark) 2px 3px,transparent 3.6px),
+    radial-gradient(circle at calc(100% - 11px) 11px,var(--foil-light) 0 1.6px,var(--foil-dark) 2px 3px,transparent 3.6px),
+    radial-gradient(circle at 11px calc(100% - 11px),var(--foil-light) 0 1.6px,var(--foil-dark) 2px 3px,transparent 3.6px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px),var(--foil-light) 0 1.6px,var(--foil-dark) 2px 3px,transparent 3.6px),
+    linear-gradient(var(--foil-light),var(--foil-light)) 19px 7px/24px 1px no-repeat,
+    linear-gradient(90deg,var(--foil-light),var(--foil-light)) 7px 19px/1px 24px no-repeat,
+    linear-gradient(var(--foil-light),var(--foil-light)) calc(100% - 43px) 7px/24px 1px no-repeat,
+    linear-gradient(90deg,var(--foil-light),var(--foil-light)) calc(100% - 8px) 19px/1px 24px no-repeat,
+    linear-gradient(var(--foil-light),var(--foil-light)) 19px calc(100% - 8px)/24px 1px no-repeat,
+    linear-gradient(90deg,var(--foil-light),var(--foil-light)) 7px calc(100% - 43px)/1px 24px no-repeat,
+    linear-gradient(var(--foil-light),var(--foil-light)) calc(100% - 43px) calc(100% - 8px)/24px 1px no-repeat,
+    linear-gradient(90deg,var(--foil-light),var(--foil-light)) calc(100% - 8px) calc(100% - 43px)/1px 24px no-repeat;
+  opacity:.62;
+}
+.card-frame.card-frame--action > .card-inner-bezel {
+  position:relative;
+  z-index:1;
+  border:1px solid color-mix(in srgb,var(--foil) 48%,#111827);
+  border-radius:13px;
+  box-shadow:
+    inset 0 1px 0 #ffffff20,
+    inset 0 0 0 1px #0008,
+    inset 0 0 22px #0008;
+}
+.card-frame.card-frame--action .card-energy-cost-badge { z-index:5; }
+.card-frame.card-frame--action .card-frame-ornaments { display:none; }
+.card-frame.card-frame--action.card-frame--owned:hover:not(.card-frame--modal) {
+  transform:translateY(-5px);
+  box-shadow:0 24px 42px #000c,0 0 26px var(--foil-glow),inset 0 1px 0 #ffffffb0;
+}
+.card-frame.card-frame--action:focus-visible {
+  outline:2px solid var(--foil-light);
+  outline-offset:4px;
+}
+.card-frame.card-frame--action.card-frame--unowned::after { opacity:.3; }
+.card-frame.card-frame--action.card-frame--modal { --frame-edge:11px; border-radius:27px; }
+.card-frame.card-frame--action.card-frame--modal::before { border-radius:20px; }
+.card-frame.card-frame--action.card-frame--modal::after { border-radius:24px; }
+@media(max-width:560px) {
+  .card-frame.card-frame--action { --frame-edge:6px; border-radius:17px; }
+  .card-frame.card-frame--action::before { inset:2px; border-radius:13px; }
+  .card-frame.card-frame--action::after { border-radius:15px; opacity:.45; }
+}
