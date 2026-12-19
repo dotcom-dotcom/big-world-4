@@ -836,3 +836,19 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 .deck-full-tile[data-element=dark] .card-art-particles i{color:#c88aff;background:#c88aff;border-radius:50%;--dx:-12px;--dy:10px}
 @keyframes element-drift{0%,100%{transform:translate(0,0) scale(.65);opacity:.35}50%{transform:translate(var(--dx,5px),var(--dy,-10px)) scale(1.15);opacity:1}}
 @media(prefers-reduced-motion:reduce){.deck-full-tile .card-art-particles i{animation:none!important}}
+
+/* Daylight realm: fixed scenery behind the interface. */
+#root {background:transparent!important;}
+#root::before {display:none!important}
+#root .app-shell {isolation:isolate; background:transparent!important}
+#root .app-shell::before {
+ content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+ background:#a6cdd4 url('/realm-landscape.svg') center center / cover no-repeat;
+ transform-origin:center; animation:realm-pan 32s ease-in-out infinite alternate;
+}
+#root .app-shell::after {
+ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+ background:linear-gradient(180deg,rgba(224,244,250,.08),rgba(20,48,60,.12));
+}
+@keyframes realm-pan {from{transform:scale(1.02) translateX(-.4%)}to{transform:scale(1.08) translateX(.4%)}}
+@media(prefers-reduced-motion:reduce){#root .app-shell::before{animation:none;transform:none}}
