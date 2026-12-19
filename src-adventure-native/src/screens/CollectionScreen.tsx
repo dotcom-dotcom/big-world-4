@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n.tsx';
 import { useMemo, useState, type ReactElement } from 'react';
 import { CardDetailModal } from '../components/cards/CardDetailModal.tsx';
 import { CardView } from '../components/cards/CardView.tsx';
@@ -56,6 +57,7 @@ const INITIAL_FILTER: CollectionFilter = {
 };
 
 export function CollectionScreen({ items, onBack }: CollectionScreenProps): ReactElement {
+  const { t } = useI18n();
   const [filter, setFilter] = useState<CollectionFilter>(INITIAL_FILTER);
   const [showcaseOnly, setShowcaseOnly] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<OwnedCard | null>(null);
@@ -74,8 +76,8 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
       <div className="vault-rune-backdrop" aria-hidden="true" />
 
       <ScreenHeader
-        title="Eternal Vault"
-        subtitle={`Gilded Relic & Mythic Ink • ${summary.uniqueOwned}/${summary.totalCatalog} relics catalogued`}
+        title={t("Eternal Vault")}
+        subtitle={`${t("Gilded Relic & Mythic Ink")} • ${summary.uniqueOwned}/${summary.totalCatalog} ${t("relics catalogued")}`}
         onBack={onBack}
         rightSlot={
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -84,14 +86,14 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
               className={`fantasy-btn ${showcaseOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`}
               onClick={() => setShowcaseOnly(true)}
             >
-              5-Rarity Art Showcase
+              {t("5-Rarity Art Showcase")}
             </button>
             <button
               type="button"
               className={`fantasy-btn ${!showcaseOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`}
               onClick={() => setShowcaseOnly(false)}
             >
-              All Cards ({items.length})
+              {t("All Cards")} ({items.length})
             </button>
           </div>
         }
@@ -102,10 +104,10 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
           <input
             type="search"
             className="fantasy-input"
-            placeholder="Search relic name, effect, or element..."
+            placeholder="{t("Search relic name, effect, or element...")}"
             value={filter.search}
             onChange={(e) => setFilter((prev) => ({ ...prev, search: e.target.value }))}
-            aria-label="Search cards"
+            aria-label={t("Search cards")}
           />
 
           <select
@@ -117,13 +119,13 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
                 cardType: e.target.value as CardType | 'all',
               }))
             }
-            aria-label="Filter by card type"
+            aria-label={t("Filter by card type")}
           >
-            <option value="all">All Types</option>
-            <option value="attack">Attack</option>
-            <option value="skill">Skill</option>
-            <option value="power">Power</option>
-            <option value="spell">Spell</option>
+            <option value="all">{t("All Types")}</option>
+            <option value="attack">{t("Attack")}</option>
+            <option value="skill">{t("Skill")}</option>
+            <option value="power">{t("Power")}</option>
+            <option value="spell">{t("Spell")}</option>
           </select>
 
           <select
@@ -135,16 +137,16 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
                 sortBy: e.target.value as CollectionFilter['sortBy'],
               }))
             }
-            aria-label="Sort cards"
+            aria-label={t("Sort cards")}
           >
-            <option value="rarity">Sort: Rarity</option>
-            <option value="cost">Sort: Energy Cost</option>
-            <option value="element">Sort: Element</option>
-            <option value="name">Sort: Name</option>
+            <option value="rarity">{t("Sort: Rarity")}</option>
+            <option value="cost">{t("Sort: Energy Cost")}</option>
+            <option value="element">{t("Sort: Element")}</option>
+            <option value="name">{t("Sort: Name")}</option>
           </select>
         </div>
 
-        <div className="filter-row" role="group" aria-label="Filter by element">
+        <div className="filter-row" role="group" aria-label={t("Filter by element")}>
           <button
             type="button"
             className={`filter-chip ${filter.element === 'all' ? 'filter-chip--active' : ''}`}
@@ -165,7 +167,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
           ))}
         </div>
 
-        <div className="filter-row" role="group" aria-label="Filter by rarity">
+        <div className="filter-row" role="group" aria-label={t("Filter by rarity")}>
           <button
             type="button"
             className={`filter-chip ${filter.rarity === 'all' ? 'filter-chip--active' : ''}`}
@@ -180,7 +182,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
               className={`filter-chip ${filter.rarity === rarity ? 'filter-chip--active' : ''}`}
               onClick={() => setFilter((prev) => ({ ...prev, rarity: rarity }))}
             >
-              {RARITY_LABELS[rarity]}
+              {t(RARITY_LABELS[rarity])}
             </button>
           ))}
         </div>
@@ -188,7 +190,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
 
       {visibleItems.length === 0 ? (
         <div className="fantasy-panel placeholder-panel">
-          <h2 style={{ margin: 0 }}>No matching relics</h2>
+          <h2 style={{ margin: 0 }}>{t("No matching relics")}</h2>
           <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
             Try clearing your search query or switching to All Cards.
           </p>
