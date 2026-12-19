@@ -63,7 +63,7 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
             <span className="card-rarity-dot" aria-hidden="true" />
             {t(RARITY_LABELS[card.rarity])}
           </span>
-          <span className="card-inspect-hint"{t('Inspect card ↗')}</span>
+          <span className="card-inspect-hint">{t('Inspect card ↗')}</span>
         </div>
       </div>
     </button>
