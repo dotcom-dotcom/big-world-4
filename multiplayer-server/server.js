@@ -13,6 +13,7 @@ const server=http.createServer(async(req,res)=>{
  const send=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','Access-Control-Allow-Origin':origin,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Allow-Methods':'GET, POST, OPTIONS'});res.end(JSON.stringify(data));};
  if(req.method==='OPTIONS')return send(200,{});
  const u=new URL(req.url,'http://localhost');
+ if(u.pathname==='/' && req.method==='GET'){res.writeHead(302,{'Location':origin,'Cache-Control':'no-store'});return res.end();}
  if(u.pathname==='/health')return send(200,{ok:true});
  if(req.headers.origin && req.headers.origin!==origin)return send(403,{error:'Origin not allowed'});
  if(u.pathname==='/session'&&req.method==='POST')return send(200,{token:token()});
