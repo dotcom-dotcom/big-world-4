@@ -872,3 +872,13 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 #root .home-atmosphere .realm-settings .realm-option{color:#17364b!important;background:#f4f9fb!important}
 #root .home-atmosphere .realm-settings .realm-option.is-selected{border-color:#087744}
 #root .home-atmosphere .menu-hero{background:rgba(25,49,66,.78);padding:16px;border-radius:12px}
+
+/* Keep the landscape selector above the fold, independent of menu grid ordering. */
+#root .home-atmosphere .menu-screen { display:grid!important; grid-template-columns:minmax(0,1fr)!important; }
+#root .home-atmosphere .menu-screen > .realm-settings { order:-10!important; grid-column:1/-1!important; display:block!important; visibility:visible!important; opacity:1!important; }
+#root .home-atmosphere .realm-options { display:grid!important; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; }
+#root .home-atmosphere .realm-option { display:flex!important; min-width:0; }
+#root .app-shell::before { z-index:0!important; }
+#root .app-shell::after { z-index:0!important; pointer-events:none; }
+#root .app-shell > * { position:relative; z-index:1; }
+#root .app-shell > .app-language-switcher { z-index:10; }
