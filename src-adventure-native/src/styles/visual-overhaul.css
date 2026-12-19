@@ -640,3 +640,19 @@ button:focus-visible,input:focus-visible,select:focus-visible {
 .adv-node-panel { display:flex; flex-direction:column; gap:12px; align-items:stretch; padding:clamp(16px,3vw,32px); }
 .adv-node-panel > button { align-self:flex-start; }
 .adv-node-panel h2 { color:#ffe1a1; margin:0; }
+
+/* Useful navigation in the open landscape beside the main menu. */
+#root .home-atmosphere .home-guide {
+  width: min(100%, 420px); margin-top: 20px; padding: 18px;
+  border-radius: 14px; background: rgba(27, 48, 69, .82);
+  color: #fff4dc; text-shadow: none; box-sizing: border-box;
+}
+.home-guide__heading { font-weight: 700; font-size: 1.1rem; }
+.home-guide p { color: #e2edf5; font-size: .92rem; line-height: 1.5; margin: 8px 0 14px; }
+.home-guide__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#root .home-guide__actions button {
+  border: 0; border-radius: 8px; padding: 9px 13px; cursor: pointer;
+  background: #49667e; color: #fff8e8; font: inherit; font-size: .88rem;
+}
+#root .home-guide__actions button:hover { background: #597d98; }
+#root .home-guide__actions button:focus-visible { outline: 2px solid #fff1b9; outline-offset: 2px; }
