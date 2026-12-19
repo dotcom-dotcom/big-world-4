@@ -56,7 +56,7 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, musicVolume: Number(e.target.value) })
             }
-            aria-label="{t('Music Volume')}"
+            aria-label={t('Music Volume')}
           />
         </div>
 
@@ -75,7 +75,7 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, sfxVolume: Number(e.target.value) })
             }
-            aria-label="{t('Sound Effects Volume')}"
+            aria-label={t('Sound Effects Volume')}
           />
         </div>
 
@@ -95,7 +95,7 @@ export function SettingsScreen({
                 animationSpeed: e.target.value === 'fast' ? 'fast' : 'normal',
               })
             }
-            aria-label="{t('Animation Speed')}"
+            aria-label={t('Animation Speed')}
           >
             <option value="normal">{t('Normal')}</option>
             <option value="fast">{t('Fast')}</option>
@@ -115,7 +115,7 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, reducedMotion: e.target.checked })
             }
-            aria-label="{t('Reduced Motion')}"
+            aria-label={t('Reduced Motion')}
           />
         </div>
 
@@ -132,7 +132,7 @@ export function SettingsScreen({
             onChange={(e) =>
               onChange({ ...settings, showKeyboardHints: e.target.checked })
             }
-            aria-label="{t('Keyboard Shortcuts')}"
+            aria-label={t('Keyboard Shortcuts')}
           />
         </div>
       </div>
