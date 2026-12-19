@@ -56,8 +56,8 @@ export function StarterRecruitmentScreen({ progress, onOpenPack, onContinue }: P
                 <div className="starter-reward-card__art"><CardArtwork cardId={item.card.id} cardName={item.card.name} /></div>
                 <div className="starter-reward-card__info">
                   <strong>{item.card.name}</strong>
-                  <span className={`rarity-${item.card.rarity}`}>{RARITY_LABELS[item.card.rarity]} · {item.card.element}</span>
-                  <p>{item.card.effectText}</p>
+                  <span className={`rarity-${item.card.rarity}`}>{t(RARITY_LABELS[item.card.rarity])} · {t(item.card.element.charAt(0).toUpperCase() + item.card.element.slice(1))}</span>
+                  <p>{t(item.card.effectText)}</p>
                 </div>
               </article>
             ))}
