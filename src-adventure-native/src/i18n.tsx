@@ -136,9 +136,6 @@ const VI: Record<string, string> = {
   "Useful supplies, sealed relic chests and recruitment materials. Stock refreshes daily.": "Vật phẩm hữu ích, rương di vật niêm phong và nguyên liệu chiêu mộ. Hàng được làm mới mỗi ngày.",
   "Fate favours the bold.": "Vận mệnh ưu ái người dũng cảm.",
   "Choose a recruitment gate and discover cards for your collection.": "Chọn cổng chiêu mộ để khám phá thẻ mới cho bộ sưu tập.",
-  "Chiêu mộ thường": "Standard Recruitment",
-  "Chiêu mộ cao cấp": "Premium Recruitment",
-  "Chiêu mộ giới hạn": "Limited Recruitment",
   "Event Recruitment": "Chiêu mộ sự kiện",
   "Exclusive cards will only appear here during special events. This gate is reserved for future limited banners.": "Thẻ độc quyền chỉ xuất hiện tại đây trong các sự kiện đặc biệt. Cổng này dành cho banner giới hạn trong tương lai.",
   "COMING SOON": "SẮP RA MẮT",
@@ -467,6 +464,7 @@ const VI: Record<string, string> = {
   "A whisper drains the color from living things.": "Một lời thì thầm rút cạn sắc màu khỏi vạn vật.",
   "The throne feeds its sovereign from the dark between worlds.": "Ngai vàng nuôi dưỡng chủ nhân bằng bóng tối giữa các thế giới.",
   "The final dusk demands a price from every star.": "Hoàng hôn cuối cùng đòi mỗi vì sao phải trả giá.",
+  "Limited Recruitment": "Chiêu mộ giới hạn",
 };
 
 const EN: Record<string, string> = Object.fromEntries(
