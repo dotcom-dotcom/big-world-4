@@ -816,3 +816,23 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 #root .deck-builder-screen .deck-art-tile:disabled{opacity:.85 !important}
 #root .deck-builder-screen .deck-art-tick{z-index:3;color:#fff;background:#087744}
 #root .deck-builder-screen .deck-art-count{z-index:3}
+
+/* Full card deck picker; each element has its own particle motion. */
+.deck-full-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px;align-items:start}
+.deck-full-tile{position:relative;min-width:0}
+.deck-full-tile .card-frame{width:100%;height:100%;opacity:1!important}
+.deck-full-tick{position:absolute;right:8px;top:8px;z-index:8;pointer-events:none;background:#087744;color:white;border:2px solid white;border-radius:20px;padding:3px 8px;font-weight:800;box-shadow:0 2px 8px #0008}
+.deck-full-extra{position:absolute;right:8px;bottom:8px;z-index:8;background:#17334d;color:white;border:1px solid white;border-radius:8px;padding:5px 9px;cursor:pointer}
+.deck-full-extra:disabled{display:none}
+.deck-full-tile :is(.card-name,.card-skill-text,.card-skill-label){color:#fff!important;text-shadow:0 1px 3px #000!important;opacity:1!important}
+.deck-full-tile .card-effect-box{background:#142236!important}
+.deck-full-tile .card-art-particles i{animation:element-drift 3s ease-in-out infinite!important;box-shadow:0 0 8px currentColor}
+.deck-full-tile[data-element=fire] .card-art-particles i{color:#ffad45;background:#ffad45;border-radius:70% 10% 70% 40%;--dx:8px;--dy:-22px}
+.deck-full-tile[data-element=water] .card-art-particles i{color:#71e9ff;background:#71e9ff;border-radius:50%;--dx:18px;--dy:9px}
+.deck-full-tile[data-element=nature] .card-art-particles i{color:#a3f45d;background:#a3f45d;border-radius:80% 0 80% 0;--dx:15px;--dy:-15px}
+.deck-full-tile[data-element=lightning] .card-art-particles i{color:#d6b5ff;background:#d6b5ff;clip-path:polygon(50% 0,100% 0,60% 40%,100% 40%,0 100%,35% 55%,0 55%);width:7px;height:13px;--dx:5px;--dy:-5px;animation-duration:1s!important}
+.deck-full-tile[data-element=earth] .card-art-particles i{color:#e9bc79;background:#e9bc79;border-radius:1px;--dx:-7px;--dy:12px}
+.deck-full-tile[data-element=light] .card-art-particles i{color:#fff4b5;background:#fff4b5;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);width:10px;height:10px;--dx:0px;--dy:-12px}
+.deck-full-tile[data-element=dark] .card-art-particles i{color:#c88aff;background:#c88aff;border-radius:50%;--dx:-12px;--dy:10px}
+@keyframes element-drift{0%,100%{transform:translate(0,0) scale(.65);opacity:.35}50%{transform:translate(var(--dx,5px),var(--dy,-10px)) scale(1.15);opacity:1}}
+@media(prefers-reduced-motion:reduce){.deck-full-tile .card-art-particles i{animation:none!important}}
