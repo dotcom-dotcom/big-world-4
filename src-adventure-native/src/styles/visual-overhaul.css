@@ -700,3 +700,72 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 }
 #root .app-shell .recruitment-card-front { background:#e8f2f7; color:#20384d; }
 #root .app-shell .recruitment-card-front :is(b,small) { color:#20384d !important; }
+
+
+/* Interior redesign: daylight realm, with a shared visual language across destinations. */
+#root:has(.app-shell:not(.home-atmosphere)) {
+  background: linear-gradient(115deg,rgba(231,245,250,.90),rgba(212,234,245,.84)),
+    url('../assets/aurora-lake.svg') center / cover fixed;
+}
+#root .app-shell:not(.home-atmosphere) {
+  color: #233e52;
+}
+#root .app-shell:not(.home-atmosphere) :is(.screen-header,.fantasy-panel,.settings-grid,.arena-waiting,.shop-screen,.eternal-vault,.deck-builder-screen,.adv-screen) {
+  color: #233e52;
+}
+#root .app-shell:not(.home-atmosphere) .fantasy-panel,
+#root .app-shell:not(.home-atmosphere) .arena-waiting {
+  background: linear-gradient(145deg,#f7fbfcf5,#dfedf4f5) !important;
+  border: 1px solid #a9c8d8 !important;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #426e891c, inset 0 1px 0 #fff;
+  backdrop-filter: none;
+}
+#root .app-shell:not(.home-atmosphere) :is(.screen-header,.setting-row,.deck-workspace,.collection-toolbar,.adv-node-panel,.adv-run,.arena-waiting,.shop-intro,.shop-item-card,.summon-panel,.limited-banner-panel,.deck-overview-panel,.deck-selected-panel,.deck-collection-panel) :is(h1,h2,h3,h4,strong,p,small,label) {
+  color: #294b62 !important;
+  text-shadow: none !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.screen-header,.setting-row,.deck-workspace,.collection-toolbar,.adv-screen,.shop-screen,.eternal-vault) :is(input:not([type=range]):not([type=checkbox]),select,textarea) {
+  background: #f8fcfd !important;
+  color: #203e54 !important;
+  border-color: #9bbccc !important;
+}
+#root .app-shell:not(.home-atmosphere) .fantasy-btn--ghost {
+  background: #edf6fa !important; color: #28516a !important;
+  border-color: #9bbccc !important; box-shadow: none;
+}
+#root .app-shell:not(.home-atmosphere) .fantasy-btn--primary {
+  background: linear-gradient(135deg,#397c9b,#285c80) !important;
+  color: #fff !important; border-color: #285c80 !important;
+  box-shadow: 0 4px 12px #315c762b;
+}
+#root .app-shell:not(.home-atmosphere) .fantasy-btn--primary:disabled { opacity: .48; }
+#root .app-shell:not(.home-atmosphere) :is(.shop-main-tab,.recruitment-banner-tab,.shop-item-card,.deck-pick-card,.deck-empty-library,.deck-notice,.deck-selected-card,.placeholder-panel,.adv-reward-card) {
+  background: linear-gradient(145deg,#f3f9fc,#deedf4) !important;
+  color: #294b62 !important;
+  border-color: #a9c8d8 !important;
+  box-shadow: 0 4px 14px #426e891a;
+}
+#root .app-shell:not(.home-atmosphere) :is(.shop-main-tab,.recruitment-banner-tab,.deck-pick-card,.adv-reward-card):is(.active,.is-active,[aria-selected=true]) {
+  background: #c8e3f0 !important; border-color: #5185a1 !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.shop-resource-strip,.shop-wallet,.shop-resource,.shop-item-copy,.shop-item-stock,.shop-item-reward,.deck-panel-heading,.deck-empty-hint,.adv-hint,.adv-legend,.adv-reward-card span,.arena-waiting__subtitle,.arena-waiting__status,.arena-waiting__player) {
+  color: #345970 !important;
+  text-shadow: none !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.shop-resource-strip,.shop-wallet,.arena-waiting__player) {
+  background: #e5f2f7 !important; border-color: #aac8d8 !important;
+}
+#root .app-shell:not(.home-atmosphere) :is(.vault-rune-backdrop) { opacity: .15; }
+#root .app-shell:not(.home-atmosphere) .settings-grid {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 16px;
+}
+#root .app-shell:not(.home-atmosphere) .setting-row { padding: 20px; }
+#root .app-shell:not(.home-atmosphere) :is(.fantasy-input,.fantasy-select) { border-radius: 10px; }
+#root .app-shell:not(.home-atmosphere) :is(.fantasy-btn,.shop-main-tab,.deck-pick-card):focus-visible {
+  outline: 3px solid #397c9b; outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  #root .app-shell:not(.home-atmosphere) .fantasy-panel { border-radius: 12px; }
+  #root .app-shell:not(.home-atmosphere) .setting-row { padding: 14px; }
+}
