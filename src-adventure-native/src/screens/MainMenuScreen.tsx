@@ -1,6 +1,5 @@
 import { useI18n } from '../i18n.tsx';
 import type { ReactElement } from 'react';
-import { RealmPicker } from '../components/RealmPicker.tsx';
 import type { GameSettings } from '../types/settings.ts';
 import { MAIN_MENU_ITEMS } from '../data/menuConfig.ts';
 import type { ScreenId } from '../types/navigation.ts';
@@ -47,7 +46,6 @@ function renderMenuIcon(id: string): ReactElement {
 }
 
 export function MainMenuScreen({
-  settings, onSettingsChange,
   totalUniqueCards,
   totalOwnedCopies,
   onNavigate,
@@ -55,7 +53,6 @@ export function MainMenuScreen({
   const { t } = useI18n();
   return (
     <main className="menu-screen">
-      <RealmPicker settings={settings} onChange={onSettingsChange} />
       <section className="menu-hero">
         <span className="menu-eyebrow">{t('Cartoon Fantasy Card RPG')}</span>
         <h1 className="menu-title">LEGENDS OF THE ETERNAL DECK</h1>
