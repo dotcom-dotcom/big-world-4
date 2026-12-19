@@ -99,7 +99,7 @@ export function MainMenuScreen({
 
               {item.badge && (
                 <span className={`menu-badge ${item.locked ? 'menu-badge--locked' : ''}`}>
-                  {item.badge}
+                  {t(item.badge)}
                 </span>
               )}
             </button>
