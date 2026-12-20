@@ -12,10 +12,10 @@ const corner: [number, number][] = [
 function corners(rarity: RarityType): [number, number][][] {
   const s = burnSize[rarity];
   return [
-    corner.slice(1).map(([x,y]) => [x*s,y*s]).reverse(),
-    corner.slice(1).map(([x,y]) => [240-x*s,y*s]),
-    corner.slice(1).map(([x,y]) => [240-x*s,360-y*s]).reverse(),
-    corner.slice(1).map(([x,y]) => [x*s,360-y*s]),
+    corner.slice(1).map(([x,y]): [number, number] => [x*s,y*s]).reverse(),
+    corner.slice(1).map(([x,y]): [number, number] => [240-x*s,y*s]),
+    corner.slice(1).map(([x,y]): [number, number] => [240-x*s,360-y*s]).reverse(),
+    corner.slice(1).map(([x,y]): [number, number] => [x*s,360-y*s]),
   ];
 }
 export function fireCardCutout(rarity: RarityType): string {
