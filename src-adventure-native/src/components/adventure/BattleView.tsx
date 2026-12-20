@@ -25,20 +25,6 @@ const STATUS_LABEL: Record<string, string> = {
   shield: '🛡️ Shield', regeneration: '💚 Regen', strength: '💪 Strength', silence: '🤫 Silence',
 };
 
-// Small original vector glyphs, shared by the spell particles.
-const ELEMENT_GLYPHS: Record<string, ReactElement> = {
-  nature: <><path d="M3 21C1 9 10 3 22 2c1 11-4 20-16 20Z" fill="currentColor"/><path d="M3 24 18 7M9 17l-1-6m5 2 6-1" fill="none" stroke="#174d29" strokeWidth="1.4" strokeLinecap="round"/></>,
-  water: <><path d="M12 1C9 7 4 12 4 16a8 8 0 0 0 16 0c0-4-5-9-8-15Z" fill="currentColor"/><path d="M7 15c-1 4 2 6 5 6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"/></>,
-  fire: <><path d="M12 1c3 8 10 10 9 16a9 9 0 0 1-18 0c0-4 3-7 5-9 0 4 2 5 3 5 2-4 2-8 1-12Z" fill="currentColor"/><path d="M12 12c1 4 5 5 4 8-1 4-8 4-8 0 0-3 3-5 4-8Z" fill="#fff2b0"/></>,
-  lightning: <path d="M14 1 3 14h8l-2 9 13-15h-9Z" fill="currentColor" stroke="#fff" strokeWidth="1"/>,
-  earth: <><path d="m3 8 8-6 10 5 2 11-10 5L2 17Z" fill="currentColor"/><path d="m3 8 10 5 8-6m-8 6v10" fill="none" stroke="#593d28" strokeWidth="1.5"/></>,
-  light: <><path d="m12 0 3 8 9 4-9 3-3 9-3-9-9-3 9-4Z" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#fff"/></>,
-  dark: <><path d="M17 2a10 10 0 1 0 5 16A10 10 0 0 1 17 2Z" fill="currentColor"/><path d="m19 1 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor"/></>,
-};
-function ElementGlyph({ element }: { element: string }): ReactElement {
-  return <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">{ELEMENT_GLYPHS[element] ?? ELEMENT_GLYPHS.light}</svg>;
-}
-
 // Layered elemental scenery, centered on the summoned card.
 function SummonElement({ element }: { element: string }): ReactElement {
   const leaves = [[90,120,-35],[490,100,40],[65,290,30],[510,310,-40],[130,460,65],[460,480,-60],[210,65,15],[390,540,25]];
