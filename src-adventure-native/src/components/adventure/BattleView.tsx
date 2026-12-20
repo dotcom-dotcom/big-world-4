@@ -1,3 +1,5 @@
+import { EnemyPortrait } from './EnemyPortrait.tsx';
+import './battle-scene.css';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, useRef, useState, type ReactElement, type CSSProperties } from 'react';
@@ -156,9 +158,10 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
   };
 
   return (
-    <div className="adv-battle">
+    <div className="adv-battle adv-battle--cinematic">
       <section className={`fantasy-panel adv-enemy ${impacts.some(hit => hit.side === 'enemy' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
         {impactView('enemy')}
+        <div className="adv-enemy-stage"><EnemyPortrait id={enemy.id} /></div>
         <h2>{enemy.name}</h2>
         <Bar value={battle.enemy.hp} max={battle.enemy.maxHp} kind="enemy" />
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
