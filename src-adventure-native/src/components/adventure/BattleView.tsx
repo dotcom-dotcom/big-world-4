@@ -43,6 +43,11 @@ export function SummonElement({ element }: { element: string }): ReactElement {
         </g>
       </g>;
     })}
+    {/* Fine, broken orbital trails frame the artwork rather than the screen. */}
+    <g className="summon-orbits" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <ellipse cx="300" cy="300" rx="238" ry="267" strokeDasharray="95 30 12 36 48 80" />
+      <ellipse cx="300" cy="300" rx="259" ry="281" strokeDasharray="18 65 65 100" opacity=".65" />
+    </g>
     {element === 'lightning' && <>
       {[0,1,2,3].map((n) => <g key={n} className="summon-bolt" style={{'--n':n} as CSSProperties} transform={`rotate(${n*82-25} 300 300)`}>
         <path d="M75 20 165 125 142 135 248 238 219 245 360 365 326 290 352 284 240 172 260 160 150 65" fill="none" stroke="#8265ff" strokeWidth="17" strokeLinejoin="round" opacity=".55"/>
