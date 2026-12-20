@@ -264,3 +264,28 @@
   .card-frame--action {transition:none;}
   .card-frame--action:hover:not(.card-frame--modal) {transform:none;}
 }
+
+/* Readability: keep effect text bright on the dark card panel, including locked cards. */
+.card-frame--action .card-effect-box {
+  background:#152238;
+  opacity:1;
+}
+.card-frame--action .card-skill-text {
+  color:#f1f5ff !important;
+  -webkit-text-fill-color:#f1f5ff;
+  opacity:1;
+  font-size:clamp(.78rem,.9vw,.9rem);
+  line-height:1.4;
+  font-weight:500;
+  text-shadow:none;
+}
+.card-frame--action.card-frame--unowned {
+  filter:none;
+  opacity:1;
+}
+.card-frame--action.card-frame--unowned .card-artwork {
+  filter:grayscale(.8) brightness(.75);
+}
+@media(max-width:420px) {
+  .card-frame--action .card-skill-text {font-size:.72rem;}
+}
