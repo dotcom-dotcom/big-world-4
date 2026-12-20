@@ -237,6 +237,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
 function VaultCardFx({ element }: { element: ElementType }): ReactElement {
   const uid = useId().replace(/:/g, '');
   const fire = uid + 'fire', glow = uid + 'glow', bark = uid + 'bark';
+  const water = uid+'water', stone = uid+'stone', gold = uid+'gold', voidInk = uid+'void';
   const bolt = 'M22 -12 L92 78 68 84 158 167 134 174 219 250 197 258 280 348 261 352 322 430';
   const roots = [
     'M-8 15 Q32 48 21 95 T38 171 Q55 204 35 244 T46 330 Q59 370 20 430',
@@ -248,6 +249,10 @@ function VaultCardFx({ element }: { element: ElementType }): ReactElement {
     <defs>
       <linearGradient id={fire} x1="0" y1="1" x2="0" y2="0"><stop stopColor="#ffdb69"/><stop offset=".45" stopColor="#ff7824"/><stop offset="1" stopColor="#d52b13" stopOpacity=".15"/></linearGradient>
       <filter id={glow} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+      <linearGradient id={water} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b9f8ff"/><stop offset=".35" stopColor="#32b9ed"/><stop offset="1" stopColor="#063b78"/></linearGradient>
+      <linearGradient id={stone} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f0c48a"/><stop offset=".45" stopColor="#856044"/><stop offset="1" stopColor="#352b30"/></linearGradient>
+      <linearGradient id={gold} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fffbd4"/><stop offset=".5" stopColor="#ffd36b"/><stop offset="1" stopColor="#eaa237" stopOpacity="0"/></linearGradient>
+      <linearGradient id={voidInk} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b28aff" stopOpacity=".2"/><stop offset=".45" stopColor="#6335a5"/><stop offset="1" stopColor="#190d30"/></linearGradient>
       <linearGradient id={bark}><stop stopColor="#352519"/><stop offset=".5" stopColor="#997044"/><stop offset="1" stopColor="#493a24"/></linearGradient>
     </defs>
     {element === 'lightning' && <g className="vault-fx-bolt">
@@ -267,19 +272,38 @@ function VaultCardFx({ element }: { element: ElementType }): ReactElement {
       <path d={d} fill="none" stroke="#30271b" strokeWidth={i%2 ? 5 : 13} strokeLinecap="round"/>
       <path d={d} fill="none" stroke={`url(#${bark})`} strokeWidth={i%2 ? 3 : 9} strokeLinecap="round"/>
     </g>)}
-    {element === 'water' && <g className="vault-fx-wave" fill="#48bce8" stroke="#b9f4ff" strokeWidth="2">
-      <path d="M0 420V354 Q35 319 69 359 T140 365 Q177 329 208 352 T300 333 V420Z" opacity=".8"/>
-      <path d="M0 391 Q38 360 76 389 T152 386 T229 380 T300 365 V420H0Z" opacity=".7"/>
+    {element === 'water' && <>
+      <g className="vault-fx-wave">
+        <path d="M0 420V327 Q22 337 35 307 Q46 282 67 300 Q48 300 48 321 Q63 310 77 326 Q96 350 119 340 Q145 324 169 345 Q195 364 215 337 Q236 313 257 327 Q279 340 300 305 V420Z" fill={`url(#${water})`} opacity=".92"/>
+        <path d="M0 374 Q27 354 55 369 T110 365 T165 370 T220 360 T275 357 L300 345 V420H0Z" fill="#176baf" opacity=".8"/>
+        <path d="M0 332 Q22 342 35 311 Q47 285 65 300 M49 321 Q65 312 78 329 Q98 350 120 340 Q145 326 168 345 M215 338 Q238 315 257 329 Q280 342 300 307" fill="none" stroke="#e0fbff" strokeWidth="3"/>
+        <path d="M8 391 Q35 380 60 390 M97 382 Q120 371 143 382 M184 399 Q214 386 244 395 M258 373 Q280 364 298 367" fill="none" stroke="#92edff" strokeWidth="2" opacity=".8"/>
+        {[ [19,292,4],[29,276,2],[80,306,3],[251,300,4],[274,286,2],[286,271,3] ].map(([x,y,r],i)=><circle key={i} cx={x} cy={y} r={r} fill="#c5f7ff" opacity=".8"/>)}
+      </g>
+    </>}
+    {element === 'earth' && <g className="vault-fx-rock">
+      {[
+        'M0 420V345L20 325 48 341 55 371 83 388 94 420Z',
+        'M300 420V310L276 326 260 353 267 376 238 391 228 420Z',
+        'M0 49L18 36 36 57 26 83 0 97Z',
+        'M300 109L281 124 273 150 288 168 300 172Z'
+      ].map((d,i)=><path key={i} d={d} fill={`url(#${stone})`} stroke="#382c2b" strokeWidth="3" strokeLinejoin="round"/>)}
+      <path d="M0 345L20 325 48 341 25 353 0 345 M25 353L32 380 55 371 M32 380L12 404 0 400 M55 371L63 397 83 388 M300 310L276 326 287 344 300 338 M287 344L278 369 267 376 M0 49L18 36 21 60 0 70 M300 109L281 124 292 143 300 140" fill="none" stroke="#e2b77d" strokeWidth="2"/>
+      <path d="M0 402L25 384 32 391 46 374 M300 391L280 378 274 387 256 370" fill="none" stroke="#f3c26c" strokeWidth="2.5"/>
+      <path d="M12 307l7 -10 8 7 -5 12z M276 296l8 -12 8 9 -7 10z" fill="#bc9060" stroke="#5e4638" strokeWidth="2"/>
     </g>}
-    {element === 'earth' && <g className="vault-fx-rock" fill="#9a704c" stroke="#d3ad7c" strokeWidth="2">
-      <path d="M0 420V348L28 329 53 352 42 381 78 400 88 420Z M300 420V315L275 337 264 369 235 390 225 420Z"/>
-      <path d="M0 65L19 42 33 60 22 87 0 99Z M300 119L277 137 283 165 300 175Z"/>
+    {element === 'light' && <g className="vault-fx-light">
+      <path d="M0 0H62L300 231V284Z M100 0H132L300 146V180Z M205 0H220L300 65V83Z" fill={`url(#${gold})`} opacity=".7"/>
+      <path d="M0 0H37L230 196Z M300 0H269L300 42Z" fill="#fff6c1" opacity=".55"/>
+      <g fill="#fff3b0" stroke="#ffdc77" strokeWidth="1">
+        {[ [24,69,7],[267,82,5],[42,324,5],[273,347,8],[105,42,4],[231,39,3] ].map(([x,y,r],i)=><path key={i} d={`M${x} ${y-r} Q${x+1} ${y-1} ${x+r} ${y} Q${x+1} ${y+1} ${x} ${y+r} Q${x-1} ${y+1} ${x-r} ${y} Q${x-1} ${y-1} ${x} ${y-r}Z`}/>)}
+      </g>
     </g>}
-    {element === 'light' && <g className="vault-fx-light" fill="#ffe9a0" opacity=".7">
-      <path d="M0 0H80L300 240V300Z M160 0H205L300 110V160Z"/>
-    </g>}
-    {element === 'dark' && <g className="vault-fx-dark" fill="#40245d" opacity=".85">
-      <path d="M0 420V280 Q43 307 26 340 Q60 319 64 368 Q91 350 106 390 Q145 366 168 397 Q199 357 218 382 Q250 335 271 353 Q281 311 300 299 V420Z"/>
+    {element === 'dark' && <g className="vault-fx-dark">
+      <path d="M0 420V270 Q25 290 21 323 Q45 307 46 340 Q65 327 74 358 Q89 374 107 370 Q130 364 142 392 Q169 380 183 390 Q202 359 224 374 Q248 344 261 355 Q279 334 280 312 Q290 326 300 287 V420Z" fill={`url(#${voidInk})`} opacity=".94"/>
+      <path d="M0 302 Q31 326 18 350 Q47 335 56 365 Q64 386 94 382 M300 317 Q273 339 278 360 Q256 349 244 375 Q231 394 211 389" fill="none" stroke="#a778f4" strokeWidth="3" opacity=".85"/>
+      <path d="M0 0H47 Q26 20 31 43 Q11 37 0 80Z M300 0H268 Q280 24 267 48 Q288 42 300 71Z" fill="#36204e" opacity=".85"/>
+      {[ [20,255],[39,290],[263,278],[283,246],[82,344],[228,333] ].map(([x,y],i)=><path key={i} d={`M${x} ${y-6} l3 6 -3 6 -3 -6z`} fill="#c9a8ff" opacity=".8"/>)}
     </g>}
   </svg>;
 }
