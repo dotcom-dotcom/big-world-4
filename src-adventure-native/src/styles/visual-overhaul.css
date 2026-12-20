@@ -869,3 +869,27 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
  #root .home-atmosphere .menu-stat-pill {padding:6px 8px}
  #root .home-atmosphere .menu-nav-btn {min-height:52px}
 }
+
+/* Home menu contrast: light ink on dark buttons, including nested labels. */
+#root .app-shell.home-atmosphere .menu-nav-btn,
+#root .app-shell.home-atmosphere .menu-nav-btn .menu-nav-title {
+  color: #fff7e6 !important;
+  -webkit-text-fill-color: #fff7e6 !important;
+}
+#root .app-shell.home-atmosphere .menu-nav-btn .menu-nav-sub {
+  color: #e1edf5 !important;
+  -webkit-text-fill-color: #e1edf5 !important;
+  opacity: 1 !important;
+}
+#root .app-shell.home-atmosphere .menu-nav-btn .menu-nav-title {
+  display: block; font-weight: 750; line-height: 1.3;
+}
+#root .app-shell.home-atmosphere .menu-nav-btn .menu-nav-sub {
+  display: block; line-height: 1.4;
+}
+#root .app-shell.home-atmosphere .menu-nav-btn:disabled {
+  opacity: 1;
+}
+#root .app-shell.home-atmosphere .menu-nav-btn:disabled .menu-nav-sub {
+  color: #d4e0ea !important; -webkit-text-fill-color: #d4e0ea !important;
+}
