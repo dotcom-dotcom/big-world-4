@@ -905,3 +905,27 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 @media (prefers-reduced-motion: reduce) {
   .screen-enter { animation: none; }
 }
+
+/* Destination portal: visible but never intercepts input. */
+.screen-enter { animation: none; }
+.screen-transition {
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  color: #fff4d5; background: radial-gradient(ellipse at center,#284b64f2 0%,#142c42e8 42%,#101d30d9 100%);
+  animation: portal-arrive 780ms ease-in-out both;
+}
+.screen-transition__sigil {
+  display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid #eacb88;
+  border-radius: 50%; font-size: 42px; color: #ffe0a0; box-shadow: 0 0 35px #f5cc7477, inset 0 0 18px #f5cc7444;
+  animation: portal-sigil 780ms ease-in-out both;
+}
+.screen-transition__name {font: 700 clamp(20px,4vw,34px) Georgia,serif; letter-spacing: .06em; text-shadow: 0 2px 8px #000; }
+@keyframes portal-arrive {
+  0% { opacity: 0; } 20%,48% { opacity: 1; } 100% { opacity: 0; visibility: hidden; }
+}
+@keyframes portal-sigil {
+  0% { transform: scale(.55) rotate(-35deg); } 45% { transform: scale(1.08) rotate(0); } 100% { transform: scale(1.4) rotate(15deg); }
+}
+.screen-enter[data-motion="fast"] :is(.screen-transition,.screen-transition__sigil) { animation-duration: 400ms; }
+.screen-enter[data-motion="off"] .screen-transition { display: none; }
+@media (prefers-reduced-motion: reduce) { .screen-transition { display: none; } }
