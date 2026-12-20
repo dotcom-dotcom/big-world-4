@@ -48,6 +48,13 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
   const newRun = (): void => { setNotice(''); setSession(prepareRun(ownedQuantities)); };
   if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} subtitle={t("Choose your deck")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
   const run = session.run;
+  const finishBattle = (finished: Extract<Session, { kind: 'battle' }>): void => {
+    if (finished.battle.result === 'victory') {
+      const node = finished.run.pending ? finished.run.map.nodes[finished.run.pending] : undefined;
+      onEarnCoins(node?.type === 'boss' ? 500 : node?.type === 'elite' ? 200 : 75);
+    }
+    apply(leaveBattle(finished));
+  };
 
   return (
     <section className="adv-screen">
@@ -71,13 +78,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       {session.kind === 'battle' && (
         <BattleView session={session} battle={session.battle} enemy={session.enemy} log={session.log} notice={notice}
           onPlay={(id) => { const out = playHandCard(session, id); setNotice(out.message ?? ''); setSession(out.session); }}
-          onEndTurn={() => apply(endTurn(session))} onLeave={() => {
-            if (session.battle.result === 'victory') {
-              const type = session.run.map.nodes[session.run.pending as string].type;
-              onEarnCoins(type === 'boss' ? 500 : type === 'elite' ? 200 : 75);
-            }
-            apply(leaveBattle(session));
-          }} />
+          onEndTurn={() => apply(endTurn(session))} onLeave={() => finishBattle(session)} />
       )}
 
       {session.kind === 'node' && (() => {
