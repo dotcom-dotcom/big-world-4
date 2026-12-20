@@ -60,14 +60,15 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
   const { t } = useI18n();
   const [filter, setFilter] = useState<CollectionFilter>(INITIAL_FILTER);
   const [showcaseOnly, setShowcaseOnly] = useState<boolean>(false);
+  const [ownedOnly, setOwnedOnly] = useState<boolean>(true);
   const [selectedItem, setSelectedItem] = useState<OwnedCard | null>(null);
 
   const visibleItems = useMemo(() => {
-    const filtered = filterAndSortCollection(items, filter);
+    const filtered = filterAndSortCollection(ownedOnly ? items.filter(item => item.quantity > 0) : items, filter);
     return showcaseOnly
       ? filtered.filter(({ card }) => SHOWCASE_CARD_IDS.has(card.id))
       : filtered;
-  }, [items, filter, showcaseOnly]);
+  }, [items, filter, showcaseOnly, ownedOnly]);
 
   const summary = useMemo(() => getCollectionSummary(items), [items]);
 
@@ -81,17 +82,20 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
         onBack={onBack}
         rightSlot={
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button type="button" className={`fantasy-btn ${ownedOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`} onClick={() => { setOwnedOnly(true); setShowcaseOnly(false); }}>
+              {t("Owned Cards")} ({summary.uniqueOwned})
+            </button>
             <button
               type="button"
               className={`fantasy-btn ${showcaseOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`}
-              onClick={() => setShowcaseOnly(true)}
+              onClick={() => { setShowcaseOnly(true); setOwnedOnly(false); }}
             >
               {t("5-Rarity Art Showcase")}
             </button>
             <button
               type="button"
-              className={`fantasy-btn ${!showcaseOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`}
-              onClick={() => setShowcaseOnly(false)}
+              className={`fantasy-btn ${!showcaseOnly && !ownedOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`}
+              onClick={() => { setShowcaseOnly(false); setOwnedOnly(false); }}
             >
               {t("All Cards")} ({items.length})
             </button>
