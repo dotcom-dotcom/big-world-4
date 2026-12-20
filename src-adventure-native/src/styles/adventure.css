@@ -437,3 +437,20 @@
  .adv-summon-stage .adv-element-scene { display:block; }
  .adv-summon-stage .adv-element-scene * { animation:none !important; opacity:1; }
 }
+
+/* Summon: keep the scene visible for the full cast, above the card artwork. */
+.adv-cast-overlay { animation:summon-scene 2.2s ease both; }
+.adv-cast-card { animation:summon-card 2.2s cubic-bezier(.2,.75,.25,1) both; }
+.adv-summon-stage { width:min(66vw,280px); }
+.adv-summon-stage .adv-element-scene { width:180%; height:auto; z-index:5; }
+.adv-summon-stage .summon-bolt { filter:drop-shadow(0 0 5px white) drop-shadow(0 0 13px #9d7dff); }
+.adv-summon-stage .summon-leaf,.adv-summon-stage .summon-dew,.adv-summon-stage .summon-stone {
+  transform-box:fill-box; transform-origin:center;
+}
+.adv-summon-stage .summon-leaf { filter:drop-shadow(0 0 8px #aaff83); }
+.adv-summon-stage .summon-dew { filter:drop-shadow(0 0 12px #80edff); }
+.adv-summon-stage .summon-halo { mix-blend-mode:screen; }
+@media(prefers-reduced-motion:reduce) {
+ .adv-summon-stage .adv-element-scene { display:block !important; }
+ .adv-summon-stage .adv-element-scene * { animation:none !important; opacity:1 !important; }
+}
