@@ -893,3 +893,15 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 #root .app-shell.home-atmosphere .menu-nav-btn:disabled .menu-nav-sub {
   color: #d4e0ea !important; -webkit-text-fill-color: #d4e0ea !important;
 }
+
+/* Screen navigation: short entrance, no blocking overlay. */
+@keyframes screen-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
+.screen-enter { animation: screen-arrive 320ms cubic-bezier(.2,.7,.2,1) both; }
+.screen-enter[data-motion="fast"] { animation-duration: 160ms; }
+.screen-enter[data-motion="off"] { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter { animation: none; }
+}
