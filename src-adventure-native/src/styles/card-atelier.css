@@ -316,3 +316,54 @@
   .card-frame.card-frame--action::before { inset:2px; border-radius:13px; }
   .card-frame.card-frame--action::after { border-radius:15px; opacity:.45; }
 }
+
+
+/* Readability: keep decorative foil separate from crisp, high-contrast text. */
+.card-frame.card-frame--action .card-name {
+  color:#fff4d7; font-size:1.05rem; line-height:1.25;
+  text-shadow:0 1px 2px #000; opacity:1;
+}
+.card-frame.card-frame--action .card-skill-text {
+  color:#f1f5fb; font-size:.9rem; line-height:1.45;
+  text-shadow:none; opacity:1; filter:none;
+  -webkit-line-clamp:unset; overflow:visible;
+}
+.card-frame.card-frame--action .card-effect-box {
+  background:#111a2b; opacity:1;
+}
+.card-frame.card-frame--action .card-skill-label,
+.card-frame.card-frame--action .card-type-tag,
+.card-frame.card-frame--action .card-element-pill,
+.card-frame.card-frame--action .card-quantity-pill,
+.card-frame.card-frame--action .card-rarity-label,
+.card-frame.card-frame--action .card-inspect-hint {
+  font-size:.75rem; line-height:1.3; opacity:1; text-shadow:none;
+}
+.card-frame.card-frame--action .card-skill-label { color:#f4d995; }
+.card-frame.card-frame--action .card-inner-bezel { min-height:0; }
+.starter-reward-card__info strong {font-size:1rem;line-height:1.3;color:#fff4d7;}
+.starter-reward-card__info span {font-size:.78rem;line-height:1.35;}
+.starter-reward-card__info p {
+  font-size:.9rem;line-height:1.45;color:#f1f5fb;
+  display:block;-webkit-line-clamp:unset;overflow:visible;
+}
+.starter-reward-card {background:#111a2b;align-items:start;}
+.starter-card-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+.starter-pack.is-opened {opacity:1;}
+.starter-pack>small,.starter-recruitment__header>small,
+.starter-recruitment__footer p,.starter-recruitment__hint,
+.starter-reveal__heading>span,.starter-reveal__heading small {
+  color:#e0e6f0;font-size:.85rem;letter-spacing:normal;
+}
+.starter-pack__number,.starter-pack__action {font-size:.8rem;}
+.recruitment-results {opacity:1;}
+.recruitment-card-front>b {font-size:.95rem;white-space:normal;line-height:1.25;color:#fff4d7;}
+.recruitment-card-front>small {font-size:.75rem;}
+.recruitment-stage-copy p,.recruitment-pity>small,.recruitment-pull-buttons small {
+  font-size:.85rem;color:#e0e6f0;
+}
+@media(max-width:760px) {
+  .starter-card-grid {grid-template-columns:1fr;}
+  .card-frame.card-frame--action .card-name {font-size:1rem;}
+  .card-frame.card-frame--action .card-skill-text {font-size:.875rem;}
+}
