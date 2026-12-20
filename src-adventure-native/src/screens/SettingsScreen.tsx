@@ -151,8 +151,17 @@ export function SettingsScreen({
           const confirmation = window.prompt(language === 'vi' ? 'Nhập RESET để xác nhận:' : 'Type RESET to confirm:');
           if (confirmation !== 'RESET') return;
           try {
-            for (const key of ['eternal_deck_starter_recruitment_v1', 'eternal_deck_shop_v1', 'eternal_deck_builder_v1', 'eternal_deck_settings_v1', 'big-world-4-language']) {
-              window.localStorage.removeItem(key);
+            // Clear every save key owned by this game, including legacy/future
+            // inventory keys that may not be known to this reset screen yet.
+            for (const storage of [window.localStorage, window.sessionStorage]) {
+              const gameKeys: string[] = [];
+              for (let index = 0; index < storage.length; index += 1) {
+                const key = storage.key(index);
+                if (key && (key.startsWith('eternal_deck_') || key.startsWith('big-world-4-'))) {
+                  gameKeys.push(key);
+                }
+              }
+              gameKeys.forEach((key) => storage.removeItem(key));
             }
             window.location.reload();
           } catch {
