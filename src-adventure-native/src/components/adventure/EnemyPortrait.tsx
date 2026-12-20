@@ -13,13 +13,11 @@ export function EnemyPortrait({ id }: { id: string }): ReactElement {
   const glow = fire ? '#ffae48' : '#b7ee85';
   const ink = '#101821';
   const grad = 'url(#'+uid+'body)';
-  const halo = 'url(#'+uid+'halo)';
   return <svg className="adv-enemy-art" viewBox="0 0 440 300" role="img" aria-label={kind.replace(/-/g, ' ')}>
     <defs>
       <linearGradient id={uid+'body'} x1="0" y1="0" x2=".8" y2="1"><stop stopColor={glow}/><stop offset=".38" stopColor={base}/><stop offset="1" stopColor="#17202a"/></linearGradient>
       <radialGradient id={uid+'halo'}><stop stopColor={glow} stopOpacity=".45"/><stop offset="1" stopColor={glow} stopOpacity="0"/></radialGradient>
     </defs>
-    <ellipse cx="220" cy="153" rx="180" ry="140" fill={halo}/>
     <ellipse cx="220" cy="273" rx="125" ry="16" fill="#090d16" opacity=".6"/>
     <g className="adv-enemy-art__body" stroke={ink} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
       {kind === 'ember-wisp' ? <>
