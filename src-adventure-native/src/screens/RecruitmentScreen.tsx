@@ -45,6 +45,9 @@ export function RecruitmentScreen({ onBack, onResults }: Props): ReactElement {
   const finish = () => { setRevealed(false); onResults(results.map(r=>r.card.id)); };
   return <main className="recruitment-screen">
     <div className="recruitment-screen__ambient" aria-hidden="true"/>
+    {revealed && results.length > 0 && <div className="recruit-summon-overlay" aria-hidden="true" key={results[0].card.id}>
+      <div className={`recruit-summon-overlay__fx recruitment-element-fx--${results[0].card.element}`}><SummonElement element={results[0].card.element} /></div>
+    </div>}
     <header className="recruitment-screen__header"><button className="fantasy-btn fantasy-btn--ghost" onClick={onBack}>← Back</button><div><span>THE ETERNAL SUMMONING</span><h1>RECRUITMENT</h1><p>Call forth champions from the seven realms.</p></div><div className="recruitment-balances"><b>🎟 {save.recruitmentTickets}</b><b>💎 {save.summoningCrystals}</b><b>🔷 {save.cardShards} Shards</b></div></header>
     <div className="recruitment-banner-tabs"><button className={banner==='standard'?'active':''} onClick={()=>setBanner('standard')}>STANDARD</button><button className={banner==='premium'?'active':''} onClick={()=>setBanner('premium')}>MYTHIC PORTAL <small>PREMIUM</small></button></div>
     <section className={`recruitment-stage recruitment-stage--${banner} ${pulling?'is-pulling':''}`}>
