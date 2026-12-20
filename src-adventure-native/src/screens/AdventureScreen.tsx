@@ -9,6 +9,7 @@ import {
   nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
+import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
 import { MapView } from '../components/adventure/MapView.tsx';
 import { NODE_ICON, NODE_LABEL } from '../components/adventure/nodeInfo.ts';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
@@ -48,6 +49,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
   const [session, setSession] = useState<Session | null>(() => prepareRun(ownedQuantities));
   const [notice, setNotice] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [showRunDeck, setShowRunDeck] = useState(false);
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
   const newRun = (): void => { setNotice(''); setConfirmReset(false); setSession(prepareRun(ownedQuantities)); };
@@ -68,10 +70,12 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       <div className="fantasy-panel adv-run">
         <span>❤️ {run.hp} / {run.maxHp} HP</span>
         <span>🃏 {run.runDeck.length} {t('cards')}</span>
+        <button type="button" className="fantasy-btn fantasy-btn--ghost adv-run__deck-button" onClick={() => setShowRunDeck(true)} aria-haspopup="dialog">📖 {t('Review Run Deck')}</button>
         <span>🧭 {t('Nodes cleared:')} {run.visited.length}</span>
         <button type="button" className="fantasy-btn" onClick={() => setConfirmReset(true)}>{t("Reset adventure progress")}</button>
       </div>
 
+      {showRunDeck && <AdventureDeckModal cardIds={run.runDeck} onClose={() => setShowRunDeck(false)} />}
       {confirmReset && <div className="fantasy-panel adv-node-panel" role="alertdialog" aria-label={t("Reset adventure progress")}>
         <p>{t("Reset this adventure? Your collection, coins and saved decks will be kept.")}</p>
         <button type="button" className="fantasy-btn" onClick={newRun}>{t("Confirm reset")}</button>

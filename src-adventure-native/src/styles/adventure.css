@@ -527,3 +527,106 @@
 .adv-summon-stage .summon-flame { filter:drop-shadow(0 0 5px #ff9a45); }
 .adv-summon-stage .summon-leaf,.adv-summon-stage .summon-dew,.adv-summon-stage .summon-stone { filter:drop-shadow(0 3px 3px #0006); }
 @media(prefers-reduced-motion:reduce) { .adv-element-scene .summon-orbits { animation:none; opacity:.45; } }
+
+
+/* Large-scale elemental illustration overlays. */
+.element-filigree {
+  position:absolute !important; inset:0; z-index:8; display:block; width:100%; height:100%;
+  overflow:hidden; border-radius:inherit; pointer-events:none; isolation:isolate;
+}
+.element-filigree > svg { display:block; width:100%; height:100%; }
+.element-filigree__flame { transform-origin:50% 100%; animation:elemental-flame 2.4s ease-in-out infinite alternate; }
+.element-filigree__embers { animation:elemental-glow 1.8s ease-in-out infinite alternate; }
+.element-filigree__wave { transform-origin:50% 75%; animation:elemental-wave 4s ease-in-out infinite alternate; }
+.element-filigree__bubble { animation:elemental-bubble 3.5s ease-in-out infinite alternate; }
+.element-filigree__shadow { transform-origin:50% 50%; animation:elemental-shadow 7s ease-in-out infinite alternate; }
+.element-filigree__bolt { animation:elemental-strike 4.8s steps(1,end) infinite; }
+.element-filigree__rays { transform-origin:300px 175px; animation:elemental-spin 35s linear infinite; }
+.element-filigree__halo { transform-origin:300px 180px; animation:elemental-halo 5s ease-in-out infinite alternate; }
+.element-filigree__rock { transform-origin:50% 100%; animation:elemental-rock 4.5s ease-in-out infinite alternate; }
+.element-filigree__vine { transform-origin:0 100%; animation:elemental-vine 5s ease-in-out infinite alternate; }
+.element-filigree__leaf { transform-origin:50% 50%; animation:elemental-leaf 3.7s ease-in-out infinite alternate; }
+.element-filigree__sigil,.element-filigree__mythic { animation:elemental-glow 3.5s ease-in-out infinite alternate; }
+.element-filigree__mythic-star { animation:elemental-star 2.4s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+@keyframes elemental-flame { from{transform:scaleY(.94) skewX(-1deg)} to{transform:scaleY(1.04) skewX(1deg)} }
+@keyframes elemental-glow { from{opacity:.48} to{opacity:1} }
+@keyframes elemental-wave { from{transform:translateY(7px) scaleY(.97)} to{transform:translateY(-5px) scaleY(1.03)} }
+@keyframes elemental-bubble { from{transform:translateY(7px);opacity:.42} to{transform:translateY(-13px);opacity:.95} }
+@keyframes elemental-shadow { from{transform:translateX(-8px) scale(1)} to{transform:translateX(8px) scale(1.04)} }
+@keyframes elemental-strike { 0%,65%,100%{opacity:.16} 66%,69%,73%{opacity:1} 67%,71%{opacity:.38} 75%{opacity:.82} }
+@keyframes elemental-spin { to{transform:rotate(360deg)} }
+@keyframes elemental-halo { from{transform:scale(.96);opacity:.55} to{transform:scale(1.045);opacity:1} }
+@keyframes elemental-rock { from{transform:translateY(3px)} to{transform:translateY(-4px)} }
+@keyframes elemental-vine { from{transform:translateY(4px) rotate(-.7deg)} to{transform:translateY(-3px) rotate(.7deg)} }
+@keyframes elemental-leaf { from{transform:rotate(-3deg)} to{transform:rotate(4deg)} }
+@keyframes elemental-star { from{opacity:.55;transform:scale(.82) rotate(-12deg)} to{opacity:1;transform:scale(1.13) rotate(12deg)} }
+
+/* Give the combat hand enough artwork height for the elemental forms to read. */
+.adv-battle--cinematic .adv-card__art { height:clamp(104px, 11vw, 132px); position:relative; isolation:isolate; }
+.adv-battle--cinematic .adv-card__art > .element-filigree { position:absolute !important; z-index:8; }
+.adv-battle--cinematic .adv-card__art .card-art-stage { position:relative; z-index:1; display:block; width:100%; height:100%; }
+.adv-battle--cinematic .adv-card__art .card-art-stage .card-art-img { display:block; width:100%; height:100%; object-fit:cover; }
+@media(max-width:700px) { .adv-battle--cinematic .adv-card__art { height:104px; } }
+
+/* Run deck viewer. This stays reachable from the adventure HUD in every phase. */
+.adv-run { position:relative; }
+.adv-run__deck-button { min-height:40px; border-color:#b9985c; color:#ffedc7; background:linear-gradient(135deg,#27384a,#172330); }
+.adv-deck-book-backdrop {
+  position:fixed; inset:0; z-index:120; display:grid; place-items:center;
+  padding:clamp(8px,2vw,22px); box-sizing:border-box; background:rgba(3,7,14,.84);
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+}
+.adv-deck-book {
+  width:min(1040px,96vw); max-height:92vh; display:flex; flex-direction:column;
+  overflow:hidden; border:1px solid #b9985c; border-radius:18px; color:#f7f1e4;
+  background:linear-gradient(155deg,#263849,#121d2a 68%,#0b1420);
+  box-shadow:0 28px 90px #000e,inset 0 1px 0 #fff3;
+}
+.adv-deck-book__header {
+  display:flex; justify-content:space-between; align-items:center; gap:14px;
+  padding:16px 20px; border-bottom:1px solid #b9985c66;
+  background:linear-gradient(100deg,#46391f,#213549 56%,#172839);
+}
+.adv-deck-book__eyebrow { color:#dfc28b; font-size:.68rem; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+.adv-deck-book__header h2 { margin:3px 0 2px; color:#ffe4a8; font-family:var(--font-display); font-size:clamp(1.2rem,2vw,1.7rem); }
+.adv-deck-book__header p { margin:0; color:#d8e2ec; font-size:.84rem; }
+.adv-deck-book__close { flex:0 0 42px; width:42px; height:42px; border:1px solid #d9bd84; border-radius:50%; color:#fff1d1; background:#172636; font-size:1.8rem; line-height:1; cursor:pointer; }
+.adv-deck-book__body { overflow:auto; padding:16px; }
+.adv-deck-book__detail {
+  display:grid; grid-template-columns:minmax(175px,.7fr) minmax(0,1.3fr); gap:18px;
+  padding:14px; border:1px solid #b9985c88; border-radius:14px;
+  background:linear-gradient(120deg,#172532,#202d3d); box-shadow:inset 0 1px 0 #fff2,0 9px 24px #0004;
+}
+.adv-deck-book__detail-art { position:relative; min-height:155px; overflow:hidden; isolation:isolate; border:2px solid #a98a58; border-radius:10px; background:#080f18; }
+.adv-deck-book__detail-art .card-art-stage { position:relative; z-index:1; display:block; width:100%; height:100%; min-height:155px; }
+.adv-deck-book__detail-art .card-art-img { display:block; width:100%; height:100%; min-height:155px; object-fit:cover; }
+.adv-deck-book__detail-art > .element-filigree { position:absolute !important; z-index:8; }
+.adv-deck-book__energy { position:absolute; z-index:10; left:8px; top:8px; padding:4px 9px; border:1px solid #d4f3ff; border-radius:99px; color:#062033; background:#b8edff; font-size:.72rem; font-weight:900; }
+.adv-deck-book__detail-copy { min-width:0; }
+.adv-deck-book__badges { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.adv-deck-book__badges span,.adv-deck-book__badges b { padding:4px 9px; border:1px solid #a98a5866; border-radius:99px; color:#f4e4c5; background:#0c1723; font-size:.72rem; font-weight:800; }
+.adv-deck-book__badges b { color:#fff0b5; border-color:#c99b4d; }
+.adv-deck-book__detail-copy h3 { margin:9px 0 7px; color:#ffdf9a; font-family:var(--font-display); font-size:clamp(1.15rem,2.2vw,1.75rem); }
+.adv-deck-book__effect { margin:0; color:#f3f6fa; font-size:.94rem; line-height:1.55; }
+.adv-deck-book__detail-copy blockquote { margin:10px 0 0; padding:8px 12px; border-left:3px solid #b9985c; color:#c7d5e3; background:#09131e88; font-size:.86rem; line-height:1.5; }
+.adv-deck-book__grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:10px; margin-top:14px; }
+.adv-deck-book__tile { position:relative; min-width:0; display:flex; flex-direction:column; gap:4px; padding:7px; text-align:left; border:1px solid #607588; border-radius:10px; color:#fff; background:linear-gradient(155deg,#27394a,#131f2b); cursor:pointer; transition:transform .18s,border-color .18s,box-shadow .18s; }
+.adv-deck-book__tile:hover,.adv-deck-book__tile.is-selected { transform:translateY(-2px); border-color:#e3c078; box-shadow:0 0 0 1px #e3c07866,0 7px 18px #0006; }
+.adv-deck-book__tile-art { position:relative; display:block; height:82px; overflow:hidden; isolation:isolate; border-radius:7px; background:#070d15; }
+.adv-deck-book__tile-art .card-art-stage { position:relative; z-index:1; display:block; width:100%; height:100%; }
+.adv-deck-book__tile-art .card-art-img { display:block; width:100%; height:100%; object-fit:cover; }
+.adv-deck-book__tile-art > .element-filigree { position:absolute !important; z-index:8; }
+.adv-deck-book__tile-name { color:#ffedcb; font-size:.82rem; font-weight:900; line-height:1.25; }
+.adv-deck-book__tile-meta { color:#c2d0dc; font-size:.68rem; line-height:1.25; }
+.adv-deck-book__tile-count { position:absolute; top:7px; right:7px; padding:3px 7px; border:1px solid #fff8; border-radius:99px; color:#091521; background:#ffdb8a; font-size:.7rem; font-weight:900; }
+.adv-deck-book__empty { padding:22px; color:#d5deea; text-align:center; }
+@media(max-width:620px) {
+  .adv-deck-book { width:98vw; max-height:94vh; }
+  .adv-deck-book__header { padding:12px; }
+  .adv-deck-book__body { padding:10px; }
+  .adv-deck-book__detail { grid-template-columns:1fr; gap:10px; padding:10px; }
+  .adv-deck-book__detail-art { min-height:138px; }
+  .adv-deck-book__detail-art .card-art-stage,.adv-deck-book__detail-art .card-art-img { min-height:138px; }
+  .adv-deck-book__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .element-filigree *, .adv-deck-book__tile { animation:none !important; transition:none !important; } }
