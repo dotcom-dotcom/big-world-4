@@ -23,13 +23,18 @@ const freshSeed = (): number => Math.floor(Math.random() * 2147483647);
 function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
   const store = loadDeckStore();
   const selected = store.decks.find(deck => deck.id === store.activeDeckId);
-  const deck = selected?.cardIds ?? STARTER_DECK_IDS;
-  if (!validateBattleDeck(deck, cardDefinitionsV1).valid) return null;
-  const counts: Record<string, number> = {};
-  for (const id of deck) {
-    counts[id] = (counts[id] ?? 0) + 1;
-    if (counts[id] > (owned[id] ?? 0)) return null;
-  }
+  const usable = (deck: readonly string[]): boolean => {
+    if (!validateBattleDeck(deck, cardDefinitionsV1).valid) return false;
+    const counts: Record<string, number> = {};
+    for (const id of deck) {
+      counts[id] = (counts[id] ?? 0) + 1;
+      if (counts[id] > (owned[id] ?? 0)) return false;
+    }
+    return true;
+  };
+  // A stale or incomplete saved deck must not block a playable starter deck.
+  const deck = selected && usable(selected.cardIds) ? selected.cardIds : STARTER_DECK_IDS;
+  if (!usable(deck)) return null;
   return newSession(freshSeed(), owned, deck);
 }
 
