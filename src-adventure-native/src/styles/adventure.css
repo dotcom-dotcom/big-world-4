@@ -472,3 +472,21 @@
 @media(prefers-reduced-motion:reduce) {
   .adv-summon-stage .adv-element-mote {animation:none !important; opacity:1;}
 }
+
+/* Screen-space particles above the summon card, independent of SVG animation. */
+.adv-summon-motes { position:absolute; inset:0; z-index:8; pointer-events:none; overflow:hidden; }
+.adv-summon-motes i {
+ position:absolute; left:50%; top:50%; width:var(--size); height:var(--size);
+ background:var(--cast-edge,#fff); border-radius:50%;
+ box-shadow:0 0 8px 3px var(--cast-core,#a98aff);
+ animation:adv-screen-mote 1.6s ease-out var(--delay) both;
+}
+@keyframes adv-screen-mote {
+ 0% {opacity:0; transform:translate(0,0) scale(.2)}
+ 18% {opacity:1; transform:translate(calc(var(--dx) * .3),calc(var(--dy) * .3)) scale(1.2)}
+ 65% {opacity:1}
+ 100% {opacity:0; transform:translate(var(--dx),var(--dy)) scale(.15)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .adv-summon-motes i { animation:none; opacity:.8; transform:translate(var(--dx),var(--dy)); }
+}
