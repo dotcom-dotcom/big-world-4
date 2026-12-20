@@ -1,4 +1,4 @@
-import { FireScorchedEdge } from './FireScorchedEdge.tsx';
+import { FireScorchedEdge, fireCardCutout } from './FireScorchedEdge.tsx';
 import { NatureBreeze } from './NatureBreeze.tsx';
 import { EarthFloat } from './EarthFloat.tsx';
 import { LightRadiance } from './LightRadiance.tsx';
@@ -46,8 +46,10 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
         className="card-frame card-frame--modal card-frame--action"
       data-element={card.element}
         data-rarity={card.rarity}
-        onClick={(event) => event.stopPropagation()}
+        style={card.element === "fire" ? { clipPath: fireCardCutout(card.rarity) } : undefined}
+      onClick={(event) => event.stopPropagation()}
       >
+          {card.element === "fire" && <FireScorchedEdge rarity={card.rarity} />}
           <div className="card-inner-bezel card-detail-inner">
           <div className="card-detail-heading">
             <span className="energy-crystal" title={`${t("Energy Cost")}: ${card.energyCost}`}>
@@ -73,7 +75,6 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
           </div>
 
           <div className="card-art-box card-art-box--modal" style={{ position: 'relative' }}>
-    {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
             {card.element === 'fire' && <FireEmbers rarity={card.rarity} />}
             {card.element === 'water' && <WaterMist rarity={card.rarity} />}
             {card.element === 'dark' && <ShadowMist rarity={card.rarity} />}
