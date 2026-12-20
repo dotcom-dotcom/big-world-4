@@ -1,4 +1,4 @@
-import { FireScorchedEdge } from './FireScorchedEdge.tsx';
+import { FireScorchedEdge, FIRE_CARD_CUTOUT } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
 import type { ReactElement } from 'react';
 import { RARITY_LABELS } from '../../engine/cardRules.ts';
@@ -19,6 +19,7 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
     <button
       type="button"
       className={`card-frame card-frame--action ${quantity > 0 ? "card-frame--owned" : "card-frame--unowned"}`}
+      style={card.element === 'fire' ? { clipPath: FIRE_CARD_CUTOUT } : undefined}
       data-element={card.element}
       data-rarity={card.rarity}
       onClick={() => onInspect(item)}
