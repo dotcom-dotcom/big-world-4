@@ -2,7 +2,7 @@ import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
 import { createBattle } from '../engine/combat/battleEngine.ts';
 import type { CardDefinitionV1, EnemyDefinitionV1 } from '../types/cardEffects.ts';
 import type { BattleState } from '../types/combat.ts';
-import { ACT_I_BOSS, ACT_I_ELITE_ENEMIES, ACT_I_NORMAL_ENEMIES, ACT_II_BOSS, ACT_II_ELITE_ENEMIES, ACT_II_NORMAL_ENEMIES, ACT_III_BOSS, ACT_III_ELITE_ENEMIES, ACT_III_NORMAL_ENEMIES } from './enemies.ts';
+import { LATE_BOSSES, ACT_I_BOSS, ACT_I_ELITE_ENEMIES, ACT_I_NORMAL_ENEMIES, ACT_II_BOSS, ACT_II_ELITE_ENEMIES, ACT_II_NORMAL_ENEMIES, ACT_III_BOSS, ACT_III_ELITE_ENEMIES, ACT_III_NORMAL_ENEMIES } from './enemies.ts';
 import { createRng } from './random.ts';
 import { completeNode } from './run.ts';
 import type { MapNode, NodeType, RunState } from './types.ts';
@@ -32,6 +32,8 @@ export function encounterFor(run: RunState): EnemyDefinitionV1 {
   const node = pendingCombatNode(run);
   const act = run.actId === 'act-2-frozen-kingdom' ? 2 : run.actId === 'act-3-abyssal-citadel' || /^act-[4-6]-/.test(run.actId) ? 3 : 1;
   if (node.type === 'boss') {
+    const late = Number(run.actId.match(/^act-(\d+)/)?.[1] ?? 1);
+    if (late >= 4 && late <= 6) return LATE_BOSSES[late - 4];
     const boss = act === 2 ? ACT_II_BOSS : act >= 3 ? ACT_III_BOSS : ACT_I_BOSS;
     const extra = Math.max(0, Number(run.actId.match(/^act-(\d+)/)?.[1] ?? 1) - 3);
     return extra ? { ...boss, maxHp: boss.maxHp + extra * 15 } : boss;
