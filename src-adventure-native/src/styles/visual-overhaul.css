@@ -929,3 +929,55 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 .screen-enter[data-motion="fast"] :is(.screen-transition,.screen-transition__sigil) { animation-duration: 400ms; }
 .screen-enter[data-motion="off"] .screen-transition { display: none; }
 @media (prefers-reduced-motion: reduce) { .screen-transition { display: none; } }
+
+/* Elemental destination portals */
+.screen-enter { --portal-rgb: 102,196,255; --portal-accent:#a8e5ff; }
+.screen-enter--collection { --portal-rgb: 110,181,255; --portal-accent:#bce4ff; }
+.screen-enter--deck-builder { --portal-rgb: 185,132,255; --portal-accent:#e3c3ff; }
+.screen-enter--adventure { --portal-rgb: 255,151,65; --portal-accent:#ffe1a1; }
+.screen-enter--shop { --portal-rgb: 255,201,74; --portal-accent:#fff0a8; }
+.screen-enter--arena { --portal-rgb: 255,89,104; --portal-accent:#ffc0bb; }
+.screen-enter--settings { --portal-rgb: 73,218,196; --portal-accent:#b2fff0; }
+.screen-transition {
+  overflow:hidden; isolation:isolate; gap:18px;
+  background:radial-gradient(ellipse at center,rgba(var(--portal-rgb),.34),#15283e 48%,#080f1df5 100%);
+  animation: realm-curtain 1.35s ease-in-out both;
+}
+.screen-transition::before,.screen-transition::after {
+  content:""; position:absolute; inset:-35%; z-index:-1; pointer-events:none;
+  background:repeating-conic-gradient(from 15deg,transparent 0deg 18deg,rgba(var(--portal-rgb),.17) 20deg 23deg,transparent 25deg 40deg);
+  animation: portal-rays 1.35s ease-out both;
+}
+.screen-transition::after { background:radial-gradient(ellipse at center,rgba(var(--portal-rgb),.32),transparent 60%); animation:portal-flare 1.35s ease-out both; }
+.screen-transition__rings {position:absolute; inset:0; display:grid; place-items:center; z-index:-1;}
+.screen-transition__rings i {
+  position:absolute; width:min(58vw,360px); aspect-ratio:1; border:2px solid rgba(var(--portal-rgb),.75);
+  border-radius:50%; box-shadow:0 0 24px rgba(var(--portal-rgb),.65),inset 0 0 18px rgba(var(--portal-rgb),.35);
+  animation: portal-ring 1.35s ease-out both;
+}
+.screen-transition__rings i:nth-child(2){animation-delay:90ms;border-style:dashed;}
+.screen-transition__rings i:nth-child(3){animation-delay:180ms;border-width:4px;}
+.screen-transition__sparks {position:absolute; inset:0; display:grid; place-items:center; z-index:-1;}
+.screen-transition__sparks i {
+  position:absolute; width:7px; height:14px; background:var(--portal-accent);
+  border-radius:80% 15% 80% 15%; box-shadow:0 0 14px var(--portal-accent);
+  --angle:calc(var(--i) * 15deg);
+  animation:portal-spark 1.2s ease-out both;
+}
+.screen-transition__sigil {
+  width:94px; height:94px; font-size:48px; color:var(--portal-accent);
+  border-color:var(--portal-accent); box-shadow:0 0 40px rgba(var(--portal-rgb),.8),inset 0 0 24px rgba(var(--portal-rgb),.5);
+  animation:portal-emblem 1.35s ease-in-out both;
+}
+.screen-transition__name {color:var(--portal-accent); text-transform:uppercase; animation:portal-caption 1.35s ease both;}
+@keyframes realm-curtain {0%{opacity:0;clip-path:circle(0% at 50% 50%)} 22%,65%{opacity:1;clip-path:circle(150% at 50% 50%)} 100%{opacity:0;clip-path:circle(150% at 50% 50%);visibility:hidden}}
+@keyframes portal-rays {from{transform:rotate(-20deg) scale(.6);opacity:0} 35%{opacity:1} to{transform:rotate(35deg) scale(1.2);opacity:0}}
+@keyframes portal-flare {0%,100%{opacity:0;transform:scale(.5)} 35%{opacity:1;transform:scale(1.3)}}
+@keyframes portal-ring {0%{transform:scale(.15) rotate(0);opacity:0} 30%{opacity:1} 85%,100%{transform:scale(2.1) rotate(90deg);opacity:0}}
+@keyframes portal-spark {0%{transform:rotate(var(--angle)) translateY(10px) scale(.2);opacity:0} 20%{opacity:1} 100%{transform:rotate(var(--angle)) translateY(-min(38vw,260px)) scale(.3);opacity:0}}
+@keyframes portal-emblem {0%{transform:scale(.2) rotate(-50deg);opacity:0} 30%,65%{transform:scale(1) rotate(0);opacity:1} 100%{transform:scale(1.5);opacity:0}}
+@keyframes portal-caption {0%,15%{opacity:0;transform:translateY(15px)} 35%,65%{opacity:1;transform:none} 100%{opacity:0;transform:translateY(-10px)}}
+.screen-enter[data-motion="fast"] .screen-transition {animation-duration:850ms}
+.screen-enter[data-motion="fast"] .screen-transition :is(i,.screen-transition__sigil,.screen-transition__name){animation-duration:850ms}
+.screen-enter[data-motion="off"] .screen-transition{display:none}
+@media(prefers-reduced-motion:reduce){.screen-transition{display:none}}
