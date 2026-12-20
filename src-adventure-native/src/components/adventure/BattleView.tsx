@@ -32,23 +32,6 @@ export function SummonElement({ element }: { element: string }): ReactElement {
   const stones = [[105,150,42],[480,130,52],[70,320,35],[510,340,43],[145,475,48],[450,485,32]];
   const drops = [[100,130],[480,100],[70,260],[520,260],[130,440],[460,460],[200,70],[400,520],[75,390],[525,390]];
   return <svg className={`adv-element-scene adv-element-scene--${element}`} viewBox="0 0 600 600" aria-hidden="true">
-    {/* Small elemental fragments follow an elliptical orbit around the card. */}
-    {Array.from({ length: 18 }, (_, n) => {
-      const angle = n * Math.PI * 2 / 18;
-      const x = 300 + Math.cos(angle) * (220 + n % 3 * 13);
-      const y = 300 + Math.sin(angle) * (255 + n % 3 * 9);
-      const colors: Record<string, string> = { lightning:'#c5b8ff', fire:'#ffad63', nature:'#a9df8b', water:'#8cdeed', earth:'#d5ae84', light:'#f6dfa0', dark:'#c3a0ed' };
-      return <g key={'spark'+n} transform={`translate(${x} ${y}) rotate(${n * 20})`}>
-        <g className="adv-element-mote" style={{'--n':n, '--mote-color':colors[element] || '#ffffff'} as CSSProperties}>
-          <path d="M0 -9 Q2 -2 6 0 Q2 2 0 9 Q-2 2 -6 0 Q-2 -2 0 -9Z" fill="currentColor"/>
-        </g>
-      </g>;
-    })}
-    {/* Fine, broken orbital trails frame the artwork rather than the screen. */}
-    <g className="summon-orbits" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <ellipse cx="300" cy="300" rx="238" ry="267" strokeDasharray="95 30 12 36 48 80" />
-      <ellipse cx="300" cy="300" rx="259" ry="281" strokeDasharray="18 65 65 100" opacity=".65" />
-    </g>
     {element === 'lightning' && <>
       {[0,1,2,3].map((n) => <g key={n} className="summon-bolt" style={{'--n':n} as CSSProperties} transform={`rotate(${n*82-25} 300 300)`}>
         <path d="M75 20 165 125 142 135 248 238 219 245 360 365 326 290 352 284 240 172 260 160 150 65" fill="none" stroke="#8265ff" strokeWidth="17" strokeLinejoin="round" opacity=".55"/>
@@ -179,7 +162,12 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
     <div className="adv-battle adv-battle--cinematic">
       <section className={`fantasy-panel adv-enemy ${impacts.some(hit => hit.side === 'enemy' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
         {impactView('enemy')}
-        <div className="adv-enemy-stage"><EnemyPortrait id={enemy.id} /></div>
+        <div className="adv-enemy-stage">
+          <div className="adv-enemy-card">
+            <EnemyPortrait id={enemy.id} />
+            <span className="adv-enemy-card__label">{enemy.name}</span>
+          </div>
+        </div>
         <h2>{enemy.name}</h2>
         <Bar value={battle.enemy.hp} max={battle.enemy.maxHp} kind="enemy" />
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
@@ -212,6 +200,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         </div>
         <Bar value={battle.player.hp} max={battle.player.maxHp} kind="player" />
         <div className="adv-row">{battle.player.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.player.block}</span>}<Statuses who={battle.player} /></div>
+        <div className="adv-energy-hint">{t('Unused energy carries to the next turn (up to 4 bonus).')}</div>
         <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
