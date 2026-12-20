@@ -73,6 +73,12 @@ function AppContent(): ReactElement {
           onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
           onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
       ) : <div key={activeScreen} className={`screen-enter screen-enter--${activeScreen}`} data-motion={settings.reducedMotion ? 'off' : settings.animationSpeed}>
+        {activeScreen !== 'menu' && <div className="screen-transition" aria-hidden="true">
+          <div className="screen-transition__sigil">✧</div>
+          <div className="screen-transition__name">{(language === 'vi'
+            ? { collection: 'Bộ sưu tập', 'deck-builder': 'Xây dựng bộ bài', adventure: 'Phiêu lưu', shop: 'Thương hội Hoàng Kim', arena: 'Đấu trường', settings: 'Cài đặt' }
+            : { collection: 'Collection', 'deck-builder': 'Deck Builder', adventure: 'Adventure', shop: 'Shop', arena: 'Arena', settings: 'Settings' })[activeScreen]}</div>
+        </div>}
         {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
         {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'adventure' && (
