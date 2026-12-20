@@ -14,6 +14,7 @@ import { ArenaScreen } from './screens/ArenaScreen.tsx';
 import { ShopScreen } from './screens/ShopScreen.tsx';
 import type { ScreenId } from './types/navigation.ts';
 import type { GameSettings } from './types/settings.ts';
+import { RealmIllustration } from './components/common/RealmIllustration.tsx';
 import { LanguageProvider, useI18n } from './i18n.tsx';
 
 function AppContent(): ReactElement {
@@ -83,6 +84,7 @@ function AppContent(): ReactElement {
             ? { collection: 'Bộ sưu tập', 'deck-builder': 'Xây dựng bộ bài', adventure: 'Phiêu lưu', shop: 'Thương hội Hoàng Kim', arena: 'Đấu trường', settings: 'Cài đặt' }
             : { collection: 'Collection', 'deck-builder': 'Deck Builder', adventure: 'Adventure', shop: 'Shop', arena: 'Arena', settings: 'Settings' })[activeScreen]}</div>
         </div>}
+        <RealmIllustration screen={activeScreen} />
         {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
         {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'adventure' && (
