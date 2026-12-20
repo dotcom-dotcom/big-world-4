@@ -33,8 +33,12 @@ function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
     }
     return true;
   };
-  // A stale or incomplete saved deck must not block a playable starter deck.
-  const deck = selected && usable(selected.cardIds) ? selected.cardIds : STARTER_DECK_IDS;
+  // Use only owned cards; recruitment no longer grants an extra starter deck.
+  const fallback = [...STARTER_DECK_IDS, ...cardDefinitionsV1.map(card => card.id)]
+    .filter((id, index, ids) => ids.indexOf(id) === index)
+    .filter(id => (owned[id] ?? 0) > 0)
+    .slice(0, 12);
+  const deck = selected && usable(selected.cardIds) ? selected.cardIds : fallback;
   if (!usable(deck)) return null;
   return newSession(freshSeed(), owned, deck);
 }
