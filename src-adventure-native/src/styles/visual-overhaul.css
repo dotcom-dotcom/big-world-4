@@ -992,8 +992,8 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 
 /* Carry the castle scenery into feature screens. */
 #root:has(.app-shell:not(.home-atmosphere)) {
-  background: linear-gradient(180deg,rgba(12,22,40,.26),rgba(12,22,40,.62)),
-    url('../assets/hero.png') center center / cover fixed;
+  background: linear-gradient(90deg,rgba(18,39,64,.26),rgba(28,48,70,.08)),
+    url('../assets/sky-realm.svg') center center / cover fixed;
 }
 #root .app-shell:not(.home-atmosphere) .screen-header :is(h1,h2,p,small) {
   color:#fff4dc !important; text-shadow:0 2px 5px #101b2c !important;
