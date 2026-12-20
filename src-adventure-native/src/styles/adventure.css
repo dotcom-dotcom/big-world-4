@@ -454,3 +454,21 @@
  .adv-summon-stage .adv-element-scene { display:block !important; }
  .adv-summon-stage .adv-element-scene * { animation:none !important; opacity:1 !important; }
 }
+
+/* Elemental summon motes: visible even when the card art is opaque. */
+.adv-summon-stage .adv-element-mote {
+  color:var(--mote-color,#fff);
+  filter:drop-shadow(0 0 7px var(--mote-color,#fff));
+  transform-box:fill-box; transform-origin:center;
+  animation:adv-mote-burst 1.65s ease-out both;
+  animation-delay:calc(var(--n) * 18ms);
+}
+@keyframes adv-mote-burst {
+  0% {opacity:0; transform:scale(.2) translateY(22px)}
+  18% {opacity:1; transform:scale(1.3) translateY(0)}
+  55% {opacity:1; transform:scale(.8) translateY(-18px)}
+  100% {opacity:0; transform:scale(.15) translateY(-48px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .adv-summon-stage .adv-element-mote {animation:none !important; opacity:1;}
+}
