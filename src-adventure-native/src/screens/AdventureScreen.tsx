@@ -40,7 +40,7 @@ export function AdventureScreen({ ownedQuantities, onBack }: AdventureScreenProp
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
   const newRun = (): void => { setNotice(''); setSession(prepareRun(ownedQuantities)); };
-  if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
+  if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} subtitle={t("Choose your deck")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
   const run = session.run;
 
   return (
