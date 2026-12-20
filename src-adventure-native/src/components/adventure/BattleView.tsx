@@ -103,6 +103,8 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
 export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onLeave }: BattleViewProps): ReactElement {
   const { t } = useI18n();
   const [castingCard, setCastingCard] = useState<CardDefinitionV1 | null>(null);
+  const playTimer = useRef<number | null>(null);
+  useEffect(() => () => { if (playTimer.current !== null) window.clearTimeout(playTimer.current); }, []);
   useEffect(() => {
     if (!castingCard) return undefined;
     const timeout = window.setTimeout(() => setCastingCard(null), 2200);
@@ -145,7 +147,8 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
   const playCardWithAnimation = (card: CardDefinitionV1): void => {
     if (castingCard !== null) return;
     setCastingCard(card);
-    onPlay(card.id);
+    // Resolve after the cinematic, so a lethal hit cannot unmount the effect.
+    playTimer.current = window.setTimeout(() => { playTimer.current = null; onPlay(card.id); }, 1950);
   };
 
   return (
@@ -208,6 +211,13 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <div className="adv-summon-ring adv-summon-ring--outer" />
             <div className="adv-summon-ring adv-summon-ring--inner" />
             <div className="adv-summon-beam" />
+          </div>
+          <div className="adv-summon-motes" aria-hidden="true">
+            {Array.from({ length: 32 }, (_, i) => {
+              const angle = i * 2.39996;
+              const radius = 90 + (i * 47 % 160);
+              return <i key={i} style={{ '--dx': `${Math.cos(angle) * radius}px`, '--dy': `${Math.sin(angle) * radius}px`, '--delay': `${i % 8 * 35}ms`, '--size': `${5 + i % 6 * 2}px` } as CSSProperties} />;
+            })}
           </div>
           <div className="adv-summon-stage">
           <div className="adv-cast-card" data-rarity={castingCard.rarity}>
