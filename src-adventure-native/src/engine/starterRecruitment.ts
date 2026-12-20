@@ -1,3 +1,4 @@
+import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
 import { CARD_CATALOGUE } from '../data/cardCatalogue.ts';
 import type { OwnedCard, RarityType } from '../types/card.ts';
 
@@ -9,6 +10,7 @@ export const STARTER_PACKS = [
 export type StarterPackId = (typeof STARTER_PACKS)[number]['id'];
 export interface StarterProgress {
   completed: boolean;
+  starterDeckGranted?: boolean;
   openedPacks: Partial<Record<StarterPackId, string[]>>;
   ownedQuantities: Record<string, number>;
 }
@@ -30,6 +32,14 @@ function quantitiesFromOpenedPacks(openedPacks: StarterProgress['openedPacks']):
     }
   }
   return quantities;
+}
+
+// Grant the playable starter deck once, without overwriting pack rewards.
+function grantStarterDeck(progress: StarterProgress): StarterProgress {
+  if (!progress.completed || progress.starterDeckGranted) return progress;
+  const ownedQuantities = { ...progress.ownedQuantities };
+  for (const id of STARTER_DECK_IDS) ownedQuantities[id] = Math.max(ownedQuantities[id] ?? 0, 1);
+  return { ...progress, ownedQuantities, starterDeckGranted: true };
 }
 
 export function loadStarterProgress(): StarterProgress {
@@ -60,11 +70,12 @@ export function loadStarterProgress(): StarterProgress {
     }
 
     const allPacksOpened = STARTER_PACKS.every((pack) => openedPacks[pack.id]?.length === 3);
-    const progress: StarterProgress = {
+    const progress: StarterProgress = grantStarterDeck({
+      starterDeckGranted: value.starterDeckGranted === true,
       completed: value.completed === true && allPacksOpened,
       openedPacks,
       ownedQuantities,
-    };
+    });
     // Persist the repaired state so later visits use the same recovered collection.
     if (JSON.stringify(progress) !== JSON.stringify(value)) saveStarterProgress(progress);
     return progress;
@@ -131,7 +142,7 @@ export function openStarterPack(progress: StarterProgress, packId: StarterPackId
 
 export function completeStarterRecruitment(progress: StarterProgress): StarterProgress {
   const completed = STARTER_PACKS.every((pack) => progress.openedPacks[pack.id]?.length === 3);
-  const next = { ...progress, completed };
+  const next = grantStarterDeck({ ...progress, completed });
   saveStarterProgress(next);
   return next;
 }
