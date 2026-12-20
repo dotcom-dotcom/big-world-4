@@ -20,11 +20,9 @@ export type Session =
 
 const cardOf = (id: string): CardDefinitionV1 => cardDefinitionsV1.find((card) => card.id === id) as CardDefinitionV1;
 
-/** Starter-deck cards are always available to a new player, so they count as owned even if the demo collection lacks them. */
-export function newSession(seed: number, ownedQuantities: Readonly<Record<string, number>> = {}): Session {
-  const owned: Record<string, number> = { ...ownedQuantities };
-  for (const id of STARTER_DECK_IDS) owned[id] = Math.max(owned[id] ?? 0, 1);
-  return { kind: 'map', run: startRun({ seed, deck: STARTER_DECK_IDS, owned, cards: cardDefinitionsV1 }) };
+/** Start with the selected deck, using only copies actually owned. */
+export function newSession(seed: number, ownedQuantities: Readonly<Record<string, number>> = {}, deck: readonly string[] = STARTER_DECK_IDS): Session {
+  return { kind: 'map', run: startRun({ seed, deck, owned: ownedQuantities, cards: cardDefinitionsV1 }) };
 }
 
 export function reachableNodes(session: Session): string[] {
