@@ -4,7 +4,7 @@ import { useId, type ReactElement } from 'react';
 export function FireScorchedEdge(): ReactElement {
   const id = useId().replace(/:/g, '');
   return (
-    <svg className="fire-scorched-edge" viewBox="0 0 240 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <svg className="fire-scorched-edge" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 4, overflow: 'hidden' }} viewBox="0 0 240 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}-char`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#100c0b" />
