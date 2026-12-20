@@ -39,6 +39,44 @@ function ElementGlyph({ element }: { element: string }): ReactElement {
   return <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">{ELEMENT_GLYPHS[element] ?? ELEMENT_GLYPHS.light}</svg>;
 }
 
+// Layered elemental scenery, centered on the summoned card.
+function SummonElement({ element }: { element: string }): ReactElement {
+  const leaves = [[90,120,-35],[490,100,40],[65,290,30],[510,310,-40],[130,460,65],[460,480,-60],[210,65,15],[390,540,25]];
+  const stones = [[105,150,42],[480,130,52],[70,320,35],[510,340,43],[145,475,48],[450,485,32]];
+  const drops = [[100,130],[480,100],[70,260],[520,260],[130,440],[460,460],[200,70],[400,520],[75,390],[525,390]];
+  return <svg className={`adv-element-scene adv-element-scene--${element}`} viewBox="0 0 600 600" aria-hidden="true">
+    {element === 'lightning' && <>
+      {[0,1,2,3].map((n) => <g key={n} className="summon-bolt" style={{'--n':n} as CSSProperties} transform={`rotate(${n*82-25} 300 300)`}>
+        <path d="M75 20 165 125 142 135 248 238 219 245 360 365 326 290 352 284 240 172 260 160 150 65" fill="none" stroke="#8265ff" strokeWidth="17" strokeLinejoin="round" opacity=".55"/>
+        <path d="M75 20 165 125 142 135 248 238 219 245 360 365 326 290 352 284 240 172 260 160 150 65" fill="none" stroke="#f5f6ff" strokeWidth="4" strokeLinejoin="round"/>
+        <path d="m165 125-50 18 18 30-62 20m177 45 53-36 17 12 55-50" fill="none" stroke="#d5c8ff" strokeWidth="3"/>
+      </g>)}
+    </>}
+    {element === 'fire' && <>
+      {[0,1,2,3,4,5].map(n => <g key={n} className="summon-flame" style={{'--n':n} as CSSProperties} transform={`translate(${125+n*70} 510)`}>
+        <path d="M-28 0C-45-40-10-55-18-95 4-79 5-56 12-49 26-72 18-95 27-115 55-66 52-25 27 0Z" fill="#ff6327" opacity=".85"/>
+        <path d="M-13 0C-22-24 0-38 2-65 21-39 29-18 14 0Z" fill="#ffd979"/>
+      </g>)}
+    </>}
+    {element === 'nature' && leaves.map(([x,y,a],n) => <g key={n} transform={`translate(${x} ${y}) rotate(${a})`}><g className="summon-leaf" style={{'--n':n} as CSSProperties}>
+      <path d="M0 0C-32-22-20-54 14-67 34-36 24-9 0 0Z" fill="#83d95d" stroke="#caff9a" strokeWidth="2"/>
+      <path d="M0 0 13-56M5-21-12-33m18 5 15-9" fill="none" stroke="#386d36" strokeWidth="2"/>
+    </g></g>)}
+    {element === 'water' && drops.map(([x,y],n) => <g key={n} transform={`translate(${x} ${y})`}><g className="summon-dew" style={{'--n':n} as CSSProperties}>
+      <path d="M0-25C-5-13-18 1-18 12a18 18 0 0 0 36 0C18 1 5-13 0-25Z" fill="#54d9ff" fillOpacity=".8" stroke="#d5fbff" strokeWidth="2"/>
+      <path d="M-9 3q-8 12 3 18" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round"/>
+      <path d="m17-15 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="white"/>
+    </g></g>)}
+    {element === 'earth' && stones.map(([x,y,z],n) => <g key={n} transform={`translate(${x} ${y}) scale(${z/40})`}><g className="summon-stone" style={{'--n':n} as CSSProperties}>
+      <path d="m-30-13 20-20 35 7 12 27-16 30-37 3-20-22Z" fill="#9c714b" stroke="#f0c58b" strokeWidth="2"/>
+      <path d="m-30-13 30 8 25-21-12 33 24-6-16 30-8-24-29 28 16-40Z" fill="#684b39"/>
+      <path d="m-30-13 20-20 35 7-25 21Z" fill="#d6ab76"/>
+    </g></g>)}
+    {element === 'light' && [0,1,2,3,4,5,6].map(n => <path key={n} className="summon-halo" style={{'--n':n} as CSSProperties} d={`M${100+n*60} 0 L${135+n*55} 0 L${370+n*18} 520 L${290+n*18} 520Z`} fill="#fff3b2" />)}
+    {element === 'dark' && [0,1,2,3,4,5].map(n => <path key={n} className="summon-shadow" style={{'--n':n} as CSSProperties} d={`M${n*100} 600 Q${n*100-80} 380 ${n*100+45} 280 Q${n*100+5} 430 ${n*100+120} 600Z`} fill="#301a4e" />)}
+  </svg>;
+}
+
 function Statuses({ who }: { who: CombatantState }): ReactElement {
   const { t } = useI18n();
   const entries = Object.entries(who.statuses).filter(([, value]) => value !== undefined);
@@ -172,11 +210,6 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <div className="adv-summon-ring adv-summon-ring--inner" />
             <div className="adv-summon-beam" />
           </div>
-          <div className="adv-cast-particles" aria-hidden="true">
-            {Array.from({ length: 20 }, (_, i) => (
-              <i key={i} style={{ '--particle': i } as CSSProperties}><ElementGlyph element={castingCard.element} /></i>
-            ))}
-          </div>
           <div className="adv-cast-card" data-rarity={castingCard.rarity}>
             <div className="adv-cast-card__top">
               <span className="adv-cast-card__sigil" aria-hidden="true">✦</span>
@@ -189,6 +222,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <span className="adv-cast-card__type">{t(castingCard.cardType.charAt(0).toUpperCase()+castingCard.cardType.slice(1))}</span>
             <p className="adv-cast-card__effect">{t(castingCard.effectText)}</p>
           </div>
+          <SummonElement element={castingCard.element} />
           <div className="adv-cast-overlay__shockwave" />
         </div>, document.body
       )}
