@@ -98,10 +98,29 @@ function Statuses({ who }: { who: CombatantState }): ReactElement {
 }
 
 function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' | 'player' }): ReactElement {
+  const [trail, setTrail] = useState(value);
+  const [pulse, setPulse] = useState<'damage' | 'heal' | null>(null);
+  const previous = useRef(value);
+  useEffect(() => {
+    const old = previous.current;
+    previous.current = value;
+    if (old === value) return;
+    setPulse(value < old ? 'damage' : 'heal');
+    setTrail(value < old ? old : value);
+    const delay = window.setTimeout(() => setTrail(value), 400);
+    const reset = window.setTimeout(() => setPulse(null), 750);
+    return () => { window.clearTimeout(delay); window.clearTimeout(reset); };
+  }, [value, max]);
+  const percent = (n: number) => max > 0 ? Math.max(0, Math.min(100, n / max * 100)) : 0;
+  const ratio = percent(value);
+  const tone = ratio <= 25 ? 'critical' : ratio <= 50 ? 'low' : 'healthy';
   return (
-    <div className={`adv-bar adv-bar--${kind}`} role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
-      <div className="adv-bar__fill" style={{ width: `${Math.max(0, (value / max) * 100)}%` }} />
-      <span className="adv-bar__text" style={{color:"#fff",fontWeight:800,textShadow:"0 1px 3px #000, 0 0 4px #000",zIndex:2}}>{value} / {max} HP</span>
+    <div className={`adv-health ${pulse ? 'adv-health--' + pulse : ''}`}>
+      <div className="adv-health__label"><span>HP</span><strong>{value} / {max}</strong></div>
+      <div className={`adv-bar adv-bar--${kind} adv-bar--${tone}`} role="progressbar" aria-label={kind === 'enemy' ? 'Enemy HP' : 'Player HP'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
+        <div className="adv-bar__trail" style={{ width: `${percent(trail)}%` }} />
+        <div className="adv-bar__fill" style={{ width: `${ratio}%` }} />
+      </div>
     </div>
   );
 }
