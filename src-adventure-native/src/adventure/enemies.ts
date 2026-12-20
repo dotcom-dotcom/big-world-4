@@ -93,3 +93,9 @@ export const ACT_III_ELITE_ENEMIES: EnemyDefinitionV1[] = [
 export const ACT_III_BOSS: EnemyDefinitionV1 = {
   id:'abyss-sovereign', name:'The Abyss Sovereign', maxHp:95, intents:[attack('strike','Abyssal Strike',14),other('curse','Sovereign Curse',[onPlayer('vulnerable',1,1),onPlayer('weak',1,1)]),other('shield','Void Shield',[onSelf('shield',1),block(12)]),attack('storm','Night Storm',6,3)]
 };
+
+export const LATE_BOSSES: EnemyDefinitionV1[] = [
+  {id:'storm-tempest',name:'The Tempest King',maxHp:110,intents:[attack('thunder','Thunder Strike',16),other('ward','Storm Ward',[block(16)]),attack('storm','Thunderstorm',6,3)]},
+  {id:'solar-emperor',name:'The Solar Emperor',maxHp:125,intents:[attack('sun','Solar Flare',18),other('crown','Solar Crown',[onSelf('strength',1)]),attack('rays','Sun Rays',5,4)]},
+  {id:'void-tyrant',name:'The Void Tyrant',maxHp:140,intents:[attack('void','Void Cleave',20),other('shield','Void Barrier',[onSelf('shield',1),block(16)]),other('curse','Void Curse',[onPlayer('weak',1,1)]),attack('storm','Eclipse',7,3)]}
+];
