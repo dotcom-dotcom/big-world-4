@@ -68,3 +68,46 @@
 @keyframes adv-hp-hit { 0%,100% {transform:translateX(0) scaleY(1)} 20% {transform:translateX(-4px) scaleY(1.18)} 45% {transform:translateX(4px) scaleY(1.08)} 70% {transform:translateX(-2px) scaleY(.96)} }
 @keyframes adv-hp-heal { 0%,100% {transform:scaleY(1)} 40% {transform:scaleY(1.15); filter:brightness(1.35)} }
 @media(prefers-reduced-motion:reduce) { .adv-health--damage,.adv-health--heal {animation:none} .adv-battle--cinematic .adv-bar__fill,.adv-battle--cinematic .adv-bar__trail {transition:none} }
+
+/* Combat readability: a compact arena, distinct HUD and legible hand. */
+.adv-battle.adv-battle--cinematic {
+  display:flex; flex-direction:column; gap:12px; color:#f8fafc;
+  background:#18232e; padding:clamp(10px,2vw,22px); border:1px solid #526477;
+}
+.adv-battle--cinematic .adv-enemy {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:radial-gradient(ellipse at 50% 35%,#53664d,#263b36 58%,#18262d);
+  padding:12px clamp(12px,3vw,32px) 16px;
+}
+.adv-battle--cinematic .adv-enemy-stage {height:clamp(130px,22vw,230px); width:100%;}
+.adv-battle--cinematic .adv-enemy h2 {font-size:clamp(20px,3vw,28px); line-height:1.2; margin:0;}
+.adv-battle--cinematic .adv-player {
+  display:flex; flex-direction:column; gap:5px; padding:14px 18px;
+  background:#233345; border:1px solid #61778b; color:#fff;
+}
+.adv-battle--cinematic .adv-health {max-width:none !important;}
+.adv-battle--cinematic .adv-row {display:flex; align-items:center; flex-wrap:wrap; gap:8px;}
+.adv-battle--cinematic .adv-row--space {justify-content:space-between;}
+.adv-battle--cinematic .adv-statuses--empty {opacity:.75; font-size:12px;}
+.adv-battle--cinematic .adv-log {padding:9px 14px; color:#e2e8f0; font-size:14px;}
+.adv-battle--cinematic .adv-log summary {color:#cbd5e1;}
+.adv-battle--cinematic .adv-hand {
+  display:flex; align-items:stretch; justify-content:flex-start; gap:12px;
+  overflow-x:auto; padding:10px 4px 14px; scroll-snap-type:x proximity;
+}
+.adv-battle--cinematic .adv-card {
+  flex:0 0 clamp(145px,19vw,195px); min-width:0; text-align:left;
+  color:#f8fafc; border:1px solid #8b806a; border-radius:12px;
+  background:#253244; padding:9px; scroll-snap-align:start;
+}
+.adv-battle--cinematic .adv-card__name {font-weight:800; color:#fff1cb; font-size:16px; line-height:1.25;}
+.adv-battle--cinematic .adv-card__text {font-size:14px; line-height:1.4; color:#f1f5f9;}
+.adv-battle--cinematic .adv-card__type {color:#cbd5e1; font-size:12px;}
+.adv-battle--cinematic .adv-actions {position:sticky; bottom:8px; z-index:3; justify-content:flex-end;}
+.adv-battle--cinematic .adv-actions button {min-height:44px; padding:10px 22px; font-weight:800;}
+@media(max-width:600px) {
+  .adv-battle.adv-battle--cinematic {gap:8px; padding:8px;}
+  .adv-battle--cinematic .adv-enemy-stage {height:135px;}
+  .adv-battle--cinematic .adv-player {padding:10px;}
+  .adv-battle--cinematic .adv-card {flex-basis:145px;}
+}
