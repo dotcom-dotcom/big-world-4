@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import type { RarityType } from '../../types/card.ts';
 const levels: Record<RarityType, number> = {common:0,rare:1,epic:2,legendary:3,mythic:4};
 export function NatureBreeze({rarity}: {rarity:RarityType}) {
