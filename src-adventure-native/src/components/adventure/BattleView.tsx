@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n.tsx';
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
 import { CardArtwork } from '../cards/CardArtwork.tsx';
 import { getCurrentEnemyIntent } from '../../engine/combat/battleEngine.ts';
@@ -57,6 +57,34 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
     return () => window.clearTimeout(timeout);
   }, [castingCard]);
 
+  // Combat feedback follows the actual resolved state, including enemy turns.
+  const previous = useRef({ enemy: battle.enemy.hp, player: battle.player.hp, enemyBlock: battle.enemy.block, playerBlock: battle.player.block });
+  const [impacts, setImpacts] = useState<{ side: 'enemy' | 'player'; amount: number; kind: 'damage' | 'heal' | 'block'; key: number }[]>([]);
+  const impactId = useRef(0);
+  useEffect(() => {
+    const before = previous.current;
+    const after = { enemy: battle.enemy.hp, player: battle.player.hp, enemyBlock: battle.enemy.block, playerBlock: battle.player.block };
+    const next: typeof impacts = [];
+    for (const side of ['enemy', 'player'] as const) {
+      const delta = after[side] - before[side];
+      const block = after[side === 'enemy' ? 'enemyBlock' : 'playerBlock'] - before[side === 'enemy' ? 'enemyBlock' : 'playerBlock'];
+      if (delta) next.push({ side, amount: Math.abs(delta), kind: delta < 0 ? 'damage' : 'heal', key: ++impactId.current });
+      if (block > 0) next.push({ side, amount: block, kind: 'block', key: ++impactId.current });
+    }
+    previous.current = after;
+    if (next.length) setImpacts(next);
+  }, [battle]);
+  useEffect(() => {
+    if (!impacts.length) return;
+    const timer = window.setTimeout(() => setImpacts([]), 1800);
+    return () => window.clearTimeout(timer);
+  }, [impacts]);
+  const impactView = (side: 'enemy' | 'player') => impacts.filter(hit => hit.side === side).map(hit => (
+    <span key={hit.key} className={`adv-impact adv-impact--${hit.kind}`} aria-hidden="true">
+      {hit.kind === 'damage' ? '−' : '+'}{hit.amount}{hit.kind === 'block' ? ' 🛡' : ''}
+    </span>
+  ));
+
   const intent = getCurrentEnemyIntent(battle, enemy);
   const attackTotal = intent.effects.reduce((sum, effect) => sum + (effect.kind === 'damage' ? effect.amount * effect.hits : 0), 0);
   const over = battle.result !== undefined;
@@ -70,7 +98,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
   return (
     <div className="adv-battle">
-      <section className="fantasy-panel adv-enemy">
+      <section className={`fantasy-panel adv-enemy ${impacts.some(hit => hit.side === 'enemy' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>\n        {impactView('enemy')}
         <h2>{enemy.name}</h2>
         <Bar value={battle.enemy.hp} max={battle.enemy.maxHp} kind="enemy" />
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
@@ -86,7 +114,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         {notice && <div className="adv-notice">{t(notice)}</div>}
       </section>
 
-      <section className="fantasy-panel adv-player">
+      <section className={`fantasy-panel adv-player ${impacts.some(hit => hit.side === 'player' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>\n        {impactView('player')}
         <div className="adv-row adv-row--space">
           <strong>{t('You')} · {t('Turn')} {battle.turn}</strong>
           <span className="adv-energy" title={t('Energy')}>{Array.from({ length: Math.max(3, battle.energy.energy) }, (_, i) => (
