@@ -11,6 +11,8 @@ import { finishNodeBattle, isCombatNode, startNodeBattle } from './combat.ts';
 import { availableNodeIds, enterNode, completeNode, resolveNonCombatNode, startRun } from './run.ts';
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import type { RunState } from './types.ts';
+import { ADVENTURE_ACTS } from './config.ts';
+import { generateMap } from './mapGenerator.ts';
 
 export type Session =
   | { kind: 'map'; run: RunState }
@@ -127,4 +129,15 @@ export function resolveNodeChoice(session: Session, choice: 'heal' | 'reward' | 
   }
   const next = completeNode({ ...run, runDeck: deck }, { playerHp: hp });
   return next.status === 'active' ? { kind: 'map', run: next } : { kind: 'over', run: next };
+}
+
+/** Continue after a boss, keeping the run deck and remaining HP. */
+export function nextAct(session: Session): Session {
+  if (session.kind !== 'over' || session.run.status !== 'victory') return session;
+  const run = session.run;
+  const index = ADVENTURE_ACTS.findIndex(act => act.id === run.actId);
+  const act = index >= 0 ? ADVENTURE_ACTS[index + 1] : undefined;
+  if (!act) return session;
+  const map = generateMap(run.seed, act);
+  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], status: 'active' } };
 }
