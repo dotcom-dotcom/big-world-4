@@ -1,3 +1,4 @@
+import { FireScorchedEdge } from './FireScorchedEdge.tsx';
 import { NatureBreeze } from './NatureBreeze.tsx';
 import { EarthFloat } from './EarthFloat.tsx';
 import { LightRadiance } from './LightRadiance.tsx';
@@ -72,6 +73,7 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
           </div>
 
           <div className="card-art-box card-art-box--modal" style={{ position: 'relative' }}>
+    {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
             {card.element === 'fire' && <FireEmbers rarity={card.rarity} />}
             {card.element === 'water' && <WaterMist rarity={card.rarity} />}
             {card.element === 'dark' && <ShadowMist rarity={card.rarity} />}
