@@ -3,7 +3,7 @@ import { CARD_CATALOGUE } from './data/cardCatalogue.ts';
 import { getCollectionSummary } from './engine/cardRules.ts';
 import { completeStarterRecruitment, loadStarterProgress, openStarterPack, saveStarterProgress, type StarterPackId } from './engine/starterRecruitment.ts';
 import { loadSettings, saveSettings } from './engine/settingsStorage.ts';
-import { loadShopSave } from './engine/shopStorage.ts';
+import { loadShopSave, saveShopSave } from './engine/shopStorage.ts';
 import { AdventureScreen } from './screens/AdventureScreen.tsx';
 import { CollectionScreen } from './screens/CollectionScreen.tsx';
 import { DeckBuilderScreen } from './screens/DeckBuilderScreen.tsx';
@@ -88,7 +88,12 @@ function AppContent(): ReactElement {
         {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
         {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'adventure' && (
-          <AdventureScreen ownedQuantities={ownedQuantities} onBack={() => setActiveScreen('menu')} />
+          <AdventureScreen ownedQuantities={ownedQuantities} onEarnCoins={(amount) => {
+            const current = loadShopSave();
+            const next = { ...current, emberCoins: current.emberCoins + amount };
+            saveShopSave(next);
+            setShopSave(next);
+          }} onBack={() => setActiveScreen('menu')} />
         )}
         {activeScreen === 'deck-builder' && <DeckBuilderScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
