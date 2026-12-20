@@ -26,3 +26,6 @@ export function FireScorchedEdge(): ReactElement {
     </svg>
   );
 }
+
+// Cut through the whole card, not just the decorative overlay.
+export const FIRE_CARD_CUTOUT = 'polygon(0% 0%, 89% 0%, 90% 1%, 91% 0.7%, 92% 2.4%, 93% 1.9%, 94% 4%, 95% 3.5%, 96% 6%, 97% 5.4%, 98% 9%, 100% 10%, 100% 89%, 98% 90%, 98.5% 92%, 96% 92.8%, 96.5% 94.5%, 94% 95%, 94.5% 97%, 91% 96.8%, 89% 100%, 12% 100%, 11% 98%, 9% 98.5%, 8% 96%, 6% 96.5%, 6.5% 94%, 4% 94.5%, 4.5% 92%, 2% 91%, 2.5% 88%, 0% 86%)';
