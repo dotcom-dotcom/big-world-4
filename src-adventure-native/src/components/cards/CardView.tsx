@@ -6,7 +6,6 @@ import { LightningStorm } from './LightningStorm.tsx';
 import { FireEmbers } from './FireEmbers.tsx';
 import { WaterMist } from './WaterMist.tsx';
 import { ShadowMist } from './ShadowMist.tsx';
-import { FireScorchedEdge, fireCardCutout } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
 import type { ReactElement } from 'react';
 import { RARITY_LABELS } from '../../engine/cardRules.ts';
@@ -27,13 +26,11 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
     <button
       type="button"
       className={`card-frame card-frame--action ${quantity > 0 ? "card-frame--owned" : "card-frame--unowned"}`}
-      style={card.element === 'fire' ? { clipPath: fireCardCutout(card.rarity) } : undefined}
       data-element={card.element}
       data-rarity={card.rarity}
       onClick={() => onInspect(item)}
       aria-label={`${card.name}, ${t(card.element.charAt(0).toUpperCase()+card.element.slice(1))} ${t(RARITY_LABELS[card.rarity])} ${t(card.cardType.charAt(0).toUpperCase()+card.cardType.slice(1))}, ${t("cost")} ${card.energyCost}. ${t(card.effectText)}`}
     >
-      {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
       <span
         className="card-energy-cost-badge"
         title={`${t("Energy Cost")}: ${card.energyCost}`}
