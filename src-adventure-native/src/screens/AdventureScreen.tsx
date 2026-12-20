@@ -78,7 +78,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       {session.kind === 'battle' && (
         <BattleView session={session} battle={session.battle} enemy={session.enemy} log={session.log} notice={notice}
           onPlay={(id) => { const out = playHandCard(session, id); setNotice(out.message ?? ''); setSession(out.session); }}
-          onEndTurn={() => apply(endTurn(session))} onLeave={() => finishBattle(session)} />
+          onEndTurn={() => apply(endTurn(session))} onLeave={finishBattle.bind(null, session)} />
       )}
 
       {session.kind === 'node' && (() => {
