@@ -99,27 +99,27 @@ function Statuses({ who }: { who: CombatantState }): ReactElement {
 
 function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' | 'player' }): ReactElement {
   const [trail, setTrail] = useState(value);
-  const [pulse, setPulse] = useState<'damage' | 'heal' | null>(null);
   const previous = useRef(value);
   useEffect(() => {
     const old = previous.current;
     previous.current = value;
-    if (old === value) return;
-    setPulse(value < old ? 'damage' : 'heal');
-    setTrail(value < old ? old : value);
-    const delay = window.setTimeout(() => setTrail(value), 400);
-    const reset = window.setTimeout(() => setPulse(null), 750);
-    return () => { window.clearTimeout(delay); window.clearTimeout(reset); };
-  }, [value, max]);
+    if (old <= value) { setTrail(value); return; }
+    setTrail(old);
+    const timer = window.setTimeout(() => setTrail(value), 400);
+    return () => window.clearTimeout(timer);
+  }, [value]);
   const percent = (n: number) => max > 0 ? Math.max(0, Math.min(100, n / max * 100)) : 0;
   const ratio = percent(value);
-  const tone = ratio <= 25 ? 'critical' : ratio <= 50 ? 'low' : 'healthy';
+  const color = ratio <= 25 ? '#ef4444' : ratio <= 50 ? '#fbbf24' : kind === 'enemy' ? '#ef5555' : '#32d583';
   return (
-    <div className={`adv-health ${pulse ? 'adv-health--' + pulse : ''}`}>
-      <div className="adv-health__label"><span>HP</span><strong>{value} / {max}</strong></div>
-      <div className={`adv-bar adv-bar--${kind} adv-bar--${tone}`} role="progressbar" aria-label={kind === 'enemy' ? 'Enemy HP' : 'Player HP'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
-        <div className="adv-bar__trail" style={{ width: `${percent(trail)}%` }} />
-        <div className="adv-bar__fill" style={{ width: `${ratio}%` }} />
+    <div className="adv-health" style={{width:'100%',maxWidth:560,margin:'10px auto',display:'block',position:'relative',zIndex:2}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',color:'#fff',fontWeight:800,fontSize:16,textShadow:'0 1px 3px #000',marginBottom:5}}>
+        <span>{kind === 'enemy' ? '❤️ Enemy HP' : '❤️ Player HP'}</span><span>{value} / {max}</span>
+      </div>
+      <div role="progressbar" aria-label={kind === 'enemy' ? 'Enemy HP' : 'Player HP'} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}
+        style={{position:'relative',display:'block',height:24,width:'100%',boxSizing:'border-box',overflow:'hidden',border:'2px solid #f2d9a4',borderRadius:8,background:'#20232d',boxShadow:'0 2px 6px #0008'}}>
+        <div style={{position:'absolute',left:0,top:0,bottom:0,width:percent(trail)+'%',background:'#ffe0a0',transition:'width .35s'}} />
+        <div style={{position:'absolute',left:0,top:0,bottom:0,width:ratio+'%',background:'linear-gradient(180deg, #ffffff55, transparent), '+color,transition:'width .2s',borderRadius:5}} />
       </div>
     </div>
   );
@@ -191,10 +191,10 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         )}
       </section>
 
-      <section className="fantasy-panel adv-log" aria-live="polite">
+      <details className="fantasy-panel adv-log" aria-live="polite"><summary style={{cursor:"pointer",fontWeight:700}}>{t("Battle log")}</summary>
         {log.map((line, index) => <div key={`${index}-${line}`}>{t(line)}</div>)}
         {notice && <div className="adv-notice">{t(notice)}</div>}
-      </section>
+      </details>
 
       <section className={`fantasy-panel adv-player ${impacts.some(hit => hit.side === 'player' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
         {impactView('player')}
