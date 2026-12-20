@@ -199,9 +199,6 @@ export function validateBattleDeck(
     if (count > RARITY_COPY_LIMITS[card.rarity]) {
       issue(issues, 'deck', `${card.name} exceeds its ${card.rarity} copy limit of ${RARITY_COPY_LIMITS[card.rarity]}.`);
     }
-    if (card.energyCost > 3 && deck.length === MIN_BATTLE_DECK_SIZE) {
-      issue(issues, 'deck', `Starter deck card ${card.name} costs more than 3 Energy.`);
-    }
   }
   return { valid: issues.length === 0, issues };
 }
