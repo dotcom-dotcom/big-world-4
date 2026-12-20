@@ -98,7 +98,8 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
   return (
     <div className="adv-battle">
-      <section className={`fantasy-panel adv-enemy ${impacts.some(hit => hit.side === 'enemy' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>\n        {impactView('enemy')}
+      <section className={`fantasy-panel adv-enemy ${impacts.some(hit => hit.side === 'enemy' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
+        {impactView('enemy')}
         <h2>{enemy.name}</h2>
         <Bar value={battle.enemy.hp} max={battle.enemy.maxHp} kind="enemy" />
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
@@ -114,7 +115,8 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         {notice && <div className="adv-notice">{t(notice)}</div>}
       </section>
 
-      <section className={`fantasy-panel adv-player ${impacts.some(hit => hit.side === 'player' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>\n        {impactView('player')}
+      <section className={`fantasy-panel adv-player ${impacts.some(hit => hit.side === 'player' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
+        {impactView('player')}
         <div className="adv-row adv-row--space">
           <strong>{t('You')} · {t('Turn')} {battle.turn}</strong>
           <span className="adv-energy" title={t('Energy')}>{Array.from({ length: Math.max(3, battle.energy.energy) }, (_, i) => (
