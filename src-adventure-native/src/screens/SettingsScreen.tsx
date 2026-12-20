@@ -136,6 +136,32 @@ export function SettingsScreen({
           />
         </div>
       </div>
+      <div className="fantasy-panel setting-row" style={{ marginTop: '1.25rem' }}>
+        <div>
+          <strong>{language === 'vi' ? 'Reset toàn bộ tiến trình' : 'Reset all progress'}</strong>
+          <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+            {language === 'vi' ? 'Xóa dữ liệu game trên trình duyệt này: thẻ, bộ bài, tiền và tiến trình tân thủ. Không thể hoàn tác.' : 'Erase game data on this browser: cards, decks, currency and starter progress. This cannot be undone.'}
+          </div>
+        </div>
+        <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => {
+          const message = language === 'vi'
+            ? 'Reset toàn bộ dữ liệu game trên trình duyệt này? Thao tác không thể hoàn tác.'
+            : 'Reset all game data in this browser? This cannot be undone.';
+          if (!window.confirm(message)) return;
+          const confirmation = window.prompt(language === 'vi' ? 'Nhập RESET để xác nhận:' : 'Type RESET to confirm:');
+          if (confirmation !== 'RESET') return;
+          try {
+            for (const key of ['eternal_deck_starter_recruitment_v1', 'eternal_deck_shop_v1', 'eternal_deck_builder_v1', 'eternal_deck_settings_v1', 'big-world-4-language']) {
+              window.localStorage.removeItem(key);
+            }
+            window.location.reload();
+          } catch {
+            window.alert(language === 'vi' ? 'Không thể xóa dữ liệu trình duyệt.' : 'Unable to clear browser data.');
+          }
+        }}>
+          {language === 'vi' ? 'Reset tài khoản' : 'Reset account'}
+        </button>
+      </div>
     </section>
   );
 }
