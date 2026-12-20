@@ -397,3 +397,8 @@
 .card-frame--action.card-frame--owned {
   box-shadow: 0 14px 30px rgba(2,4,12,.7), 0 0 15px var(--rarity-glow, rgba(212,166,74,.18));
 }
+
+/* Keep unowned cards readable; dim only the illustration, never the labels. */
+.card-frame--action.card-frame--unowned { filter: none; opacity: 1; }
+.card-frame--action.card-frame--unowned .card-art-stage { filter: grayscale(1) brightness(.55); }
+.card-frame--action .card-name, .card-frame--action .card-skill-text { color: #e8edf5; }
