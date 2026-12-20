@@ -302,3 +302,69 @@
 .adv-cast-overlay--dark .adv-cast-particles i { border-radius:50%; width:8px; height:8px; }
 @keyframes element-burst { 0%,12% {opacity:0;transform:rotate(var(--angle)) translateY(30px) scale(.3)} 32% {opacity:1} 100% {opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.4)} }
 @media(prefers-reduced-motion:reduce){.adv-cast-particles{display:none}}
+
+/* Elemental glyphs: individual silhouettes and motion, not generic sparks. */
+.adv-cast-particles i {
+  width:clamp(18px,3vw,34px); height:clamp(18px,3vw,34px);
+  background:none; border-radius:0; box-shadow:none; clip-path:none;
+  color:var(--cast-edge); filter:drop-shadow(0 0 6px var(--cast-core));
+  --distance:calc(115px + mod(var(--particle),5) * 38px);
+  animation:spell-glyph 1.2s ease-out both;
+}
+.adv-cast-particles i svg { display:block; overflow:visible; }
+.adv-cast-overlay--nature .adv-cast-particles i,
+.adv-cast-overlay--water .adv-cast-particles i,
+.adv-cast-overlay--lightning .adv-cast-particles i,
+.adv-cast-overlay--earth .adv-cast-particles i,
+.adv-cast-overlay--light .adv-cast-particles i,
+.adv-cast-overlay--dark .adv-cast-particles i {
+  background:none; border-radius:0; clip-path:none;
+  width:clamp(18px,3vw,34px); height:clamp(18px,3vw,34px);
+}
+.adv-cast-overlay--nature .adv-cast-particles i {
+  color:#a5e86d; animation:leaf-fall 1.2s ease-in-out both;
+}
+.adv-cast-overlay--water .adv-cast-particles i {
+  color:#8ce7ff; animation:dew-rise 1.2s ease-out both;
+}
+.adv-cast-overlay--fire .adv-cast-particles i { color:#ff9a45; animation:flame-rise 1.2s ease-out both; }
+.adv-cast-overlay--lightning .adv-cast-particles i { color:#c7b5ff; animation:bolt-flash 1.2s steps(5,end) both; }
+.adv-cast-overlay--earth .adv-cast-particles i { color:#e1ac73; animation:stone-fall 1.2s ease-in both; }
+.adv-cast-overlay--light .adv-cast-particles i { color:#ffe58a; animation:spell-glyph 1.2s ease-out both; }
+.adv-cast-overlay--dark .adv-cast-particles i { color:#d3a2ff; animation:shadow-spiral 1.2s ease-in-out both; }
+@keyframes spell-glyph {
+  0%,10%{opacity:0;transform:rotate(var(--angle)) translateY(25px) scale(.3)}
+  30%{opacity:1} 100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.5)}
+}
+@keyframes leaf-fall {
+  0%{opacity:0;transform:translate(calc((var(--particle) - 10) * 16px),-35vh) rotate(-35deg)}
+  18%{opacity:1} 45%{transform:translate(calc((var(--particle) - 10) * 19px),-10vh) rotate(55deg)}
+  72%{opacity:1;transform:translate(calc((var(--particle) - 10) * 16px),12vh) rotate(-30deg)}
+  100%{opacity:0;transform:translate(calc((var(--particle) - 10) * 20px),35vh) rotate(100deg)}
+}
+@keyframes dew-rise {
+  0%{opacity:0;transform:rotate(var(--angle)) translateY(20px) scale(.3)}
+  28%{opacity:1} 65%{opacity:1;transform:rotate(var(--angle)) translateY(calc(-.7 * var(--distance))) scale(1)}
+  100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.4)}
+}
+@keyframes flame-rise {
+  0%{opacity:0;transform:translate(0,30px) scale(.4)}
+  25%{opacity:1} 60%{opacity:1;transform:translate(calc((var(--particle) - 10) * 15px),-80px) scale(1)}
+  100%{opacity:0;transform:translate(calc((var(--particle) - 10) * 20px),-180px) scale(.3)}
+}
+@keyframes bolt-flash {
+  0%,12%,40%,65%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance)))}
+  20%,48%,72%{opacity:1;transform:rotate(var(--angle)) translateY(calc(-.7 * var(--distance)))}
+  100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(-1.2 * var(--distance)))}
+}
+@keyframes stone-fall {
+  0%{opacity:0;transform:translate(calc((var(--particle) - 10) * 18px),-30vh) rotate(0)}
+  20%{opacity:1} 80%{opacity:1;transform:translate(calc((var(--particle) - 10) * 18px),15vh) rotate(100deg)}
+  100%{opacity:0;transform:translate(calc((var(--particle) - 10) * 18px),28vh) rotate(150deg)}
+}
+@keyframes shadow-spiral {
+  0%{opacity:0;transform:rotate(var(--angle)) translateY(180px) scale(.3)}
+  30%{opacity:1} 70%{opacity:1;transform:rotate(calc(var(--angle) + 150deg)) translateY(130px) scale(1)}
+  100%{opacity:0;transform:rotate(calc(var(--angle) + 240deg)) translateY(50px) scale(.2)}
+}
+@media(prefers-reduced-motion:reduce){.adv-cast-particles{display:none}}
