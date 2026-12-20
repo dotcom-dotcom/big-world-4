@@ -1,3 +1,4 @@
+import { ShadowMist } from './ShadowMist.tsx';
 import { FireScorchedEdge, FIRE_CARD_CUTOUT } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, type ReactElement } from 'react';
@@ -67,7 +68,8 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
             </button>
           </div>
 
-          <div className="card-art-box card-art-box--modal">
+          <div className="card-art-box card-art-box--modal" style={{ position: 'relative' }}>
+            {card.element === 'dark' && <ShadowMist rarity={card.rarity} />}
             <CardArtwork cardId={card.id} cardName={card.name} />
           </div>
 
