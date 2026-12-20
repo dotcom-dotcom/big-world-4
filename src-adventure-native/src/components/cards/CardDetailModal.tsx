@@ -6,7 +6,6 @@ import { LightningStorm } from './LightningStorm.tsx';
 import { FireEmbers } from './FireEmbers.tsx';
 import { WaterMist } from './WaterMist.tsx';
 import { ShadowMist } from './ShadowMist.tsx';
-import { FireScorchedEdge, fireCardCutout } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, type ReactElement } from 'react';
 import { RARITY_COPY_LIMITS, RARITY_LABELS } from '../../engine/cardRules.ts';
@@ -45,12 +44,10 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
     >
       <div
         className="card-frame card-frame--modal card-frame--action"
-        style={card.element === 'fire' ? { clipPath: fireCardCutout(card.rarity) } : undefined}
       data-element={card.element}
         data-rarity={card.rarity}
         onClick={(event) => event.stopPropagation()}
       >
-          {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
           <div className="card-inner-bezel card-detail-inner">
           <div className="card-detail-heading">
             <span className="energy-crystal" title={`${t("Energy Cost")}: ${card.energyCost}`}>
