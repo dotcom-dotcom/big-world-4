@@ -13,3 +13,14 @@
 .recruitment-element-fx::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,transparent 25%,var(--fx) 100%);mix-blend-mode:screen;opacity:0;animation:recruit-element-glow 2.2s ease-out both}
 @keyframes recruit-element-glow {0%,100%{opacity:0} 20%,55%{opacity:.48} 75%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){.recruitment-element-fx .adv-element-scene{display:block!important}.recruitment-element-fx .adv-element-scene *{animation:none!important;opacity:1!important}.recruitment-element-fx::after{animation:none;opacity:.12}}
+
+/* Viewport-level reveal: not clipped by the 3D card or result grid. */
+.recruit-summon-overlay { position:fixed; inset:0; z-index:100; pointer-events:none; overflow:hidden; isolation:isolate; }
+.recruit-summon-overlay__fx { position:absolute; inset:0; pointer-events:none; }
+.recruit-summon-overlay__fx .adv-element-scene { position:absolute; left:50%; top:45%; width:min(95vw, 75vh, 720px); height:auto; max-width:none; overflow:visible; transform:translate(-50%,-50%); }
+.recruit-summon-overlay__fx .adv-element-mote { color:var(--mote-color,#fff); filter:drop-shadow(0 0 7px var(--mote-color,#fff)); transform-box:fill-box; transform-origin:center; animation:adv-mote-burst 1.65s ease-out both; animation-delay:calc(var(--n) * 18ms); }
+.recruit-summon-overlay__fx .summon-bolt { filter:drop-shadow(0 0 9px #ad96ff); }
+@media(prefers-reduced-motion:reduce) {
+ .recruit-summon-overlay__fx .adv-element-scene {display:block!important;animation:none!important}
+ .recruit-summon-overlay__fx .adv-element-scene * {animation:none!important;opacity:1!important}
+}
