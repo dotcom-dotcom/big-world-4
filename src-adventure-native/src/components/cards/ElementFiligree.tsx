@@ -19,8 +19,8 @@ export function ElementFiligree({ element, rarity }: { element: ElementType; rar
   const [dark, mid, bright, pale] = colors[element];
   const strength = 0.52 + tier * 0.09;
   return (
-    <span className="element-filigree" data-element={element} data-rarity={rarity} aria-hidden="true">
-      <svg viewBox="0 0 600 360" preserveAspectRatio="none">
+    <span className="element-filigree" data-element={element} data-rarity={rarity} aria-hidden="true" style={{ position: "absolute", inset: 0, display: "block", overflow: "hidden", pointerEvents: "none", zIndex: 3, opacity: 0.58 }}>
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" style={{ display: "block", width: "100%", height: "100%" }}>
         <defs>
           <linearGradient id={id + '-wash'} x1="0" y1="0" x2="1" y2="1">
             <stop stopColor={mid} stopOpacity=".52" /><stop offset=".55" stopColor={dark} stopOpacity=".04" /><stop offset="1" stopColor={bright} stopOpacity=".38" />
