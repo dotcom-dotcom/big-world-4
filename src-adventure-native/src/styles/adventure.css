@@ -282,9 +282,9 @@
 .adv-impact--heal { color:#a5ffad; text-shadow:0 2px 4px #082b18,0 0 16px #54ef82; }
 .adv-impact--block { top:42%; color:#a6e7ff; text-shadow:0 2px 4px #08233a,0 0 16px #58c9ff; }
 .adv-hit { animation:combat-hit .42s ease-out 1.05s both; }
-@keyframes impact-rise { 0%,55% { opacity:0; transform:translate(-50%,12px) scale(.7); }
-  65% { opacity:1; transform:translate(-50%,-8px) scale(1.22); }
-  80% { opacity:1; transform:translate(-50%,-22px) scale(1); }
+@keyframes impact-rise { 0% { opacity:1; transform:translate(-50%,0) scale(1.2); }
+  15% { opacity:1; transform:translate(-50%,-8px) scale(1.12); }
+  70% { opacity:1; transform:translate(-50%,-22px) scale(1); }
   100% { opacity:0; transform:translate(-50%,-48px) scale(.95); } }
 @keyframes combat-hit { 0%,100% { transform:translateX(0); } 20%,60% { transform:translateX(-5px); filter:brightness(1.5); } 40%,80% { transform:translateX(5px); } }
 .adv-hand .adv-card:not(:disabled) { transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
