@@ -259,7 +259,11 @@ function beginPlayerTurn(state: BattleState, cards: ReadonlyMap<string, CardDefi
   if (state.result) return;
   state.phase = 'player_action';
   state.player.block = 0;
+  // Bank unused energy for the next turn (up to the existing bonus cap).
+  // This lets expensive cards be played by saving energy instead of changing their cost.
+  const carriedEnergy = state.energy.energy;
   state.energy = createTurnEnergy();
+  if (carriedEnergy > 0) state.energy = grantEnergy(state.energy, carriedEnergy).turn;
   state.cardsCommittedThisTurn = 0;
   resolveRegeneration(state.player);
   emit(state, 'player_turn_start', 'player');
