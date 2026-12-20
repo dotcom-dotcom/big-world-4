@@ -1,3 +1,4 @@
+import { WaterMist } from './WaterMist.tsx';
 import { ShadowMist } from './ShadowMist.tsx';
 import { FireScorchedEdge, FIRE_CARD_CUTOUT } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
@@ -49,6 +50,7 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
         </div>
 
         <div className="card-art-box" style={{ position: 'relative' }}>
+            {card.element === 'water' && <WaterMist rarity={card.rarity} />}
             {card.element === 'dark' && <ShadowMist rarity={card.rarity} />}
           <CardArtwork cardId={card.id} cardName={card.name} />
         </div>
