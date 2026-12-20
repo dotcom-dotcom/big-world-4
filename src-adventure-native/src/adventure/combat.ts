@@ -31,11 +31,17 @@ function pendingCombatNode(run: RunState): MapNode {
 export function encounterFor(run: RunState): EnemyDefinitionV1 {
   const node = pendingCombatNode(run);
   const act = run.actId === 'act-2-frozen-kingdom' ? 2 : run.actId === 'act-3-abyssal-citadel' ? 3 : 1;
-  if (node.type === 'boss') return act === 2 ? ACT_II_BOSS : act === 3 ? ACT_III_BOSS : ACT_I_BOSS;
+  if (node.type === 'boss') {
+    const boss = act === 2 ? ACT_II_BOSS : act >= 3 ? ACT_III_BOSS : ACT_I_BOSS;
+    const extra = Math.max(0, Number(run.actId.match(/^act-(\d+)/)?.[1] ?? 1) - 3);
+    return extra ? { ...boss, maxHp: boss.maxHp + extra * 15 } : boss;
+  }
   const pool = act === 2 ? (node.type === 'elite' ? ACT_II_ELITE_ENEMIES : ACT_II_NORMAL_ENEMIES)
     : act === 3 ? (node.type === 'elite' ? ACT_III_ELITE_ENEMIES : ACT_III_NORMAL_ENEMIES)
     : (node.type === 'elite' ? ACT_I_ELITE_ENEMIES : ACT_I_NORMAL_ENEMIES);
-  return pool[Math.floor(createRng(nodeSeed(run.seed, node.id))() * pool.length)];
+  const base = pool[Math.floor(createRng(nodeSeed(run.seed, node.id))() * pool.length)];
+  const level = Math.max(0, Number(run.actId.match(/^act-(\d+)/)?.[1] ?? 1) - 1);
+  return level ? { ...base, maxHp: base.maxHp + level * 8 } : base;
 }
 
 export interface NodeBattle {
