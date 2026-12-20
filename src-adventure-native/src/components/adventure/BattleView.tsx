@@ -26,7 +26,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 // Layered elemental scenery, centered on the summoned card.
-function SummonElement({ element }: { element: string }): ReactElement {
+export function SummonElement({ element }: { element: string }): ReactElement {
   const leaves = [[90,120,-35],[490,100,40],[65,290,30],[510,310,-40],[130,460,65],[460,480,-60],[210,65,15],[390,540,25]];
   const stones = [[105,150,42],[480,130,52],[70,320,35],[510,340,43],[145,475,48],[450,485,32]];
   const drops = [[100,130],[480,100],[70,260],[520,260],[130,440],[460,460],[200,70],[400,520],[75,390],[525,390]];
