@@ -1,4 +1,4 @@
-import { FireScorchedEdge } from './FireScorchedEdge.tsx';
+import { FireScorchedEdge, fireCardCutout } from './FireScorchedEdge.tsx';
 import { NatureBreeze } from './NatureBreeze.tsx';
 import { EarthFloat } from './EarthFloat.tsx';
 import { LightRadiance } from './LightRadiance.tsx';
@@ -28,9 +28,11 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
       className={`card-frame card-frame--action ${quantity > 0 ? "card-frame--owned" : "card-frame--unowned"}`}
       data-element={card.element}
       data-rarity={card.rarity}
+      style={card.element === "fire" ? { clipPath: fireCardCutout(card.rarity) } : undefined}
       onClick={() => onInspect(item)}
       aria-label={`${card.name}, ${t(card.element.charAt(0).toUpperCase()+card.element.slice(1))} ${t(RARITY_LABELS[card.rarity])} ${t(card.cardType.charAt(0).toUpperCase()+card.cardType.slice(1))}, ${t("cost")} ${card.energyCost}. ${t(card.effectText)}`}
     >
+      {card.element === "fire" && <FireScorchedEdge rarity={card.rarity} />}
       <span
         className="card-energy-cost-badge"
         title={`${t("Energy Cost")}: ${card.energyCost}`}
@@ -53,7 +55,6 @@ export function CardView({ item, onInspect }: CardViewProps): ReactElement {
         </div>
 
         <div className="card-art-box" style={{ position: 'relative' }}>
-    {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
             {card.element === 'fire' && <FireEmbers rarity={card.rarity} />}
             {card.element === 'water' && <WaterMist rarity={card.rarity} />}
             {card.element === 'dark' && <ShadowMist rarity={card.rarity} />}
