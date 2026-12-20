@@ -395,3 +395,25 @@
  .adv-cast-overlay,.adv-cast-card,.adv-summon-ring,.adv-summon-beam,.adv-cast-overlay__shockwave {animation:none;opacity:1;}
  .adv-summon-field {display:none;}
 }
+
+/* Elemental scenery wraps the card; bolts cross its face. */
+.adv-element-scene {position:absolute; left:50%; top:50%; width:min(100vw,86vh,760px); height:auto; aspect-ratio:1; transform:translate(-50%,-50%); overflow:visible; pointer-events:none; z-index:4;}
+.adv-element-scene--light,.adv-element-scene--dark,.adv-element-scene--earth,.adv-element-scene--nature,.adv-element-scene--water {z-index:3;}
+.adv-element-scene--fire {z-index:4;}
+.summon-bolt {filter:drop-shadow(0 0 9px #9d7dff); animation: summon-bolt 2.2s linear both; animation-delay:calc(var(--n) * .08s);}
+.summon-flame {transform-box:fill-box; transform-origin:50% 100%; filter:drop-shadow(0 0 12px #ff6227); animation:summon-flame .42s ease-in-out infinite alternate; animation-delay:calc(var(--n) * -.09s);}
+.summon-leaf {filter:drop-shadow(0 0 5px #90e963); animation:summon-leaf 2.2s ease-in-out both; animation-delay:calc(var(--n) * .025s);}
+.summon-dew {filter:drop-shadow(0 0 9px #5adfff); animation:summon-dew 2.2s ease-in-out both; animation-delay:calc(var(--n) * .035s);}
+.summon-stone {filter:drop-shadow(0 8px 5px #0008); animation:summon-stone 2.2s ease-in-out both; animation-delay:calc(var(--n) * .035s);}
+.summon-halo {opacity:0; filter:blur(5px); mix-blend-mode:screen; animation:summon-halo 2.2s ease-out both; animation-delay:calc(var(--n) * .035s);}
+.summon-shadow {opacity:0; filter:blur(13px); animation:summon-shadow 2.2s ease-in-out both; animation-delay:calc(var(--n) * .035s);}
+@keyframes summon-bolt {0%,10%,24%,43%,61%,80%,100%{opacity:0} 13%,19%,27%,35%,47%,55%,65%,73%{opacity:1}}
+@keyframes summon-flame {0%{transform:scale(.9, .8) skewX(-5deg);opacity:.7} 100%{transform:scale(1.05,1.15) skewX(5deg);opacity:1}}
+.adv-element-scene--fire {animation:summon-fire-scene 2.2s ease both;}
+@keyframes summon-fire-scene {0%,100%{opacity:0} 18%,78%{opacity:1}}
+@keyframes summon-leaf {0%{opacity:0;transform:translate(0,-100px) rotate(-40deg)} 20%{opacity:1} 55%{transform:translate(30px,10px) rotate(35deg)} 80%{opacity:1} 100%{opacity:0;transform:translate(-20px,110px) rotate(110deg)}}
+@keyframes summon-dew {0%{opacity:0;transform:translateY(35px) scale(.3)} 25%{opacity:1;transform:translateY(0) scale(1)} 50%{transform:translateY(-12px) scale(1.1)} 75%{opacity:1;transform:translateY(-25px) scale(.9)} 100%{opacity:0;transform:translateY(-65px) scale(.4)}}
+@keyframes summon-stone {0%{opacity:0;transform:translateY(50px) rotate(-20deg)} 22%{opacity:1;transform:translateY(0) rotate(0)} 55%{transform:translateY(-18px) rotate(12deg)} 80%{opacity:1;transform:translateY(-5px) rotate(20deg)} 100%{opacity:0;transform:translateY(30px) rotate(35deg)}}
+@keyframes summon-halo {0%{opacity:0;transform:translateY(-50px)} 20%,70%{opacity:.6;transform:translateY(0)} 100%{opacity:0;transform:translateY(30px)}}
+@keyframes summon-shadow {0%{opacity:0;transform:translateY(60px)} 25%,70%{opacity:.8;transform:translateY(0)} 100%{opacity:0;transform:translateY(-60px)}}
+@media(prefers-reduced-motion:reduce){.adv-element-scene{display:none}}
