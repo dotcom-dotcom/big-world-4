@@ -38,3 +38,10 @@ export const DEFAULT_RUN_MAX_HP = 50;
 
 /** PROVISIONAL: HP restored by a rest node (half of the default 50 max HP; there is no deck growth yet, so the demo needs generous healing). */
 export const REST_HEAL = 25;
+
+/** Additional acts reuse the branching map rules with longer routes. */
+export const ADVENTURE_ACTS: readonly ActConfig[] = [
+  ACT_I_PROVISIONAL,
+  { ...ACT_I_PROVISIONAL, id: 'act-2-frozen-kingdom', name: 'Frozen Kingdom', floors: 11, treasureFloor: 5 },
+  { ...ACT_I_PROVISIONAL, id: 'act-3-abyssal-citadel', name: 'Abyssal Citadel', floors: 13, treasureFloor: 6 },
+];
