@@ -2,7 +2,7 @@ import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
 import { createBattle } from '../engine/combat/battleEngine.ts';
 import type { CardDefinitionV1, EnemyDefinitionV1 } from '../types/cardEffects.ts';
 import type { BattleState } from '../types/combat.ts';
-import { ACT_I_BOSS, ACT_I_ELITE_ENEMIES, ACT_I_NORMAL_ENEMIES } from './enemies.ts';
+import { ACT_I_BOSS, ACT_I_ELITE_ENEMIES, ACT_I_NORMAL_ENEMIES, ACT_II_BOSS, ACT_II_ELITE_ENEMIES, ACT_II_NORMAL_ENEMIES, ACT_III_BOSS, ACT_III_ELITE_ENEMIES, ACT_III_NORMAL_ENEMIES } from './enemies.ts';
 import { createRng } from './random.ts';
 import { completeNode } from './run.ts';
 import type { MapNode, NodeType, RunState } from './types.ts';
@@ -30,8 +30,11 @@ function pendingCombatNode(run: RunState): MapNode {
 /** The enemy for the pending combat node. Pure: same run seed and node always give the same enemy. */
 export function encounterFor(run: RunState): EnemyDefinitionV1 {
   const node = pendingCombatNode(run);
-  if (node.type === 'boss') return ACT_I_BOSS;
-  const pool = node.type === 'elite' ? ACT_I_ELITE_ENEMIES : ACT_I_NORMAL_ENEMIES;
+  const act = run.actId === 'act-2-frozen-kingdom' ? 2 : run.actId === 'act-3-abyssal-citadel' ? 3 : 1;
+  if (node.type === 'boss') return act === 2 ? ACT_II_BOSS : act === 3 ? ACT_III_BOSS : ACT_I_BOSS;
+  const pool = act === 2 ? (node.type === 'elite' ? ACT_II_ELITE_ENEMIES : ACT_II_NORMAL_ENEMIES)
+    : act === 3 ? (node.type === 'elite' ? ACT_III_ELITE_ENEMIES : ACT_III_NORMAL_ENEMIES)
+    : (node.type === 'elite' ? ACT_I_ELITE_ENEMIES : ACT_I_NORMAL_ENEMIES);
   return pool[Math.floor(createRng(nodeSeed(run.seed, node.id))() * pool.length)];
 }
 
