@@ -157,13 +157,16 @@ export function SettingsScreen({
               const gameKeys: string[] = [];
               for (let index = 0; index < storage.length; index += 1) {
                 const key = storage.key(index);
-                if (key && (key.startsWith('eternal_deck_') || key.startsWith('big-world-4-'))) {
+                if (key && (key.startsWith('eternal_deck_') || key.startsWith('big-world-4-') || key.startsWith('bw4-'))) {
                   gameKeys.push(key);
                 }
               }
               gameKeys.forEach((key) => storage.removeItem(key));
             }
-            window.location.reload();
+            // Bypass cached page resources after clearing the save.
+            const url = new URL(window.location.href);
+            url.searchParams.set('reset', String(Date.now()));
+            window.location.replace(url.toString());
           } catch {
             window.alert(language === 'vi' ? 'Không thể xóa dữ liệu trình duyệt.' : 'Unable to clear browser data.');
           }
