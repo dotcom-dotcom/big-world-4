@@ -1,3 +1,4 @@
+import { LightRadiance } from './LightRadiance.tsx';
 import { LightningStorm } from './LightningStorm.tsx';
 import { FireEmbers } from './FireEmbers.tsx';
 import { WaterMist } from './WaterMist.tsx';
@@ -76,6 +77,7 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
             {card.element === 'water' && <WaterMist rarity={card.rarity} />}
             {card.element === 'dark' && <ShadowMist rarity={card.rarity} />}
             {card.element === 'lightning' && <LightningStorm rarity={card.rarity} />}
+            {card.element === 'light' && <LightRadiance rarity={card.rarity} />}
             <CardArtwork cardId={card.id} cardName={card.name} />
           </div>
 
