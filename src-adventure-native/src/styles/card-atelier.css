@@ -367,3 +367,25 @@
   .card-frame.card-frame--action .card-name {font-size:1rem;}
   .card-frame.card-frame--action .card-skill-text {font-size:.875rem;}
 }
+
+
+/* Starter pack labels: explicit light ink prevents dark theme tokens washing out text. */
+.starter-pack { color:#f8fafc !important; opacity:1 !important; }
+.starter-pack strong {
+  color:#fff4d7 !important; font-size:1.18rem !important;
+  font-weight:800; line-height:1.3;
+  text-shadow:0 2px 5px #000,0 0 10px #0009;
+}
+.starter-pack > small {
+  color:#e2e8f0 !important; font-size:.9rem !important;
+  line-height:1.4; text-shadow:0 1px 3px #000;
+}
+.starter-pack__number {
+  color:#ffe0a0 !important; font-size:.82rem !important;
+  text-shadow:0 1px 4px #000;
+}
+.starter-pack__action {
+  color:#fff0c2 !important; font-size:.86rem !important;
+  font-weight:900; text-shadow:0 1px 4px #000;
+}
+.starter-pack.is-opened {opacity:1 !important;}
