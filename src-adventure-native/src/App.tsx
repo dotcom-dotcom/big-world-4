@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactElement } from 'react';
+import { useEffect, useMemo, useState, type ReactElement, type CSSProperties } from 'react';
 import { CARD_CATALOGUE } from './data/cardCatalogue.ts';
 import { getCollectionSummary } from './engine/cardRules.ts';
 import { completeStarterRecruitment, loadStarterProgress, openStarterPack, saveStarterProgress, type StarterPackId } from './engine/starterRecruitment.ts';
@@ -74,7 +74,11 @@ function AppContent(): ReactElement {
           onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
       ) : <div key={activeScreen} className={`screen-enter screen-enter--${activeScreen}`} data-motion={settings.reducedMotion ? 'off' : settings.animationSpeed}>
         {activeScreen !== 'menu' && <div className="screen-transition" aria-hidden="true">
-          <div className="screen-transition__sigil">✧</div>
+          <div className="screen-transition__rings"><i /><i /><i /></div>
+          <div className="screen-transition__sparks">
+            {Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}
+          </div>
+          <div className="screen-transition__sigil">{({ collection: '♜', 'deck-builder': '✦', adventure: '⚔', shop: '✧', arena: '⚔', settings: '⚙', menu: '✦' })[activeScreen]}</div>
           <div className="screen-transition__name">{(language === 'vi'
             ? { collection: 'Bộ sưu tập', 'deck-builder': 'Xây dựng bộ bài', adventure: 'Phiêu lưu', shop: 'Thương hội Hoàng Kim', arena: 'Đấu trường', settings: 'Cài đặt' }
             : { collection: 'Collection', 'deck-builder': 'Deck Builder', adventure: 'Adventure', shop: 'Shop', arena: 'Arena', settings: 'Settings' })[activeScreen]}</div>
