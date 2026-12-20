@@ -99,7 +99,7 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
   return (
     <div className={`adv-bar adv-bar--${kind}`} role="progressbar" aria-valuemin={0} aria-valuemax={max} aria-valuenow={value}>
       <div className="adv-bar__fill" style={{ width: `${Math.max(0, (value / max) * 100)}%` }} />
-      <span className="adv-bar__text">{value} / {max}</span>
+      <span className="adv-bar__text" style={{color:"#fff",fontWeight:800,textShadow:"0 1px 3px #000, 0 0 4px #000",zIndex:2}}>{value} / {max} HP</span>
     </div>
   );
 }
@@ -209,7 +209,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
       {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={castingCard !== null} onClick={onEndTurn}>{t("End Turn")}</button></div>}
 
       {castingCard && createPortal(
-        <div className={`adv-cast-overlay adv-cast-overlay--${castingCard.element}`} role="status" aria-label={castingCard.name}>
+        <div className={`adv-cast-overlay adv-cast-overlay--${castingCard.element}`} style={{position:"fixed",inset:0,display:"grid",placeItems:"center",zIndex:10000}} role="status" aria-label={castingCard.name}>
           <div className="adv-cast-overlay__flare" />
           <div className="adv-summon-field" aria-hidden="true">
             <div className="adv-summon-ring adv-summon-ring--outer" />
@@ -224,7 +224,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             })}
           </div>
           <div className="adv-summon-stage">
-          <div className="adv-cast-card" data-rarity={castingCard.rarity}>
+          <div className="adv-cast-card" data-rarity={castingCard.rarity} style={{position:"relative",zIndex:6,opacity:1,visibility:"visible",animation:"none",display:"flex"}}>
             <div className="adv-cast-card__top">
               <span className="adv-cast-card__sigil" aria-hidden="true">✦</span>
               <span className="adv-cast-card__cost">{castingCard.energyCost} ✧</span>
@@ -247,6 +247,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           <div className="fantasy-panel fantasy-panel--gold adv-overlay__box">
             <h2>{battle.result === 'victory' ? t('Victory!') : t('Defeated')}</h2>
             <p>{battle.result === 'victory' ? `${enemy.name} ${t('falls. You have')} ${battle.player.hp} HP ${t('left.')}` : t('Your journey ends here.')}</p>
+            {battle.result === "victory" && <p style={{color:"#ffd56b",fontWeight:800}}>🪙 +{session.run.map.nodes[session.run.pending as string].type === "boss" ? 500 : session.run.map.nodes[session.run.pending as string].type === "elite" ? 200 : 75} Ember Coins</p>}
             <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={onLeave}>{t("Continue")}</button>
           </div>
         </div>
