@@ -1,3 +1,4 @@
+import { NatureBreeze } from './NatureBreeze.tsx';
 import { EarthFloat } from './EarthFloat.tsx';
 import { LightRadiance } from './LightRadiance.tsx';
 import { LightningStorm } from './LightningStorm.tsx';
@@ -80,6 +81,7 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
             {card.element === 'lightning' && <LightningStorm rarity={card.rarity} />}
             {card.element === 'light' && <LightRadiance rarity={card.rarity} />}
             {card.element === 'earth' && <EarthFloat rarity={card.rarity} />}
+            {card.element === 'nature' && <NatureBreeze rarity={card.rarity} />}
             <CardArtwork cardId={card.id} cardName={card.name} />
           </div>
 
