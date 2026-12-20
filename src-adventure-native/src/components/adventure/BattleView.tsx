@@ -1,3 +1,5 @@
+import { AdventureCardEffects } from '../cards/AdventureCardEffects.tsx';
+import { fireCardCutout } from '../cards/FireScorchedEdge.tsx';
 import { EnemyPortrait } from './EnemyPortrait.tsx';
 import './battle-scene.css';
 import { useI18n } from '../../i18n.tsx';
@@ -181,8 +183,8 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         {castingCard ? (
           <div className={`adv-cast-preview adv-cast-preview--${castingCard.element}`}>
             <SummonElement element={castingCard.element} />
-            <div className="adv-cast-preview__card">
-              <CardArtwork cardId={castingCard.id} cardName={castingCard.name} />
+            <div className="adv-cast-preview__card" data-rarity={castingCard.rarity}>
+              <span style={{position:"relative", display:"block", overflow:"hidden"}}><AdventureCardEffects element={castingCard.element} rarity={castingCard.rarity} /><CardArtwork cardId={castingCard.id} cardName={castingCard.name} /></span>
               <strong>{castingCard.name}</strong>
             </div>
           </div>
@@ -212,9 +214,10 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           const verdict = canPlay(session, id);
           return (
             <button key={`${id}-${index}`} type="button" disabled={locked || !verdict.ok} onClick={() => playCardWithAnimation(card)} title={verdict.ok ? undefined : verdict.reason}
-              className={`adv-card adv-card--${card.element}${verdict.ok ? '' : ' adv-card--dim'}`}>
+              style={card.element === 'fire' ? { clipPath: fireCardCutout(card.rarity) } : undefined}
+              data-rarity={card.rarity} className={`adv-card adv-card--${card.element}${verdict.ok ? '' : ' adv-card--dim'}`}>
               <span className="adv-card__cost">{card.energyCost}</span>
-              <span className="adv-card__art"><CardArtwork cardId={card.id} cardName={card.name} /></span>
+              <span className="adv-card__art" style={{position:"relative", display:"block", overflow:"hidden"}}><AdventureCardEffects element={card.element} rarity={card.rarity} /><CardArtwork cardId={card.id} cardName={card.name} /></span>
               <span className="adv-card__name">{card.name}</span>
               <span className="adv-card__type">{t(card.cardType.charAt(0).toUpperCase()+card.cardType.slice(1))}</span>
               <span className="adv-card__text">{t(card.effectText)}</span>
