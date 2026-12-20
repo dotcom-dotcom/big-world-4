@@ -7,8 +7,8 @@ import type {
 } from '../../types/cardEffects.ts';
 import type { RarityType } from '../../types/card.ts';
 
-export const MIN_BATTLE_DECK_SIZE = 12;
-export const MAX_BATTLE_DECK_SIZE = 30;
+export const MIN_BATTLE_DECK_SIZE = 1;
+export const MAX_BATTLE_DECK_SIZE = 50;
 export const RARITY_COPY_LIMITS: Record<RarityType, number> = {
   common: 3,
   rare: 3,
