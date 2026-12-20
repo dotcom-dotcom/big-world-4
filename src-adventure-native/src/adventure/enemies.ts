@@ -71,3 +71,25 @@ export const ACT_I_BOSS: EnemyDefinitionV1 = {
 };
 
 export const ACT_I_ENEMIES: readonly EnemyDefinitionV1[] = [...ACT_I_NORMAL_ENEMIES, ...ACT_I_ELITE_ENEMIES, ACT_I_BOSS];
+
+/** Later acts use their own encounter pools and bosses. */
+export const ACT_II_NORMAL_ENEMIES: EnemyDefinitionV1[] = [
+  { id:'frost-ice-wisp', name:'Ice Wisp', maxHp:38, intents:[attack('ice-shard','Ice Shard',9),other('frost','Frost Veil — Block',[block(9)]),attack('hail','Hail',4,3)] },
+  { id:'frost-wolf', name:'Glacier Wolf', maxHp:44, intents:[attack('fang','Frozen Fang',10),other('chill','Chill — Weak',[onPlayer('weak',1,1)]),attack('pounce','Pounce',6,2)] },
+];
+export const ACT_II_ELITE_ENEMIES: EnemyDefinitionV1[] = [
+  { id:'frost-knight', name:'Frost Knight', maxHp:65, intents:[attack('blade','Glacial Blade',13),other('armor','Ice Armor',[block(12)]),attack('flurry','Ice Flurry',5,3)] },
+];
+export const ACT_II_BOSS: EnemyDefinitionV1 = {
+  id:'frost-queen', name:'The Frost Queen', maxHp:78, intents:[attack('shard','Crystal Shard',12),other('freeze','Frozen Crown',[onPlayer('vulnerable',1,1)]),other('ward','Ice Ward',[block(14)]),attack('storm','Blizzard',5,3)]
+};
+export const ACT_III_NORMAL_ENEMIES: EnemyDefinitionV1[] = [
+  { id:'abyss-sentinel', name:'Abyss Sentinel', maxHp:48, intents:[attack('strike','Void Strike',12),other('guard','Void Guard',[block(10)]),attack('sweep','Dark Sweep',6,2)] },
+  { id:'abyss-wraith', name:'Dusk Wraith', maxHp:46, intents:[other('curse','Dusk Curse',[onPlayer('weak',1,1)]),attack('claw','Shadow Claw',11),attack('flurry','Shadow Flurry',4,3)] },
+];
+export const ACT_III_ELITE_ENEMIES: EnemyDefinitionV1[] = [
+  { id:'abyss-keeper', name:'Citadel Keeper', maxHp:72, intents:[attack('slam','Void Slam',15),other('armor','Obsidian Armor',[block(15)]),attack('fury','Dark Fury',6,3)] },
+];
+export const ACT_III_BOSS: EnemyDefinitionV1 = {
+  id:'abyss-sovereign', name:'The Abyss Sovereign', maxHp:95, intents:[attack('strike','Abyssal Strike',14),other('curse','Sovereign Curse',[onPlayer('vulnerable',1,1),onPlayer('weak',1,1)]),other('shield','Void Shield',[onSelf('shield',1),block(12)]),attack('storm','Night Storm',6,3)]
+};
