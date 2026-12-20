@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, useRef, useState, type ReactElement, type CSSProperties } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
@@ -67,7 +68,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
   const [castingCard, setCastingCard] = useState<CardDefinitionV1 | null>(null);
   useEffect(() => {
     if (!castingCard) return undefined;
-    const timeout = window.setTimeout(() => setCastingCard(null), 1220);
+    const timeout = window.setTimeout(() => setCastingCard(null), 2200);
     return () => window.clearTimeout(timeout);
   }, [castingCard]);
 
@@ -163,9 +164,14 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
       {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={castingCard !== null} onClick={onEndTurn}>{t("End Turn")}</button></div>}
 
-      {castingCard && (
+      {castingCard && createPortal(
         <div className={`adv-cast-overlay adv-cast-overlay--${castingCard.element}`} role="status" aria-label={castingCard.name}>
           <div className="adv-cast-overlay__flare" />
+          <div className="adv-summon-field" aria-hidden="true">
+            <div className="adv-summon-ring adv-summon-ring--outer" />
+            <div className="adv-summon-ring adv-summon-ring--inner" />
+            <div className="adv-summon-beam" />
+          </div>
           <div className="adv-cast-particles" aria-hidden="true">
             {Array.from({ length: 20 }, (_, i) => (
               <i key={i} style={{ '--particle': i } as CSSProperties}><ElementGlyph element={castingCard.element} /></i>
@@ -184,7 +190,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <p className="adv-cast-card__effect">{t(castingCard.effectText)}</p>
           </div>
           <div className="adv-cast-overlay__shockwave" />
-        </div>
+        </div>, document.body
       )}
 
       {over && (
