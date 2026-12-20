@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n.tsx';
-import { useMemo, useState, type ReactElement, type CSSProperties } from 'react';
+import { useMemo, useState, useId, type ReactElement } from 'react';
 import { CardDetailModal } from '../components/cards/CardDetailModal.tsx';
 import { CardView } from '../components/cards/CardView.tsx';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
@@ -76,13 +76,21 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
     <section className="eternal-vault">
       <style>{`
         .vault-element-preview { position:relative; isolation:isolate; }
-        .vault-element-preview__fx { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:visible; }
-        .vault-element-preview__fx svg { display:block; width:100%; height:100%; overflow:visible; }
-        .vault-element-preview__fx .vault-trail { fill:none; stroke:currentColor; stroke-width:1.8; stroke-dasharray:28 110; animation:vault-flow 5s linear infinite; filter:drop-shadow(0 0 3px currentColor); }
-        .vault-element-preview__fx .vault-spark { fill:currentColor; animation:vault-glint 2s ease-in-out infinite alternate; animation-delay:calc(var(--n) * -170ms); transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 0 3px currentColor); }
-        @keyframes vault-flow { to { stroke-dashoffset:-276; } }
-        @keyframes vault-glint { from { opacity:.25; transform:scale(.55); } to { opacity:1; transform:scale(1.15); } }
-        @media(prefers-reduced-motion:reduce) { .vault-element-preview__fx * { animation:none !important; } }
+        .vault-element-preview__fx { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden; border-radius:14px; }
+        .vault-element-preview__fx svg { width:100%; height:100%; display:block; }
+        .vault-fx-bolt { animation:vault-strike 4.8s linear infinite; }
+        .vault-fx-fire { animation:vault-burn 3.2s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:bottom center; }
+        .vault-fx-root { animation:vault-grow 5s ease-in-out infinite alternate; stroke-dasharray:600; }
+        .vault-fx-wave { animation:vault-wave 3s ease-in-out infinite alternate; }
+        .vault-fx-rock { animation:vault-rock 4s ease-in-out infinite alternate; }
+        .vault-fx-light { animation:vault-burn 4s ease-in-out infinite alternate; }
+        .vault-fx-dark { animation:vault-wave 5s ease-in-out infinite alternate; }
+        @keyframes vault-strike { 0%,65%,73%,79%,100%{opacity:0} 66%,70%,74%,78%{opacity:1} 68%,76%{opacity:.35} }
+        @keyframes vault-burn { from{opacity:.65;transform:scale(.92,.88)} to{opacity:1;transform:scale(1.04,1.08)} }
+        @keyframes vault-grow { from{stroke-dashoffset:180;opacity:.65} to{stroke-dashoffset:0;opacity:1} }
+        @keyframes vault-wave { from{opacity:.45;transform:translateY(4px)} to{opacity:.9;transform:translateY(-4px)} }
+        @keyframes vault-rock { from{transform:translateY(2px)} to{transform:translateY(-3px)} }
+        @media(prefers-reduced-motion:reduce) { .vault-element-preview__fx * { animation:none !important; } .vault-fx-bolt{opacity:.7} }
       `}</style>
       <div className="vault-rune-backdrop" aria-hidden="true" />
 
@@ -225,25 +233,53 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
   );
 }
 
-/** Collection effects follow the full portrait card, not the battle-stage square. */
+/** Elemental scenery overlays, drawn in card coordinates. */
 function VaultCardFx({ element }: { element: ElementType }): ReactElement {
-  const colors: Record<ElementType, string> = { fire:'#ff9b45', water:'#66ddff', nature:'#91ef75', lightning:'#bcaaff', earth:'#e7b477', light:'#ffe68a', dark:'#cf8dff' };
-  const outline = 'M150 3 H270 Q297 3 297 30 V390 Q297 417 270 417 H30 Q3 417 3 390 V30 Q3 3 30 3 Z';
-  return <svg viewBox="0 0 300 420" preserveAspectRatio="none" style={{ color:colors[element] }} aria-hidden="true">
-    <path className="vault-trail" d={outline}/>
-    <path className="vault-trail" d={outline} style={{ animationDelay:'-2.5s', opacity:.65 }}/>
-    {Array.from({length:20}, (_, n) => {
-      const side = Math.floor(n / 5), t = (n % 5 + .5) / 5;
-      const x = side === 0 ? 12 : side === 1 ? 12 + 276*t : side === 2 ? 288 : 288 - 276*t;
-      const y = side === 0 ? 408 - 396*t : side === 1 ? 12 : side === 2 ? 12 + 396*t : 408;
-      const shape = element === 'lightning' ? 'M0 -9 L4 -2 0 -1 3 2 -4 9 -1 2 -5 1Z' :
-        element === 'fire' ? 'M0 -9 Q8 -1 3 6 Q0 10 -4 5 Q-8 0 0 -9Z' :
-        element === 'nature' ? 'M-6 5 Q-8 -5 6 -7 Q8 5 -6 5Z' :
-        element === 'water' ? 'M0 -8 Q10 3 4 7 Q0 11 -4 7 Q-10 3 0 -8Z' :
-        element === 'earth' ? 'M-6 -3 L1 -8 7 -2 5 6 -4 7Z' :
-        element === 'dark' ? 'M-6 -6 Q-1 2 6 -6 Q8 6 0 8 Q-8 5 -6 -6Z' :
-        'M0 -9 L2 -2 8 0 2 2 0 9 -2 2 -8 0 -2 -2Z';
-      return <g key={n} transform={`translate(${x} ${y})`}><path className="vault-spark" style={{'--n':n} as CSSProperties} d={shape}/></g>;
-    })}
+  const uid = useId().replace(/:/g, '');
+  const fire = uid + 'fire', glow = uid + 'glow', bark = uid + 'bark';
+  const bolt = 'M22 -12 L92 78 68 84 158 167 134 174 219 250 197 258 280 348 261 352 322 430';
+  const roots = [
+    'M-8 15 Q32 48 21 95 T38 171 Q55 204 35 244 T46 330 Q59 370 20 430',
+    'M-5 70 Q48 80 49 119 T77 159 M37 174 Q68 184 74 210 M38 244 Q13 269 7 302',
+    'M308 -5 Q264 35 280 79 T266 158 Q246 187 267 230 T257 319 Q245 368 290 425',
+    'M282 81 Q247 99 237 128 M265 230 Q291 249 299 283 M260 317 Q230 334 222 365'
+  ];
+  return <svg viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id={fire} x1="0" y1="1" x2="0" y2="0"><stop stopColor="#ffdb69"/><stop offset=".45" stopColor="#ff7824"/><stop offset="1" stopColor="#d52b13" stopOpacity=".15"/></linearGradient>
+      <filter id={glow} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+      <linearGradient id={bark}><stop stopColor="#352519"/><stop offset=".5" stopColor="#997044"/><stop offset="1" stopColor="#493a24"/></linearGradient>
+    </defs>
+    {element === 'lightning' && <g className="vault-fx-bolt">
+      <path d={bolt} fill="none" stroke="#7755ff" strokeWidth="19" filter={`url(#${glow})`}/>
+      <path d={bolt} fill="none" stroke="#b6a4ff" strokeWidth="7" strokeLinejoin="round"/>
+      <path d={bolt} fill="none" stroke="#fff" strokeWidth="2.8" strokeLinejoin="round"/>
+      <path d="M92 78 L45 115 56 130 12 163 M158 167 L211 132 205 109 260 77 M219 250 L263 219 277 228 308 201 M197 258 L151 291 162 305 114 348" fill="none" stroke="#e4dcff" strokeWidth="2.5"/>
+    </g>}
+    {element === 'fire' && <>
+      <path d="M0 420V292 Q12 311 9 337 Q30 320 24 286 Q52 312 38 350 Q64 339 62 315 Q88 352 70 377 Q91 368 97 346 Q112 379 123 385 Q143 364 139 339 Q168 361 157 392 Q181 382 186 357 Q205 379 202 397 Q229 383 226 354 Q249 366 251 338 Q267 350 266 317 Q292 331 300 286 V420Z" fill="#3b201b" opacity=".8"/>
+      <g className="vault-fx-fire" fill={`url(#${fire})`}>
+        <path d="M0 420V320 Q20 341 13 360 Q34 350 31 315 Q59 345 40 377 Q64 370 65 346 Q88 368 77 394 Q106 385 111 365 Q130 392 146 391 Q162 380 159 361 Q181 379 175 403 Q203 395 211 369 Q232 381 239 354 Q257 365 262 335 Q282 347 300 309 V420Z"/>
+        <path d="M0 0 H48 Q30 18 36 40 Q16 33 19 62 Q5 55 0 77Z"/>
+      </g>
+    </>}
+    {element === 'nature' && roots.map((d,i) => <g key={i} className="vault-fx-root" style={{animationDelay:`${i*-.6}s`}}>
+      <path d={d} fill="none" stroke="#30271b" strokeWidth={i%2 ? 5 : 13} strokeLinecap="round"/>
+      <path d={d} fill="none" stroke={`url(#${bark})`} strokeWidth={i%2 ? 3 : 9} strokeLinecap="round"/>
+    </g>)}
+    {element === 'water' && <g className="vault-fx-wave" fill="#48bce8" stroke="#b9f4ff" strokeWidth="2">
+      <path d="M0 420V354 Q35 319 69 359 T140 365 Q177 329 208 352 T300 333 V420Z" opacity=".8"/>
+      <path d="M0 391 Q38 360 76 389 T152 386 T229 380 T300 365 V420H0Z" opacity=".7"/>
+    </g>}
+    {element === 'earth' && <g className="vault-fx-rock" fill="#9a704c" stroke="#d3ad7c" strokeWidth="2">
+      <path d="M0 420V348L28 329 53 352 42 381 78 400 88 420Z M300 420V315L275 337 264 369 235 390 225 420Z"/>
+      <path d="M0 65L19 42 33 60 22 87 0 99Z M300 119L277 137 283 165 300 175Z"/>
+    </g>}
+    {element === 'light' && <g className="vault-fx-light" fill="#ffe9a0" opacity=".7">
+      <path d="M0 0H80L300 240V300Z M160 0H205L300 110V160Z"/>
+    </g>}
+    {element === 'dark' && <g className="vault-fx-dark" fill="#40245d" opacity=".85">
+      <path d="M0 420V280 Q43 307 26 340 Q60 319 64 368 Q91 350 106 390 Q145 366 168 397 Q199 357 218 382 Q250 335 271 353 Q281 311 300 299 V420Z"/>
+    </g>}
   </svg>;
 }
