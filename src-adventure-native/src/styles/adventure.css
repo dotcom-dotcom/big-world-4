@@ -490,3 +490,30 @@
 @media(prefers-reduced-motion:reduce) {
  .adv-summon-motes i { animation:none; opacity:.8; transform:translate(var(--dx),var(--dy)); }
 }
+
+/* Gentle summon VFX: keep the card and elemental identity readable. */
+.adv-cast-overlay {
+  background:radial-gradient(ellipse at center, color-mix(in srgb,var(--cast-core) 12%,#10121b),#080a12 85%);
+}
+.adv-cast-overlay__flare { opacity:.22; }
+.adv-cast-overlay__shockwave { display:none; }
+.adv-summon-beam { opacity:.16; animation:none; }
+.adv-summon-ring { box-shadow:0 0 10px color-mix(in srgb,var(--cast-core) 45%,transparent); border-width:1px; }
+.adv-summon-ring--inner { border-width:2px; }
+.adv-summon-stage .adv-element-scene { opacity:.48; }
+.adv-summon-stage .adv-element-mote { filter:none; }
+.adv-summon-motes { opacity:.28; }
+.adv-summon-motes i { box-shadow:0 0 3px var(--cast-core,#a98aff); }
+.adv-summon-stage .summon-bolt { filter:drop-shadow(0 0 3px #9d7dff); animation:summon-bolt-soft 2.2s ease-in-out both; }
+@keyframes summon-bolt-soft { 0%,100%{opacity:0} 20%,70%{opacity:.7} }
+.adv-summon-stage .summon-flame,.adv-summon-stage .summon-leaf,.adv-summon-stage .summon-dew,.adv-summon-stage .summon-stone { filter:none; }
+.adv-cast-card { animation:summon-card-soft 2.2s ease both; }
+@keyframes summon-card-soft {
+  0%{opacity:0;transform:translateY(12px) scale(.96);filter:none}
+  15%,85%{opacity:1;transform:translateY(0) scale(1);filter:none}
+  100%{opacity:0;transform:translateY(-8px) scale(.98);filter:none}
+}
+@media(prefers-reduced-motion:reduce) {
+ .adv-cast-card { animation:none; opacity:1; transform:none; }
+ .adv-summon-motes,.adv-summon-field,.adv-cast-overlay__flare { display:none; }
+}
