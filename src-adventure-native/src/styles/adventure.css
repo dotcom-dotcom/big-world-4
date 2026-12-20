@@ -517,3 +517,13 @@
  .adv-cast-card { animation:none; opacity:1; transform:none; }
  .adv-summon-motes,.adv-summon-field,.adv-cast-overlay__flare { display:none; }
 }
+
+/* Card-centred spell illustration: restrained light, rich silhouettes. */
+.adv-summon-stage .adv-element-scene { opacity:1; width:155%; }
+.adv-element-scene .summon-orbits { color:var(--cast-edge,#d6c7ff); opacity:.65; transform-origin:300px 300px; animation:orbit-etch 2.2s ease-in-out both; }
+@keyframes orbit-etch { 0%{opacity:0;transform:scale(.75) rotate(-20deg)} 25%,70%{opacity:.65;transform:scale(1) rotate(0)} 100%{opacity:0;transform:scale(1.08) rotate(12deg)} }
+.adv-summon-stage .adv-element-mote { opacity:1; filter:drop-shadow(0 0 3px var(--mote-color)); }
+.adv-summon-stage .summon-bolt { filter:drop-shadow(0 0 4px #9d7dff); }
+.adv-summon-stage .summon-flame { filter:drop-shadow(0 0 5px #ff9a45); }
+.adv-summon-stage .summon-leaf,.adv-summon-stage .summon-dew,.adv-summon-stage .summon-stone { filter:drop-shadow(0 3px 3px #0006); }
+@media(prefers-reduced-motion:reduce) { .adv-element-scene .summon-orbits { animation:none; opacity:.45; } }
