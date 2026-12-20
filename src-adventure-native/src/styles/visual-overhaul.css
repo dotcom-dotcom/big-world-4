@@ -981,3 +981,11 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 .screen-enter[data-motion="fast"] .screen-transition :is(i,.screen-transition__sigil,.screen-transition__name){animation-duration:850ms}
 .screen-enter[data-motion="off"] .screen-transition{display:none}
 @media(prefers-reduced-motion:reduce){.screen-transition{display:none}}
+
+/* Illustrated feature headers */
+.realm-illustration {height:clamp(90px,15vw,150px); width:100%; overflow:hidden; border-radius:14px; margin:0 0 16px; border:1px solid #ffffff30; pointer-events:none;}
+.realm-illustration svg {display:block;width:100%;height:100%;}
+.realm-illustration svg > g {transform-origin:460px 75px; animation:realm-illustrate 650ms ease-out both;}
+@keyframes realm-illustrate {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.screen-enter[data-motion="off"] .realm-illustration svg > g {animation:none}
+@media(prefers-reduced-motion:reduce){.realm-illustration svg > g{animation:none}}
