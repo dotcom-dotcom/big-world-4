@@ -291,3 +291,14 @@
 @media(hover:hover) { .adv-hand .adv-card:not(:disabled):hover { transform:translateY(-12px) scale(1.035); filter:brightness(1.12); } }
 .adv-hand .adv-card:not(:disabled):active { transform:scale(.96); }
 @media(prefers-reduced-motion:reduce) { .adv-impact,.adv-hit { animation:none; } .adv-impact { transform:translateX(-50%); } }
+
+.adv-cast-particles { position:absolute; inset:0; pointer-events:none; z-index:1; display:grid; place-items:center; }
+.adv-cast-particles i { position:absolute; width:9px; height:22px; border-radius:70% 15% 70% 15%; background:var(--cast-edge); box-shadow:0 0 12px var(--cast-core); opacity:0; animation:element-burst 1.15s ease-out both; --angle:calc(var(--particle) * 18deg); --distance:calc(95px + mod(var(--particle),5) * 32px); }
+.adv-cast-overlay--water .adv-cast-particles i { border-radius:50%; width:10px; height:10px; }
+.adv-cast-overlay--lightning .adv-cast-particles i { clip-path:polygon(50% 0,100% 0,65% 42%,100% 42%,15% 100%,40% 55%,0 55%); border-radius:0; }
+.adv-cast-overlay--earth .adv-cast-particles i { border-radius:2px; width:12px; height:12px; }
+.adv-cast-overlay--nature .adv-cast-particles i { border-radius:100% 0 100% 0; }
+.adv-cast-overlay--light .adv-cast-particles i { width:14px; height:14px; clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%); }
+.adv-cast-overlay--dark .adv-cast-particles i { border-radius:50%; width:8px; height:8px; }
+@keyframes element-burst { 0%,12% {opacity:0;transform:rotate(var(--angle)) translateY(30px) scale(.3)} 32% {opacity:1} 100% {opacity:0;transform:rotate(var(--angle)) translateY(calc(-1 * var(--distance))) scale(.4)} }
+@media(prefers-reduced-motion:reduce){.adv-cast-particles{display:none}}
