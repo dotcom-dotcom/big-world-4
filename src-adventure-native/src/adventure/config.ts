@@ -44,4 +44,7 @@ export const ADVENTURE_ACTS: readonly ActConfig[] = [
   ACT_I_PROVISIONAL,
   { ...ACT_I_PROVISIONAL, id: 'act-2-frozen-kingdom', name: 'Frozen Kingdom', floors: 11, treasureFloor: 5 },
   { ...ACT_I_PROVISIONAL, id: 'act-3-abyssal-citadel', name: 'Abyssal Citadel', floors: 13, treasureFloor: 6 },
+  { ...ACT_I_PROVISIONAL, id: 'act-4-storm-frontier', name: 'Storm Frontier', floors: 15, treasureFloor: 7 },
+  { ...ACT_I_PROVISIONAL, id: 'act-5-solar-sanctum', name: 'Solar Sanctum', floors: 17, treasureFloor: 8 },
+  { ...ACT_I_PROVISIONAL, id: 'act-6-void-throne', name: 'Void Throne', floors: 19, treasureFloor: 9 },
 ];
