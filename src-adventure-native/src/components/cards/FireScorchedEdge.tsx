@@ -35,6 +35,7 @@ export function FireScorchedEdge({ rarity }: { rarity: RarityType }): ReactEleme
     {[[0,0,1,1],[240,0,-1,1],[240,360,-1,-1],[0,360,1,-1]].map(([x,y,sx,sy],i) =>
       <g key={i} transform={`translate(${x} ${y}) scale(${sx*s} ${sy*s})`}>
         <path d={shape} fill={`url(#${id}-char)`}/>
+        <path d={edge} fill="none" stroke="#26140f" strokeWidth="9" strokeLinejoin="round" opacity=".9"/>
         <path d={edge} fill="none" stroke="#f77928" strokeWidth="2" strokeLinejoin="round" opacity=".85"/>
         <path d="M6 12 L12 9 15 5 M9 20 L15 17 18 11 M23 5 L28 3" fill="none" stroke="#a94a22" strokeWidth="1.2" opacity=".7"/>
       </g>)}
