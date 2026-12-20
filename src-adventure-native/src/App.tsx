@@ -72,7 +72,7 @@ function AppContent(): ReactElement {
         <StarterRecruitmentScreen progress={starterProgress}
           onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
           onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
-      ) : <>
+      ) : <div key={activeScreen} className={`screen-enter screen-enter--${activeScreen}`} data-motion={settings.reducedMotion ? 'off' : settings.animationSpeed}>
         {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
         {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'adventure' && (
@@ -82,7 +82,7 @@ function AppContent(): ReactElement {
         {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'shop' && <ShopScreen onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
         {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
-      </>}
+      </div>}
     </div>
   );
 }
