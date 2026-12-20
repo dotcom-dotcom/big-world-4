@@ -4,9 +4,9 @@ import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
-import { REST_HEAL } from '../adventure/config.ts';
+import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { MapView } from '../components/adventure/MapView.tsx';
@@ -43,9 +43,10 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
   const { t } = useI18n();
   const [session, setSession] = useState<Session | null>(() => prepareRun(ownedQuantities));
   const [notice, setNotice] = useState('');
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
-  const newRun = (): void => { setNotice(''); setSession(prepareRun(ownedQuantities)); };
+  const newRun = (): void => { setNotice(''); setConfirmReset(false); setSession(prepareRun(ownedQuantities)); };
   if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} subtitle={t("Choose your deck")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
   const run = session.run;
   const finishBattle = (finished: Extract<Session, { kind: 'battle' }>): void => {
@@ -58,15 +59,20 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
 
   return (
     <section className="adv-screen">
-      <ScreenHeader title={t("Adventure Mode")} subtitle={t("Act I: Whispering Emberwood")} onBack={onBack} />
+      <ScreenHeader title={t("Adventure Mode")} subtitle={t(ADVENTURE_ACTS.find(a => a.id === run.actId)?.name ?? "Whispering Emberwood")} onBack={onBack} />
 
       <div className="fantasy-panel adv-run">
         <span>❤️ {run.hp} / {run.maxHp} HP</span>
         <span>🃏 {run.runDeck.length} {t('cards')}</span>
         <span>🧭 {t('Nodes cleared:')} {run.visited.length}</span>
-        <button type="button" className="fantasy-btn" onClick={newRun}>{t("New Run")}</button>
+        <button type="button" className="fantasy-btn" onClick={() => setConfirmReset(true)}>{t("Reset adventure progress")}</button>
       </div>
 
+      {confirmReset && <div className="fantasy-panel adv-node-panel" role="alertdialog" aria-label={t("Reset adventure progress")}>
+        <p>{t("Reset this adventure? Your collection, coins and saved decks will be kept.")}</p>
+        <button type="button" className="fantasy-btn" onClick={newRun}>{t("Confirm reset")}</button>
+        <button type="button" className="fantasy-btn" onClick={() => setConfirmReset(false)}>{t("Cancel")}</button>
+      </div>}
       {session.kind === 'map' && (
         <>
           <p className="adv-hint">{t("Choose a glowing node to continue. The boss waits at the top.")}</p>
@@ -107,10 +113,12 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
 
       {session.kind === 'over' && (
         <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
-          <h2>{run.status === 'victory' ? '👑 ' + t('Act I conquered!') : '💀 ' + t('Your run has ended')}</h2>
+          <h2>{run.status === 'victory' ? '👑 ' + t('Act conquered!') : '💀 ' + t('Your run has ended')}</h2>
           <p>{run.status === 'victory' ? `${t('You defeated the boss with')} ${run.hp} HP ${t('left.')}` : `${t('You fell after clearing')} ${run.visited.length - 1} ${t('node(s).')}`}</p>
           <div className="adv-actions">
-            <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={newRun}>{t("Start a new run")}</button>
+            {run.status === 'victory' && ADVENTURE_ACTS.findIndex(a => a.id === run.actId) < ADVENTURE_ACTS.length - 1 &&
+              <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(nextAct(session))}>{t("Continue to next act")}</button>}
+            <button type="button" className="fantasy-btn" onClick={newRun}>{t("Start a new run")}</button>
             <button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button>
           </div>
         </div>
