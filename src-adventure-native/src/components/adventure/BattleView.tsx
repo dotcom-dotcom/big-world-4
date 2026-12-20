@@ -1,6 +1,5 @@
 import { EnemyPortrait } from './EnemyPortrait.tsx';
 import './battle-scene.css';
-import { createPortal } from 'react-dom';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, useRef, useState, type ReactElement, type CSSProperties } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
@@ -190,11 +189,18 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           </div>
         )}
       </section>
+      <section className="adv-cast-zone" aria-label={t('Card action')} aria-live="polite">
+        {castingCard ? (
+          <div className={`adv-cast-preview adv-cast-preview--${castingCard.element}`}>
+            <SummonElement element={castingCard.element} />
+            <div className="adv-cast-preview__card">
+              <CardArtwork cardId={castingCard.id} cardName={castingCard.name} />
+              <strong>{castingCard.name}</strong>
+            </div>
+          </div>
+        ) : <div className="adv-cast-placeholder"><span aria-hidden="true">✦</span><small>{t('Select a card')}</small></div>}
+      </section>
 
-      <details className="fantasy-panel adv-log" aria-live="polite"><summary style={{cursor:"pointer",fontWeight:700}}>{t("Battle log")}</summary>
-        {log.map((line, index) => <div key={`${index}-${line}`}>{t(line)}</div>)}
-        {notice && <div className="adv-notice">{t(notice)}</div>}
-      </details>
 
       <section className={`fantasy-panel adv-player ${impacts.some(hit => hit.side === 'player' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
         {impactView('player')}
@@ -228,41 +234,13 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         })}
       </section>
 
+      <details className="fantasy-panel adv-log" aria-live="polite"><summary style={{cursor:"pointer",fontWeight:700}}>{t("Battle log")}</summary>
+        {log.map((line, index) => <div key={`${index}-${line}`}>{t(line)}</div>)}
+        {notice && <div className="adv-notice">{t(notice)}</div>}
+      </details>
+
       {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={castingCard !== null} onClick={onEndTurn}>{t("End Turn")}</button></div>}
 
-      {castingCard && createPortal(
-        <div className={`adv-cast-overlay adv-cast-overlay--${castingCard.element}`} style={{position:"fixed",inset:0,display:"grid",placeItems:"center",zIndex:10000}} role="status" aria-label={castingCard.name}>
-          <div className="adv-cast-overlay__flare" />
-          <div className="adv-summon-field" aria-hidden="true">
-            <div className="adv-summon-ring adv-summon-ring--outer" />
-            <div className="adv-summon-ring adv-summon-ring--inner" />
-            <div className="adv-summon-beam" />
-          </div>
-          <div className="adv-summon-motes" aria-hidden="true">
-            {Array.from({ length: 0 }, (_, i) => {
-              const angle = i * 2.39996;
-              const radius = 90 + (i * 47 % 160);
-              return <i key={i} style={{ '--dx': `${Math.cos(angle) * radius}px`, '--dy': `${Math.sin(angle) * radius}px`, '--delay': `${i % 8 * 35}ms`, '--size': `${5 + i % 6 * 2}px` } as CSSProperties} />;
-            })}
-          </div>
-          <div className="adv-summon-stage">
-          <div className="adv-cast-card" data-rarity={castingCard.rarity} style={{position:"relative",zIndex:6,opacity:1,visibility:"visible",animation:"none",display:"flex"}}>
-            <div className="adv-cast-card__top">
-              <span className="adv-cast-card__sigil" aria-hidden="true">✦</span>
-              <span className="adv-cast-card__cost">{castingCard.energyCost} ✧</span>
-            </div>
-            <div className="adv-cast-card__art">
-              <CardArtwork cardId={castingCard.id} cardName={castingCard.name} />
-            </div>
-            <h2 className="adv-cast-card__name">{castingCard.name}</h2>
-            <span className="adv-cast-card__type">{t(castingCard.cardType.charAt(0).toUpperCase()+castingCard.cardType.slice(1))}</span>
-            <p className="adv-cast-card__effect">{t(castingCard.effectText)}</p>
-          </div>
-          <SummonElement element={castingCard.element} />
-          </div>
-          <div className="adv-cast-overlay__shockwave" />
-        </div>, document.body
-      )}
 
       {over && (
         <div className="adv-overlay" role="dialog" aria-modal="true">
