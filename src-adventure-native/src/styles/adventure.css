@@ -368,3 +368,30 @@
   100%{opacity:0;transform:rotate(calc(var(--angle) + 240deg)) translateY(50px) scale(.2)}
 }
 @media(prefers-reduced-motion:reduce){.adv-cast-particles{display:none}}
+
+/* Full-screen summon cinematic. Portal is mounted outside the game layout. */
+.adv-cast-overlay {
+  z-index:10000;
+  background:radial-gradient(ellipse at center, color-mix(in srgb,var(--cast-core) 25%,#080b18),#030510 85%);
+  animation:summon-scene 2.2s ease both;
+}
+.adv-cast-overlay::before { animation:adv-cast-aura 2.2s ease-out both; }
+.adv-cast-overlay__flare { width:130vmax; animation:adv-cast-flare 2.2s ease-out both; }
+.adv-cast-card { animation:summon-card 2.2s cubic-bezier(.2,.75,.25,1) both; }
+.adv-cast-overlay__shockwave { animation:summon-wave 1s ease-out .85s both; }
+.adv-summon-field {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:grid;place-items:center;}
+.adv-summon-ring {position:absolute; width:min(76vmin,650px); aspect-ratio:1; border:3px solid var(--cast-edge); border-radius:50%; box-shadow:0 0 24px var(--cast-core),inset 0 0 24px var(--cast-core); opacity:0;}
+.adv-summon-ring--outer {background:repeating-conic-gradient(from 0deg,transparent 0deg 14deg,var(--cast-core) 15deg 16deg,transparent 17deg 30deg); mask-image:radial-gradient(circle,transparent 63%,#000 64% 67%,transparent 68%); animation:summon-ring 2.2s ease both;}
+.adv-summon-ring--inner {width:min(55vmin,480px); border:5px double var(--cast-edge); animation:summon-ring 2.2s ease both reverse;}
+.adv-summon-beam {position:absolute;inset:-25%;background:repeating-conic-gradient(from 15deg at 50% 50%,transparent 0deg 22deg,color-mix(in srgb,var(--cast-core) 30%,transparent) 24deg,transparent 27deg 45deg); animation:summon-rays 2.2s ease-out both;}
+.adv-cast-particles {z-index:3;}
+.adv-cast-particles i {animation-duration:2.2s !important;}
+@keyframes summon-scene {0%{opacity:0} 10%,88%{opacity:1} 100%{opacity:0}}
+@keyframes summon-card {0%{opacity:0;transform:translateY(35vh) scale(.45) rotate(-12deg);filter:brightness(2)} 20%{opacity:1;transform:translateY(0) scale(1.08) rotate(3deg);filter:brightness(1.5)} 35%,68%{opacity:1;transform:translateY(-5px) scale(1) rotate(0);filter:brightness(1)} 80%{opacity:1;transform:scale(1.08);filter:brightness(1.6)} 100%{opacity:0;transform:translateY(-20vh) scale(.65);filter:brightness(2)}}
+@keyframes summon-ring {0%{opacity:0;transform:scale(.25) rotate(-45deg)} 25%,65%{opacity:.85;transform:scale(1) rotate(20deg)} 100%{opacity:0;transform:scale(1.7) rotate(90deg)}}
+@keyframes summon-rays {0%,100%{opacity:0;transform:scale(.6) rotate(-15deg)} 25%,65%{opacity:.75;transform:scale(1) rotate(10deg)}}
+@keyframes summon-wave {0%{opacity:0;transform:scale(.3)} 20%{opacity:1} 100%{opacity:0;transform:scale(5)}}
+@media(prefers-reduced-motion:reduce) {
+ .adv-cast-overlay,.adv-cast-card,.adv-summon-ring,.adv-summon-beam,.adv-cast-overlay__shockwave {animation:none;opacity:1;}
+ .adv-summon-field {display:none;}
+}
