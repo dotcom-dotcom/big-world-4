@@ -1,3 +1,4 @@
+import { SummonElement } from '../components/adventure/BattleView.tsx';
 import { useI18n } from '../i18n.tsx';
 import { useMemo, useState, type ReactElement } from 'react';
 import { CardDetailModal } from '../components/cards/CardDetailModal.tsx';
@@ -74,6 +75,16 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
 
   return (
     <section className="eternal-vault">
+      <style>{`
+        .vault-element-preview { position:relative; isolation:isolate; }
+        .vault-element-preview__fx { position:absolute; inset:-8px; z-index:5; pointer-events:none; overflow:hidden; border-radius:16px; }
+        .vault-element-preview__fx .adv-element-scene { position:absolute; inset:0; width:100%; height:100%; opacity:.85; }
+        .vault-element-preview__fx .adv-element-mote { color:var(--mote-color,#fff); opacity:.9; animation:vault-spark 2.4s ease-in-out infinite alternate !important; animation-delay:calc(var(--n) * -85ms) !important; filter:drop-shadow(0 0 5px var(--mote-color,#fff)); transform-box:fill-box; transform-origin:center; }
+        .vault-element-preview__fx .summon-bolt, .vault-element-preview__fx .summon-flame, .vault-element-preview__fx .summon-leaf, .vault-element-preview__fx .summon-dew, .vault-element-preview__fx .summon-stone, .vault-element-preview__fx .summon-halo, .vault-element-preview__fx .summon-shadow { opacity:.7; animation:vault-element 3s ease-in-out infinite alternate !important; animation-delay:calc(var(--n) * -220ms) !important; }
+        @keyframes vault-spark { from { opacity:.45; scale:.65; } to { opacity:1; scale:1.25; } }
+        @keyframes vault-element { from { opacity:.35; } to { opacity:.9; } }
+        @media(prefers-reduced-motion:reduce) { .vault-element-preview__fx * { animation:none !important; } }
+      `}</style>
       <div className="vault-rune-backdrop" aria-hidden="true" />
 
       <ScreenHeader
@@ -202,7 +213,10 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
       ) : (
         <div className="collection-grid vault-grid">
           {visibleItems.map((item) => (
-            <CardView key={item.card.id} item={item} onInspect={setSelectedItem} />
+            <div key={item.card.id} className="vault-element-preview">
+              <div className="vault-element-preview__fx" aria-hidden="true"><SummonElement element={item.card.element} /></div>
+              <CardView item={item} onInspect={setSelectedItem} />
+            </div>
           ))}
         </div>
       )}
