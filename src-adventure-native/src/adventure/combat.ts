@@ -30,7 +30,7 @@ function pendingCombatNode(run: RunState): MapNode {
 /** The enemy for the pending combat node. Pure: same run seed and node always give the same enemy. */
 export function encounterFor(run: RunState): EnemyDefinitionV1 {
   const node = pendingCombatNode(run);
-  const act = run.actId === 'act-2-frozen-kingdom' ? 2 : run.actId === 'act-3-abyssal-citadel' ? 3 : 1;
+  const act = run.actId === 'act-2-frozen-kingdom' ? 2 : run.actId === 'act-3-abyssal-citadel' || /^act-[4-6]-/.test(run.actId) ? 3 : 1;
   if (node.type === 'boss') {
     const boss = act === 2 ? ACT_II_BOSS : act >= 3 ? ACT_III_BOSS : ACT_I_BOSS;
     const extra = Math.max(0, Number(run.actId.match(/^act-(\d+)/)?.[1] ?? 1) - 3);
