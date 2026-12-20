@@ -60,11 +60,11 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
   const { t } = useI18n();
   const [filter, setFilter] = useState<CollectionFilter>(INITIAL_FILTER);
   const [showcaseOnly, setShowcaseOnly] = useState<boolean>(false);
-  const [ownedOnly, setOwnedOnly] = useState<boolean>(false);
+  const [ownedOnly, setOwnedOnly] = useState<boolean>(true);
   const [selectedItem, setSelectedItem] = useState<OwnedCard | null>(null);
 
   const visibleItems = useMemo(() => {
-    const filtered = filterAndSortCollection(ownedOnly ? items.filter(item => item.quantity > 0) : items, filter);
+    const filtered = filterAndSortCollection(items.filter(item => item.quantity > 0), filter);
     return showcaseOnly
       ? filtered.filter(({ card }) => SHOWCASE_CARD_IDS.has(card.id))
       : filtered;
@@ -214,7 +214,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
         <div className="fantasy-panel placeholder-panel">
           <h2 style={{ margin: 0 }}>{t("No matching relics")}</h2>
           <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-            {t('Try clearing your search query or switching to All Cards.')}
+            {t('Try clearing your search query or clearing the filters.')}
           </p>
         </div>
       ) : (
