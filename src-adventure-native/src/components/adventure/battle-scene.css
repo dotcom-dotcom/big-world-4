@@ -170,3 +170,17 @@
  .adv-enemy-card__label {font-size:10px; padding:2px;}
  .adv-energy-hint {font-size:11px;}
 }
+
+/* Adventure cards retain their rarity frame without obscuring artwork or rules. */
+.adv-battle--cinematic .adv-card[data-rarity],
+.adv-cast-preview__card[data-rarity] {
+  --adv-rim: #a9b4c2;
+  border: 2px solid var(--adv-rim);
+  box-shadow: inset 0 0 0 2px #151b27, 0 0 9px color-mix(in srgb, var(--adv-rim) 38%, transparent);
+}
+.adv-battle--cinematic .adv-card[data-rarity="rare"], .adv-cast-preview__card[data-rarity="rare"] { --adv-rim:#61b7ff; }
+.adv-battle--cinematic .adv-card[data-rarity="epic"], .adv-cast-preview__card[data-rarity="epic"] { --adv-rim:#c58aff; }
+.adv-battle--cinematic .adv-card[data-rarity="legendary"], .adv-cast-preview__card[data-rarity="legendary"] { --adv-rim:#f4bc58; }
+.adv-battle--cinematic .adv-card[data-rarity="mythic"], .adv-cast-preview__card[data-rarity="mythic"] { --adv-rim:#ff789e; }
+.adv-card__art { border-radius:6px; isolation:isolate; }
+.adv-card__art > :not(.lightning-storm):not(.light-radiance):not(.fire-embers):not(.water-condensation):not(.shadow-mist):not(.fire-scorched-edge) { position:relative; }
