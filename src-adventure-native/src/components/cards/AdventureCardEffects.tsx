@@ -1,3 +1,4 @@
+import { EarthFloat } from './EarthFloat.tsx';
 import { FireEmbers } from './FireEmbers.tsx';
 import { FireScorchedEdge } from './FireScorchedEdge.tsx';
 import { WaterMist } from './WaterMist.tsx';
@@ -14,5 +15,6 @@ export function AdventureCardEffects({ element, rarity }: { element: ElementType
     {element === 'dark' && <ShadowMist rarity={rarity} />}
     {element === 'lightning' && <LightningStorm rarity={rarity} />}
     {element === 'light' && <LightRadiance rarity={rarity} />}
+    {element === 'earth' && <EarthFloat rarity={rarity} />}
   </>;
 }
