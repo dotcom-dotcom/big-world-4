@@ -31,6 +31,19 @@ function SummonElement({ element }: { element: string }): ReactElement {
   const stones = [[105,150,42],[480,130,52],[70,320,35],[510,340,43],[145,475,48],[450,485,32]];
   const drops = [[100,130],[480,100],[70,260],[520,260],[130,440],[460,460],[200,70],[400,520],[75,390],[525,390]];
   return <svg className={`adv-element-scene adv-element-scene--${element}`} viewBox="0 0 600 600" aria-hidden="true">
+    {Array.from({ length: 28 }, (_, n) => {
+      const angle = n * Math.PI * 2 / 28;
+      const radius = 190 + (n * 37 % 105);
+      const x = 300 + Math.cos(angle) * radius;
+      const y = 300 + Math.sin(angle) * radius;
+      const colors: Record<string, string> = { lightning:'#d5c8ff', fire:'#ffb347', nature:'#a5ef75', water:'#8ceaff', earth:'#edc28b', light:'#fff3a1', dark:'#c69aff' };
+      return <g key={'spark'+n} transform={`translate(${x} ${y})`}>
+        <g className="adv-element-mote" style={{'--n':n, '--mote-color':colors[element] || '#ffffff'} as CSSProperties}>
+          <path d="M0 -10 L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="currentColor"/>
+          <circle r="2.5" fill="white"/>
+        </g>
+      </g>;
+    })}
     {element === 'lightning' && <>
       {[0,1,2,3].map((n) => <g key={n} className="summon-bolt" style={{'--n':n} as CSSProperties} transform={`rotate(${n*82-25} 300 300)`}>
         <path d="M75 20 165 125 142 135 248 238 219 245 360 365 326 290 352 284 240 172 260 160 150 65" fill="none" stroke="#8265ff" strokeWidth="17" strokeLinejoin="round" opacity=".55"/>
