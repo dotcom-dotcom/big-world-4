@@ -417,3 +417,23 @@
 @keyframes summon-halo {0%{opacity:0;transform:translateY(-50px)} 20%,70%{opacity:.6;transform:translateY(0)} 100%{opacity:0;transform:translateY(30px)}}
 @keyframes summon-shadow {0%{opacity:0;transform:translateY(60px)} 25%,70%{opacity:.8;transform:translateY(0)} 100%{opacity:0;transform:translateY(-60px)}}
 @media(prefers-reduced-motion:reduce){.adv-element-scene{display:none}}
+
+/* Keep the summon FX anchored to the actual card, not the viewport. */
+.adv-summon-stage { position:relative; isolation:isolate; width:min(78vw,310px); }
+.adv-summon-stage .adv-cast-card { width:100%; }
+.adv-summon-stage .adv-element-scene {
+  width:150%; max-width:none; height:auto; aspect-ratio:1;
+  overflow:visible; pointer-events:none;
+}
+.adv-summon-stage .adv-element-scene--lightning { z-index:5; }
+.adv-summon-stage .adv-element-scene--fire { z-index:4; }
+.adv-summon-stage .adv-element-scene--nature,
+.adv-summon-stage .adv-element-scene--water,
+.adv-summon-stage .adv-element-scene--earth,
+.adv-summon-stage .adv-element-scene--light,
+.adv-summon-stage .adv-element-scene--dark { z-index:3; }
+/* Reduced motion still shows the elemental art, without flashing or travel. */
+@media(prefers-reduced-motion:reduce) {
+ .adv-summon-stage .adv-element-scene { display:block; }
+ .adv-summon-stage .adv-element-scene * { animation:none !important; opacity:1; }
+}
