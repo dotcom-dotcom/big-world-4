@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n.tsx';
-import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement, type CSSProperties } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
 import { CardArtwork } from '../cards/CardArtwork.tsx';
 import { getCurrentEnemyIntent } from '../../engine/combat/battleEngine.ts';
@@ -152,6 +152,11 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
       {castingCard && (
         <div className={`adv-cast-overlay adv-cast-overlay--${castingCard.element}`} role="status" aria-label={castingCard.name}>
           <div className="adv-cast-overlay__flare" />
+          <div className="adv-cast-particles" aria-hidden="true">
+            {Array.from({ length: 20 }, (_, i) => (
+              <i key={i} style={{ '--particle': i } as CSSProperties} />
+            ))}
+          </div>
           <div className="adv-cast-card" data-rarity={castingCard.rarity}>
             <div className="adv-cast-card__top">
               <span className="adv-cast-card__sigil" aria-hidden="true">✦</span>
