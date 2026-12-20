@@ -1,3 +1,7 @@
+import { loadDeckStore } from '../engine/deckStorage.ts';
+import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
+import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
+import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { REST_HEAL } from '../adventure/config.ts';
@@ -16,14 +20,28 @@ interface AdventureScreenProps {
 
 const freshSeed = (): number => Math.floor(Math.random() * 2147483647);
 
+function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
+  const store = loadDeckStore();
+  const selected = store.decks.find(deck => deck.id === store.activeDeckId);
+  const deck = selected?.cardIds ?? STARTER_DECK_IDS;
+  if (!validateBattleDeck(deck, cardDefinitionsV1).valid) return null;
+  const counts: Record<string, number> = {};
+  for (const id of deck) {
+    counts[id] = (counts[id] ?? 0) + 1;
+    if (counts[id] > (owned[id] ?? 0)) return null;
+  }
+  return newSession(freshSeed(), owned, deck);
+}
+
 export function AdventureScreen({ ownedQuantities, onBack }: AdventureScreenProps): ReactElement {
   const { t } = useI18n();
-  const [session, setSession] = useState<Session>(() => newSession(freshSeed(), ownedQuantities));
+  const [session, setSession] = useState<Session | null>(() => prepareRun(ownedQuantities));
   const [notice, setNotice] = useState('');
-  const run = session.run;
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
-  const newRun = (): void => apply(newSession(freshSeed(), ownedQuantities));
+  const newRun = (): void => { setNotice(''); setSession(prepareRun(ownedQuantities)); };
+  if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
+  const run = session.run;
 
   return (
     <section className="adv-screen">
