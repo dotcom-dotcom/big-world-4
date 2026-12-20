@@ -1,3 +1,4 @@
+import { FireScorchedEdge } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, type ReactElement } from 'react';
 import { RARITY_COPY_LIMITS, RARITY_LABELS } from '../../engine/cardRules.ts';
@@ -40,6 +41,7 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
         data-rarity={card.rarity}
         onClick={(event) => event.stopPropagation()}
       >
+          {card.element === 'fire' && <FireScorchedEdge />}
           <div className="card-inner-bezel card-detail-inner">
           <div className="card-detail-heading">
             <span className="energy-crystal" title={`${t("Energy Cost")}: ${card.energyCost}`}>
