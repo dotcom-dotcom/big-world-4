@@ -1,4 +1,4 @@
-import { FireScorchedEdge } from './FireScorchedEdge.tsx';
+import { FireScorchedEdge, FIRE_CARD_CUTOUT } from './FireScorchedEdge.tsx';
 import { useI18n } from '../../i18n.tsx';
 import { useEffect, type ReactElement } from 'react';
 import { RARITY_COPY_LIMITS, RARITY_LABELS } from '../../engine/cardRules.ts';
@@ -37,7 +37,8 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
     >
       <div
         className="card-frame card-frame--modal card-frame--action"
-        data-element={card.element}
+        style={card.element === 'fire' ? { clipPath: FIRE_CARD_CUTOUT } : undefined}
+      data-element={card.element}
         data-rarity={card.rarity}
         onClick={(event) => event.stopPropagation()}
       >
