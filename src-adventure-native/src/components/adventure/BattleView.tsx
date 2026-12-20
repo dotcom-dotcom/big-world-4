@@ -196,6 +196,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <div className="adv-summon-ring adv-summon-ring--inner" />
             <div className="adv-summon-beam" />
           </div>
+          <div className="adv-summon-stage">
           <div className="adv-cast-card" data-rarity={castingCard.rarity}>
             <div className="adv-cast-card__top">
               <span className="adv-cast-card__sigil" aria-hidden="true">✦</span>
@@ -209,6 +210,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <p className="adv-cast-card__effect">{t(castingCard.effectText)}</p>
           </div>
           <SummonElement element={castingCard.element} />
+          </div>
           <div className="adv-cast-overlay__shockwave" />
         </div>, document.body
       )}
