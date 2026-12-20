@@ -837,3 +837,35 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 @keyframes element-drift{0%,100%{transform:translate(0,0) scale(.65);opacity:.35}50%{transform:translate(var(--dx,5px),var(--dy,-10px)) scale(1.15);opacity:1}}
 @media(prefers-reduced-motion:reduce){.deck-full-tile .card-art-particles i{animation:none!important}}
 
+
+/* Home: quieter hierarchy, one navigation area, no duplicate guide. */
+#root .home-atmosphere .menu-screen {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(300px, .8fr);
+  align-items:center; gap:clamp(24px,5vw,72px);
+  min-height:0; padding:clamp(16px,3vw,40px) 0;
+}
+#root .home-atmosphere .menu-hero {display:flex;flex-direction:column;gap:16px;min-width:0}
+#root .home-atmosphere .menu-eyebrow {align-self:flex-start;font-size:.68rem;letter-spacing:.09em}
+#root .home-atmosphere .menu-title {font-size:clamp(2.1rem,4.2vw,4.2rem);line-height:1.08;margin:0}
+#root .home-atmosphere .menu-tagline {font-size:1rem;line-height:1.55;margin:0;max-width:48ch}
+#root .home-atmosphere .menu-showcase {display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+#root .home-atmosphere .menu-stat-pill {min-width:0;padding:8px 12px;border-radius:10px;box-shadow:none}
+#root .home-atmosphere .menu-stat-pill strong {font-size:1rem}
+#root .home-atmosphere .menu-stat-pill span {font-size:.68rem}
+#root .home-atmosphere .menu-nav-panel {display:flex;flex-direction:column;gap:8px;padding:12px;box-shadow:0 8px 24px #0003}
+#root .home-atmosphere .menu-nav-btn {min-height:58px;padding:8px 12px;gap:8px;border-radius:10px}
+#root .home-atmosphere .menu-nav-icon {width:36px;height:36px;border-radius:9px;flex-shrink:0}
+#root .home-atmosphere .menu-nav-left {gap:10px;min-width:0}
+#root .home-atmosphere .menu-nav-title {font-size:1rem}
+#root .home-atmosphere .menu-nav-sub {font-size:.75rem;line-height:1.3}
+#root .home-atmosphere .menu-nav-btn:hover:not(:disabled) {transform:translateY(-1px)}
+@media(max-width:800px){
+ #root .home-atmosphere .menu-screen {grid-template-columns:minmax(0,1fr);gap:18px;padding:12px 0}
+ #root .home-atmosphere .menu-title {font-size:clamp(2rem,7vw,3rem)}
+ #root .home-atmosphere .menu-hero {gap:10px}
+}
+@media(max-width:480px){
+ #root .home-atmosphere .menu-nav-panel {padding:8px}
+ #root .home-atmosphere .menu-stat-pill {padding:6px 8px}
+ #root .home-atmosphere .menu-nav-btn {min-height:52px}
+}
