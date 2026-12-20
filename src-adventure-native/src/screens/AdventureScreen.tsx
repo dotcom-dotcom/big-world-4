@@ -16,6 +16,7 @@ import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
 interface AdventureScreenProps {
   ownedQuantities: Readonly<Record<string, number>>;
   onBack: () => void;
+  onEarnCoins: (amount: number) => void;
 }
 
 const freshSeed = (): number => Math.floor(Math.random() * 2147483647);
@@ -38,7 +39,7 @@ function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
   return newSession(freshSeed(), owned, deck);
 }
 
-export function AdventureScreen({ ownedQuantities, onBack }: AdventureScreenProps): ReactElement {
+export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: AdventureScreenProps): ReactElement {
   const { t } = useI18n();
   const [session, setSession] = useState<Session | null>(() => prepareRun(ownedQuantities));
   const [notice, setNotice] = useState('');
@@ -70,7 +71,13 @@ export function AdventureScreen({ ownedQuantities, onBack }: AdventureScreenProp
       {session.kind === 'battle' && (
         <BattleView session={session} battle={session.battle} enemy={session.enemy} log={session.log} notice={notice}
           onPlay={(id) => { const out = playHandCard(session, id); setNotice(out.message ?? ''); setSession(out.session); }}
-          onEndTurn={() => apply(endTurn(session))} onLeave={() => apply(leaveBattle(session))} />
+          onEndTurn={() => apply(endTurn(session))} onLeave={() => {
+            if (session.battle.result === 'victory') {
+              const type = session.run.map.nodes[session.run.pending as string].type;
+              onEarnCoins(type === 'boss' ? 500 : type === 'elite' ? 200 : 75);
+            }
+            apply(leaveBattle(session));
+          }} />
       )}
 
       {session.kind === 'node' && (() => {
