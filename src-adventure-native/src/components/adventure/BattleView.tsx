@@ -3,7 +3,7 @@ import { fireCardCutout } from '../cards/FireScorchedEdge.tsx';
 import { EnemyPortrait } from './EnemyPortrait.tsx';
 import './battle-scene.css';
 import { useI18n } from '../../i18n.tsx';
-import { useEffect, useRef, useState, type ReactElement, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement, type CSSProperties } from 'react';
 import { cardDefinitionsV1 } from '../../data/cardCatalogue.ts';
 import { CardArtwork } from '../cards/CardArtwork.tsx';
 import { getCurrentEnemyIntent } from '../../engine/combat/battleEngine.ts';
@@ -124,13 +124,29 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
   const previous = useRef({ enemy: battle.enemy.hp, player: battle.player.hp, enemyBlock: battle.enemy.block, playerBlock: battle.player.block });
   const [impacts, setImpacts] = useState<{ side: 'enemy' | 'player'; amount: number; kind: 'damage' | 'heal' | 'block'; key: number }[]>([]);
   const impactId = useRef(0);
-  useEffect(() => {
+  const enemyPanel = useRef<HTMLElement>(null);
+  const playerPanel = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
     const before = previous.current;
     const after = { enemy: battle.enemy.hp, player: battle.player.hp, enemyBlock: battle.enemy.block, playerBlock: battle.player.block };
     const next: typeof impacts = [];
     for (const side of ['enemy', 'player'] as const) {
       const delta = after[side] - before[side];
       const block = after[side === 'enemy' ? 'enemyBlock' : 'playerBlock'] - before[side === 'enemy' ? 'enemyBlock' : 'playerBlock'];
+      if (delta < 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const panel = (side === 'enemy' ? enemyPanel : playerPanel).current;
+        if (panel) {
+          panel.getAnimations().filter(a => a.id === 'hp-hit').forEach(a => a.cancel());
+          const shake = panel.animate([
+            { transform: 'translateX(0)', filter: 'brightness(1.35)' },
+            { transform: 'translateX(-5px)' },
+            { transform: 'translateX(5px)' },
+            { transform: 'translateX(-3px)' },
+            { transform: 'translateX(0)', filter: 'brightness(1)' }
+          ], { duration: 320, easing: 'ease-out' });
+          shake.id = 'hp-hit';
+        }
+      }
       if (delta) next.push({ side, amount: Math.abs(delta), kind: delta < 0 ? 'damage' : 'heal', key: ++impactId.current });
       if (block > 0) next.push({ side, amount: block, kind: 'block', key: ++impactId.current });
     }
@@ -162,7 +178,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
   return (
     <div className="adv-battle adv-battle--cinematic">
-      <section className={`fantasy-panel adv-enemy ${impacts.some(hit => hit.side === 'enemy' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
+      <section ref={enemyPanel} className="fantasy-panel adv-enemy">
         {impactView('enemy')}
         <div className="adv-enemy-stage">
           <div className="adv-enemy-card">
@@ -192,7 +208,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
       </section>
 
 
-      <section className={`fantasy-panel adv-player ${impacts.some(hit => hit.side === 'player' && hit.kind === 'damage') ? 'adv-hit' : ''}`}>
+      <section ref={playerPanel} className="fantasy-panel adv-player">
         {impactView('player')}
         <div className="adv-row adv-row--space">
           <strong>{t('You')} · {t('Turn')} {battle.turn}</strong>
