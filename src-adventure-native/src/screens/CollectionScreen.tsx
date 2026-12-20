@@ -1,6 +1,5 @@
-import { SummonElement } from '../components/adventure/BattleView.tsx';
 import { useI18n } from '../i18n.tsx';
-import { useMemo, useState, type ReactElement } from 'react';
+import { useMemo, useState, type ReactElement, type CSSProperties } from 'react';
 import { CardDetailModal } from '../components/cards/CardDetailModal.tsx';
 import { CardView } from '../components/cards/CardView.tsx';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
@@ -77,12 +76,12 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
     <section className="eternal-vault">
       <style>{`
         .vault-element-preview { position:relative; isolation:isolate; }
-        .vault-element-preview__fx { position:absolute; inset:-8px; z-index:5; pointer-events:none; overflow:hidden; border-radius:16px; }
-        .vault-element-preview__fx .adv-element-scene { display:block !important; animation:none !important; position:absolute; inset:0; width:100%; height:100%; opacity:.85; }
-        .vault-element-preview__fx .adv-element-mote { color:var(--mote-color,#fff); opacity:.9; animation:vault-spark 2.4s ease-in-out infinite alternate !important; animation-delay:calc(var(--n) * -85ms) !important; filter:drop-shadow(0 0 5px var(--mote-color,#fff)); transform-box:fill-box; transform-origin:center; }
-        .vault-element-preview__fx .summon-bolt, .vault-element-preview__fx .summon-flame, .vault-element-preview__fx .summon-leaf, .vault-element-preview__fx .summon-dew, .vault-element-preview__fx .summon-stone, .vault-element-preview__fx .summon-halo, .vault-element-preview__fx .summon-shadow { opacity:.7; animation:vault-element 3s ease-in-out infinite alternate !important; animation-delay:calc(var(--n) * -220ms) !important; }
-        @keyframes vault-spark { from { opacity:.45; scale:.65; } to { opacity:1; scale:1.25; } }
-        @keyframes vault-element { from { opacity:.35; } to { opacity:.9; } }
+        .vault-element-preview__fx { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:visible; }
+        .vault-element-preview__fx svg { display:block; width:100%; height:100%; overflow:visible; }
+        .vault-element-preview__fx .vault-trail { fill:none; stroke:currentColor; stroke-width:1.8; stroke-dasharray:28 110; animation:vault-flow 5s linear infinite; filter:drop-shadow(0 0 3px currentColor); }
+        .vault-element-preview__fx .vault-spark { fill:currentColor; animation:vault-glint 2s ease-in-out infinite alternate; animation-delay:calc(var(--n) * -170ms); transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 0 3px currentColor); }
+        @keyframes vault-flow { to { stroke-dashoffset:-276; } }
+        @keyframes vault-glint { from { opacity:.25; transform:scale(.55); } to { opacity:1; transform:scale(1.15); } }
         @media(prefers-reduced-motion:reduce) { .vault-element-preview__fx * { animation:none !important; } }
       `}</style>
       <div className="vault-rune-backdrop" aria-hidden="true" />
@@ -214,7 +213,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
         <div className="collection-grid vault-grid">
           {visibleItems.map((item) => (
             <div key={item.card.id} className="vault-element-preview">
-              <div className="vault-element-preview__fx" aria-hidden="true"><SummonElement element={item.card.element} /></div>
+              <div className="vault-element-preview__fx" aria-hidden="true"><VaultCardFx element={item.card.element} /></div>
               <CardView item={item} onInspect={setSelectedItem} />
             </div>
           ))}
@@ -224,4 +223,27 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
       <CardDetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />
     </section>
   );
+}
+
+/** Collection effects follow the full portrait card, not the battle-stage square. */
+function VaultCardFx({ element }: { element: ElementType }): ReactElement {
+  const colors: Record<ElementType, string> = { fire:'#ff9b45', water:'#66ddff', nature:'#91ef75', lightning:'#bcaaff', earth:'#e7b477', light:'#ffe68a', dark:'#cf8dff' };
+  const outline = 'M150 3 H270 Q297 3 297 30 V390 Q297 417 270 417 H30 Q3 417 3 390 V30 Q3 3 30 3 Z';
+  return <svg viewBox="0 0 300 420" preserveAspectRatio="none" style={{ color:colors[element] }} aria-hidden="true">
+    <path className="vault-trail" d={outline}/>
+    <path className="vault-trail" d={outline} style={{ animationDelay:'-2.5s', opacity:.65 }}/>
+    {Array.from({length:20}, (_, n) => {
+      const side = Math.floor(n / 5), t = (n % 5 + .5) / 5;
+      const x = side === 0 ? 12 : side === 1 ? 12 + 276*t : side === 2 ? 288 : 288 - 276*t;
+      const y = side === 0 ? 408 - 396*t : side === 1 ? 12 : side === 2 ? 12 + 396*t : 408;
+      const shape = element === 'lightning' ? 'M0 -9 L4 -2 0 -1 3 2 -4 9 -1 2 -5 1Z' :
+        element === 'fire' ? 'M0 -9 Q8 -1 3 6 Q0 10 -4 5 Q-8 0 0 -9Z' :
+        element === 'nature' ? 'M-6 5 Q-8 -5 6 -7 Q8 5 -6 5Z' :
+        element === 'water' ? 'M0 -8 Q10 3 4 7 Q0 11 -4 7 Q-10 3 0 -8Z' :
+        element === 'earth' ? 'M-6 -3 L1 -8 7 -2 5 6 -4 7Z' :
+        element === 'dark' ? 'M-6 -6 Q-1 2 6 -6 Q8 6 0 8 Q-8 5 -6 -6Z' :
+        'M0 -9 L2 -2 8 0 2 2 0 9 -2 2 -8 0 -2 -2Z';
+      return <g key={n} transform={`translate(${x} ${y})`}><path className="vault-spark" style={{'--n':n} as CSSProperties} d={shape}/></g>;
+    })}
+  </svg>;
 }
