@@ -1,3 +1,4 @@
+import { NatureBreeze } from './NatureBreeze.tsx';
 import { EarthFloat } from './EarthFloat.tsx';
 import { FireEmbers } from './FireEmbers.tsx';
 import { FireScorchedEdge } from './FireScorchedEdge.tsx';
@@ -16,5 +17,6 @@ export function AdventureCardEffects({ element, rarity }: { element: ElementType
     {element === 'lightning' && <LightningStorm rarity={rarity} />}
     {element === 'light' && <LightRadiance rarity={rarity} />}
     {element === 'earth' && <EarthFloat rarity={rarity} />}
+    {element === 'nature' && <NatureBreeze rarity={rarity} />}
   </>;
 }
