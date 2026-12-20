@@ -151,3 +151,22 @@
  .adv-battle--cinematic .adv-hand {padding:8px;}
 }
 @media(prefers-reduced-motion:reduce) {.adv-cast-preview {animation:none;}}
+
+/* Enemy is presented as a readable card, not a floating halo. */
+.adv-battle--cinematic .adv-enemy-card {
+  width:min(100%, 160px); height:100%; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:2px solid #b89b70; border-radius:12px; overflow:hidden;
+  background:linear-gradient(155deg,#354538,#19232a);
+  box-shadow:0 3px 8px #0005;
+}
+.adv-battle--cinematic .adv-enemy-card .adv-enemy-art {
+  width:100%; height:0; min-height:0; flex:1; overflow:hidden;
+}
+.adv-enemy-card__label {display:block; width:100%; padding:3px 4px; box-sizing:border-box;
+  text-align:center; font-size:12px; font-weight:700; color:#ffe7bb; background:#17212a;}
+.adv-energy-hint {font-size:12px; line-height:1.35; color:#c7d9e7;}
+@media(max-width:700px) {
+ .adv-enemy-card__label {font-size:10px; padding:2px;}
+ .adv-energy-hint {font-size:11px;}
+}
