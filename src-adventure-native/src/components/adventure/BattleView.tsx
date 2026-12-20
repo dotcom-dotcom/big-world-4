@@ -111,6 +111,8 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
 
 export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onLeave }: BattleViewProps): ReactElement {
   const { t } = useI18n();
+  const [deckOpen, setDeckOpen] = useState(false);
+  const [deckTab, setDeckTab] = useState<'all' | 'draw' | 'discard'>('all');
   const [castingCard, setCastingCard] = useState<CardDefinitionV1 | null>(null);
   const playTimer = useRef<number | null>(null);
   useEffect(() => () => { if (playTimer.current !== null) window.clearTimeout(playTimer.current); }, []);
@@ -223,6 +225,11 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
 
+      <div className="adv-hand-row">
+      <button type="button" className="adv-deck-button" onClick={() => { setDeckTab('all'); setDeckOpen(true); }} aria-label={t("Deck")}>
+        <span className="adv-deck-stack" aria-hidden="true"><span>✦</span></span>
+        <strong>{t("Deck")}</strong><small>{battle.drawPile.length} / {session.run.runDeck.length}</small>
+      </button>
       <section className="adv-hand" aria-label={t("Your hand")}>
         {battle.hand.map((id, index) => {
           const card = cardDefinitionsV1.find((item) => item.id === id);
@@ -241,6 +248,19 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           );
         })}
       </section>
+
+      </div>
+
+      {deckOpen && <div className="adv-deck-overlay" onClick={() => setDeckOpen(false)}>
+        <section className="fantasy-panel adv-deck-dialog" role="dialog" aria-modal="true" aria-label={t("Deck")} onClick={e => e.stopPropagation()}>
+          <div className="adv-row adv-row--space"><h2>{t("Deck")}</h2><button type="button" className="fantasy-btn" onClick={() => setDeckOpen(false)} aria-label={t("Close")}>✕</button></div>
+          <div className="adv-row">{([ ['all', 'All', session.run.runDeck], ['draw', 'Draw', battle.drawPile], ['discard', 'Discard', battle.discardPile] ] as const).map(([tab, label, cards]) => <button type="button" key={tab} className="fantasy-btn" aria-pressed={deckTab === tab} onClick={() => setDeckTab(tab)}>{t(label)} ({cards.length})</button>)}</div>
+          <div className="adv-deck-grid">{(deckTab === 'all' ? session.run.runDeck : deckTab === 'draw' ? battle.drawPile : battle.discardPile).map((id, index) => {
+            const card = cardDefinitionsV1.find(c => c.id === id);
+            return card ? <div key={`${id}-${index}`} className={`adv-card adv-card--${card.element}`}><span className="adv-card__cost">{card.energyCost}</span><span className="adv-card__art" style={{position:"relative",display:"block",overflow:"hidden"}}><AdventureCardEffects element={card.element} rarity={card.rarity} /><CardArtwork cardId={card.id} cardName={card.name} /></span><span className="adv-card__name">{card.name}</span><span className="adv-card__text">{t(card.effectText)}</span></div> : null;
+          })}</div>
+        </section>
+      </div>}
 
       <details className="fantasy-panel adv-log" aria-live="polite"><summary style={{cursor:"pointer",fontWeight:700}}>{t("Battle log")}</summary>
         {log.map((line, index) => <div key={`${index}-${line}`}>{t(line)}</div>)}
