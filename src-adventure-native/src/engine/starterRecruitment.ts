@@ -1,4 +1,3 @@
-import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
 import { CARD_CATALOGUE } from '../data/cardCatalogue.ts';
 import type { OwnedCard, RarityType } from '../types/card.ts';
 
@@ -34,12 +33,9 @@ function quantitiesFromOpenedPacks(openedPacks: StarterProgress['openedPacks']):
   return quantities;
 }
 
-// Grant the playable starter deck once, without overwriting pack rewards.
+// Pack rewards are the only cards granted during recruitment.
 function grantStarterDeck(progress: StarterProgress): StarterProgress {
-  if (!progress.completed || progress.starterDeckGranted) return progress;
-  const ownedQuantities = { ...progress.ownedQuantities };
-  for (const id of STARTER_DECK_IDS) ownedQuantities[id] = Math.max(ownedQuantities[id] ?? 0, 1);
-  return { ...progress, ownedQuantities, starterDeckGranted: true };
+  return progress.completed ? { ...progress, starterDeckGranted: true } : progress;
 }
 
 export function loadStarterProgress(): StarterProgress {
@@ -64,7 +60,11 @@ export function loadStarterProgress(): StarterProgress {
     // Recover missing ownership entries from the actual pack results. This prevents
     // a saved pack reveal from existing without its cards appearing in the collection.
     const recoveredQuantities = quantitiesFromOpenedPacks(openedPacks);
-    const ownedQuantities = { ...storedQuantities };
+    // Older saves included an extra automatic starter deck. Reconstruct the
+    // recruitment inventory from the actual pack results once for those saves.
+    const ownedQuantities = value.starterDeckGranted === true
+      ? { ...recoveredQuantities }
+      : { ...storedQuantities };
     for (const [id, count] of Object.entries(recoveredQuantities)) {
       ownedQuantities[id] = Math.max(ownedQuantities[id] ?? 0, count);
     }
