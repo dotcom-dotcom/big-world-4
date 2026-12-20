@@ -31,16 +31,15 @@ export function SummonElement({ element }: { element: string }): ReactElement {
   const stones = [[105,150,42],[480,130,52],[70,320,35],[510,340,43],[145,475,48],[450,485,32]];
   const drops = [[100,130],[480,100],[70,260],[520,260],[130,440],[460,460],[200,70],[400,520],[75,390],[525,390]];
   return <svg className={`adv-element-scene adv-element-scene--${element}`} viewBox="0 0 600 600" aria-hidden="true">
-    {Array.from({ length: 28 }, (_, n) => {
-      const angle = n * Math.PI * 2 / 28;
-      const radius = 190 + (n * 37 % 105);
-      const x = 300 + Math.cos(angle) * radius;
-      const y = 300 + Math.sin(angle) * radius;
-      const colors: Record<string, string> = { lightning:'#d5c8ff', fire:'#ffb347', nature:'#a5ef75', water:'#8ceaff', earth:'#edc28b', light:'#fff3a1', dark:'#c69aff' };
-      return <g key={'spark'+n} transform={`translate(${x} ${y})`}>
+    {/* Small elemental fragments follow an elliptical orbit around the card. */}
+    {Array.from({ length: 18 }, (_, n) => {
+      const angle = n * Math.PI * 2 / 18;
+      const x = 300 + Math.cos(angle) * (220 + n % 3 * 13);
+      const y = 300 + Math.sin(angle) * (255 + n % 3 * 9);
+      const colors: Record<string, string> = { lightning:'#c5b8ff', fire:'#ffad63', nature:'#a9df8b', water:'#8cdeed', earth:'#d5ae84', light:'#f6dfa0', dark:'#c3a0ed' };
+      return <g key={'spark'+n} transform={`translate(${x} ${y}) rotate(${n * 20})`}>
         <g className="adv-element-mote" style={{'--n':n, '--mote-color':colors[element] || '#ffffff'} as CSSProperties}>
-          <path d="M0 -10 L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z" fill="currentColor"/>
-          <circle r="2.5" fill="white"/>
+          <path d="M0 -9 Q2 -2 6 0 Q2 2 0 9 Q-2 2 -6 0 Q-2 -2 0 -9Z" fill="currentColor"/>
         </g>
       </g>;
     })}
@@ -213,7 +212,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <div className="adv-summon-beam" />
           </div>
           <div className="adv-summon-motes" aria-hidden="true">
-            {Array.from({ length: 32 }, (_, i) => {
+            {Array.from({ length: 0 }, (_, i) => {
               const angle = i * 2.39996;
               const radius = 90 + (i * 47 % 160);
               return <i key={i} style={{ '--dx': `${Math.cos(angle) * radius}px`, '--dy': `${Math.sin(angle) * radius}px`, '--delay': `${i % 8 * 35}ms`, '--size': `${5 + i % 6 * 2}px` } as CSSProperties} />;
