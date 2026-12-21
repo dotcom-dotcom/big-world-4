@@ -47,6 +47,10 @@ export interface BattleState {
   discardPile: string[];
   activePowers: ActivePower[];
   enemyIntentIndex: number;
+  /** Number of enemies defeated earlier in this Adventure run. */
+  enemiesDefeated: number;
+  /** Most recent visible mini-game result from a card or Power. */
+  lastMinigame?: { kind: 'dice'; rolls: number[]; sides: number; total: number } | { kind: 'coin'; face: 'heads' | 'tails' };
   eventQueue: Array<{ event: PowerEvent; source: 'player' | 'enemy' | 'system' }>;
   debugWarnings: string[];
 }
@@ -59,4 +63,5 @@ export interface BattleSetup {
   openingHand?: number;
   shuffle?: (cards: string[]) => string[];
   randomSeed?: number;
+  enemiesDefeated?: number;
 }
