@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -90,6 +90,15 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
               <button type="button" className="fantasy-btn fantasy-btn--primary" disabled={!bountyProgress(run).ready}
                 onClick={() => { const next = claimBounty(session); if (next !== session) { apply(next); onEarnCoins(150); } }}>{t('Claim bounty')} · 150 🪙</button>}
           </div>
+          {run.npcQuest && <div className="fantasy-panel adv-node-panel">
+            <h2>🏹 {t('Ranger contract')}</h2>
+            <p>{t('Clear two new enemy camps')}: {Math.min(2, rangerQuestProgress(run).count)}/2</p>
+            {run.npcQuest.status === 'claimed' ? <span>{t('Reward claimed')}</span> :
+              <button type="button" className="fantasy-btn fantasy-btn--primary" disabled={!rangerQuestProgress(run).ready}
+                onClick={() => { const next = claimRangerQuest(session); if (next !== session) { apply(next); onEarnCoins(250); } }}>
+                {t('Claim bounty')} · 250 🪙
+              </button>}
+          </div>}
           <p className="adv-hint">{t('Move to a neighboring location. Explore freely or challenge the boss.')}</p>
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} onChoose={(id) => apply(chooseNode(session, id))} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
@@ -110,6 +119,9 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             {node.type === 'event' ? <>
               <p>{t(adventureEventStory(session).description)}</p>
               <div className="adv-actions">
+                {!run.npcQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptRangerQuest(session))}>
+                  🏹 {t('Accept ranger contract')}
+                </button>}
                 {discoveryOptions(session).map(option => <button key={option.action} type="button" className="fantasy-btn fantasy-btn--primary" disabled={option.disabled} onClick={() => apply(resolveDiscovery(session, option.action))}>{t(option.label)}</button>)}
                 <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => apply(resolveNodeChoice(session, 'leave'))}>{t('Continue')}</button>
               </div>
