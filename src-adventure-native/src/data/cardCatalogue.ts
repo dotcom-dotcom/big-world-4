@@ -385,7 +385,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "status": "poison",
         "damagePerStack": 1,
         "maxBonus": 8,
-        "damageType": "spell"
+        "damageType": "attack"
       }
     ],
     "effectText": "Apply 2 Poison. Heal 2 HP. Deal bonus damage for every Poison stack already on the enemy (up to +8).",
