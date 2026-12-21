@@ -117,7 +117,7 @@ function AppContent(): ReactElement {
           {activeScreen === 'shop' && <ShopScreen onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
           {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
         </Suspense>
-      </div>
+      </div>}
     </div>
   );
 }
