@@ -21,7 +21,7 @@ export type CardEffect =
   | { kind: 'detonate_burn'; target: 'single_enemy'; multiplier: number }
   | { kind: 'fortify'; target: 'self'; amount: number }
   | { kind: 'roll_damage'; target: 'single_enemy'; diceCount: number; dieSides: number; baseDamage: number; damagePerPoint: number; damageType: 'attack' | 'spell' }
-  | { kind: 'coin_flip'; target: 'single_enemy'; headsDamage: number; tailsDamage: number; selfDamageOnTails: number }
+  | { kind: 'coin_flip'; target: 'single_enemy'; headsDamage: number; tailsDamage: number; selfDamageOnTails: number; damageType: 'attack' | 'spell' }
   | { kind: 'slayer_damage'; target: 'single_enemy'; baseDamage: number; damagePerKill: number; maxBonus: number; damageType: 'attack' | 'spell' }
   | { kind: 'combo_damage'; target: 'single_enemy'; baseDamage: number; damagePerCard: number; maxBonus: number; hits: number; damageType: 'attack' | 'spell' }
   | { kind: 'status_damage'; target: 'single_enemy'; baseDamage: number; status: 'burn' | 'poison' | 'freeze' | 'weak' | 'vulnerable'; damagePerStack: number; maxBonus: number; damageType: 'attack' | 'spell' }
