@@ -100,7 +100,8 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
               </button>}
           </div>}
           <p className="adv-hint">{t('Move to a neighboring location. Explore freely or challenge the boss.')}</p>
-          <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} onChoose={(id) => apply(chooseNode(session, id))} />
+          <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
+            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []} onChoose={(id) => apply(chooseNode(session, id))} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
         </>
       )}
