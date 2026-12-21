@@ -1007,3 +1007,51 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
 @media (max-width:700px) {
   #root:has(.app-shell:not(.home-atmosphere)) {background-attachment:scroll;}
 }
+
+
+/* Player-friendly home dashboard: clear next step, visible collection progress. */
+#root .home-atmosphere .menu-primary-cta {
+  display:flex; align-items:center; gap:14px; width:min(100%,480px);
+  min-height:78px; padding:13px 17px; border:1px solid #ffe2a1;
+  border-radius:16px; color:#26190b; text-align:left; cursor:pointer;
+  background:linear-gradient(135deg,#ffedbd 0%,#e7b95f 52%,#bf8137 100%);
+  box-shadow:0 12px 28px #080d1c66,inset 0 1px 0 #fff9dc;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+#root .home-atmosphere .menu-primary-cta:hover {transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 34px #080d1c88,0 0 22px #f1c87544}
+#root .home-atmosphere .menu-primary-cta:focus-visible {outline:3px solid #fff4d1;outline-offset:4px}
+.menu-primary-cta__symbol {display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:13px;background:#6d491c22;font-size:1.45rem}
+.menu-primary-cta__copy {display:flex;flex-direction:column;gap:3px;min-width:0}
+.menu-primary-cta__copy strong {font-size:1.02rem;line-height:1.3}
+.menu-primary-cta__copy small {font-size:.75rem;line-height:1.4;color:#4a351d}
+.menu-primary-cta__arrow {margin-left:auto;font-size:1.55rem;font-weight:800}
+.menu-collection-progress {width:min(100%,480px);padding:13px 15px;border:1px solid #d7e7f044;border-radius:14px;background:#102237bb;box-shadow:0 10px 24px #07101d44}
+.menu-collection-progress__heading {display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff5df;font-size:.83rem}
+.menu-collection-progress__heading strong {font-weight:800}
+.menu-collection-progress__heading span {font-variant-numeric:tabular-nums;color:#ffe0a0;white-space:nowrap}
+.menu-collection-progress__track {height:9px;margin-top:10px;border-radius:99px;overflow:hidden;background:#071424;border:1px solid #bdd1dc44}
+.menu-collection-progress__track span {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#66c9a1,#c8ec9a,#ffdf8d);box-shadow:0 0 13px #9be4a477;transition:width .35s ease}
+.menu-collection-progress p {margin-top:8px;color:#e0eaf0;font-size:.73rem;line-height:1.4}
+.menu-quick-actions {display:flex;flex-wrap:wrap;gap:9px;width:100%}
+#root .home-atmosphere .menu-quick-actions button {display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:8px 12px;border:1px solid #d5e4ed44;border-radius:10px;background:#10263cae;color:#fff4df;font-weight:700;font-size:.82rem;cursor:pointer}
+#root .home-atmosphere .menu-quick-actions button:hover {background:#24415b; border-color:#f5d28e}
+#root .home-atmosphere .menu-quick-actions button:focus-visible {outline:2px solid #ffe4a8;outline-offset:3px}
+@media(max-width:800px) {
+  #root .home-atmosphere .menu-primary-cta,
+  .menu-collection-progress {width:100%;max-width:none}
+  .menu-quick-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #root .home-atmosphere .menu-quick-actions button {justify-content:center}
+}
+@media(max-width:480px) {
+  #root .home-atmosphere .menu-primary-cta {min-height:70px;padding:11px 12px;gap:10px}
+  .menu-primary-cta__symbol {flex-basis:40px;height:40px}
+  .menu-primary-cta__copy strong {font-size:.94rem}
+  .menu-primary-cta__copy small {font-size:.69rem}
+  .menu-collection-progress {padding:11px 12px}
+  .menu-collection-progress__heading {font-size:.76rem}
+  .menu-quick-actions {grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce) {
+  #root .home-atmosphere .menu-primary-cta,
+  .menu-collection-progress__track span {transition:none}
+}
