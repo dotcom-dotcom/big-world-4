@@ -901,3 +901,23 @@ select:focus-visible {
   .menu-nav-btn { min-height: 44px; padding: 6px 10px; }
   .menu-hero { gap: 8px; }
 }
+
+/* Readability: keep text bright against the dark fantasy surfaces. */
+.app-shell { --text-secondary:#dce5f2; --text-muted:#c6d2e3; }
+.app-shell .card-skill-text, .app-shell .card-name,
+.app-shell .card-skill-label, .app-shell .card-type-tag,
+.app-shell .adv-card__text, .app-shell .adv-card__name,
+.app-shell .adv-card__type, .app-shell .shop-item-copy p,
+.app-shell .shop-item-reward, .app-shell .summon-copy p,
+.app-shell .collection-toolbar, .app-shell .adv-reward-card,
+.app-shell .starter-pack-card, .app-shell .starter-pack-card p {
+  color:#fff8e8; opacity:1; text-shadow:0 1px 2px #10131c;
+}
+.app-shell .card-effect-box { background:#182332; }
+.app-shell .card-skill-text, .app-shell .adv-card__text { font-weight:600; line-height:1.45; }
+.app-shell .card-skill-label { color:#f5d995; }
+.app-shell .fantasy-btn:disabled { opacity:.65; }
+.app-shell .fantasy-input, .app-shell .fantasy-select { color:#fff; background:#202b3b; }
+.app-shell .fantasy-input::placeholder { color:#c8d4e5; opacity:1; }
+.vault-locked .card-frame { filter:grayscale(1) brightness(.48); }
+.vault-locked .vault-element-preview__fx { display:none; }
