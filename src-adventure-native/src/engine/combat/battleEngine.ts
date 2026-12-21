@@ -78,6 +78,28 @@ function checkTerminal(state: BattleState): void {
   }
 }
 
+function resolveCalculatedHit(
+  state: BattleState,
+  actor: Actor,
+  self: BattleState['player'],
+  target: BattleState['enemy'],
+  amount: number,
+  damageType: 'attack' | 'spell',
+): void {
+  const result = resolveDirectHit(target, {
+    amount,
+    damageType,
+    strength: self.statuses.strength?.stacks ?? 0,
+    weakStacks: self.statuses.weak?.stacks ?? 0,
+    vulnerableStacks: target.statuses.vulnerable?.stacks ?? 0,
+    scalesWithStrength: damageType === 'attack',
+    affectedByWeak: damageType === 'attack',
+    affectedByVulnerable: damageType === 'attack',
+  });
+  if (actor === 'player' && result.hpLost > 0) emit(state, 'after_damage_dealt', 'player');
+  checkTerminal(state);
+}
+
 function executeEffectCore(
   state: BattleState,
   effect: CardEffect,
@@ -118,6 +140,84 @@ function executeEffectCore(
         checkTerminal(state);
         if (state.result) break;
       }
+      break;
+    }
+    case 'roll_damage': {
+      const rolls: number[] = [];
+      let total = 0;
+      for (let die = 0; die < effect.diceCount; die += 1) {
+        const generated = nextRandom(state.randomSeed);
+        state.randomSeed = generated.seed;
+        const value = Math.floor(generated.value * effect.dieSides) + 1;
+        rolls.push(value);
+        total += value;
+      }
+      state.lastMinigame = { kind: 'dice', rolls, sides: effect.dieSides, total };
+      resolveCalculatedHit(state, actor, self, opponent, effect.baseDamage + total * effect.damagePerPoint, effect.damageType);
+      break;
+    }
+    case 'coin_flip': {
+      const generated = nextRandom(state.randomSeed);
+      state.randomSeed = generated.seed;
+      const heads = generated.value < 0.5;
+      state.lastMinigame = { kind: 'coin', face: heads ? 'heads' : 'tails' };
+      resolveCalculatedHit(state, actor, self, opponent, heads ? effect.headsDamage : effect.tailsDamage, effect.damageType);
+      if (!heads && effect.selfDamageOnTails > 0 && self.hp > 0) {
+        resolveDirectHit(self, {
+          amount: effect.selfDamageOnTails, damageType: 'spell',
+          scalesWithStrength: false, affectedByWeak: false, affectedByVulnerable: false,
+        });
+        checkTerminal(state);
+      }
+      break;
+    }
+    case 'slayer_damage': {
+      const bonus = Math.min(effect.maxBonus, state.enemiesDefeated * effect.damagePerKill);
+      resolveCalculatedHit(state, actor, self, opponent, effect.baseDamage + bonus, effect.damageType);
+      break;
+    }
+    case 'combo_damage': {
+      const priorCards = Math.max(0, state.cardsCommittedThisTurn - 1);
+      const bonus = Math.min(effect.maxBonus, priorCards * effect.damagePerCard);
+      for (let hit = 0; hit < effect.hits && opponent.hp > 0 && !state.result; hit += 1) {
+        resolveCalculatedHit(state, actor, self, opponent, effect.baseDamage + bonus, effect.damageType);
+      }
+      break;
+    }
+    case 'status_damage': {
+      const stacks = opponent.statuses[effect.status]?.stacks ?? 0;
+      const bonus = Math.min(effect.maxBonus, stacks * effect.damagePerStack);
+      resolveCalculatedHit(state, actor, self, opponent, effect.baseDamage + bonus, effect.damageType);
+      break;
+    }
+    case 'detonate_poison': {
+      const poison = opponent.statuses.poison?.stacks ?? 0;
+      if (poison > 0) {
+        removeStatus(opponent, 'poison', poison);
+        resolveCalculatedHit(state, actor, self, opponent, poison * effect.multiplier, 'spell');
+      }
+      break;
+    }
+    case 'shield_bash': {
+      const spent = Math.min(self.block, effect.blockToSpend);
+      self.block -= spent;
+      if (actor === 'player' && spent > 0) emit(state, 'after_block_gained', 'player');
+      const amount = effect.baseDamage + spent * effect.damagePerBlock;
+      if (amount > 0) resolveCalculatedHit(state, actor, self, opponent, amount, effect.damageType);
+      break;
+    }
+    case 'steal_block': {
+      const stolen = Math.min(opponent.block, effect.amount);
+      opponent.block -= stolen;
+      self.block += stolen;
+      if (actor === 'player' && stolen > 0) emit(state, 'after_block_gained', 'player');
+      break;
+    }
+    case 'charge_damage': {
+      if (actor !== 'player') break;
+      const spent = Math.min(state.energy.energy, effect.maxEnergy);
+      state.energy.energy -= spent;
+      if (spent > 0) resolveCalculatedHit(state, actor, self, opponent, spent * effect.damagePerEnergy, effect.damageType);
       break;
     }
     case 'lifesteal': {
@@ -359,6 +459,7 @@ export function createBattle(setup: BattleSetup): BattleState {
     discardPile: [],
     activePowers: [],
     enemyIntentIndex: 0,
+    enemiesDefeated: setup.enemiesDefeated ?? 0,
     eventQueue: [],
     debugWarnings: [],
     randomSeed: seeded.seed,
