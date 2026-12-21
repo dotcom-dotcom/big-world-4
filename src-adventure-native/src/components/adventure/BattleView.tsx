@@ -26,7 +26,7 @@ interface BattleViewProps {
 
 const STATUS_LABEL: Record<string, string> = {
   burn: '🔥 Burn', poison: '☠️ Poison', freeze: '❄️ Freeze', stun: '💫 Stun', weak: '🥀 Weak', vulnerable: '🎯 Vulnerable',
-  shield: '🛡️ Shield', regeneration: '💚 Regen', strength: '💪 Strength', silence: '🤫 Silence',
+  thorns: '🌵 Thorns', shield: '🛡️ Shield', regeneration: '💚 Regen', strength: '💪 Strength', silence: '🤫 Silence',
 };
 
 // Layered elemental scenery, centered on the summoned card.
