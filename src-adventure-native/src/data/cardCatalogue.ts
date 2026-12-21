@@ -1740,6 +1740,247 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "effectText": "Deal 20 Spell damage. Lose 2 HP (minimum 1 HP remaining).",
     "loreText": "The final dusk demands a price from every star."
   }
+  ,...[
+  {
+    "id": "xmas-0",
+    "name": "Snowball Strike",
+    "element": "water",
+    "rarity": "common",
+    "cardType": "attack",
+    "energyCost": 1,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 5,
+        "damageType": "attack",
+        "hits": 1,
+        "scalesWithStrength": true,
+        "affectedByWeak": true,
+        "affectedByVulnerable": true
+      }
+    ],
+    "effectText": "Deal 5 Attack damage.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-1",
+    "name": "Festive Lantern",
+    "element": "light",
+    "rarity": "common",
+    "cardType": "skill",
+    "energyCost": 1,
+    "effects": [
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 6
+      }
+    ],
+    "effectText": "Gain 6 Block.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-2",
+    "name": "Gingerbread Guard",
+    "element": "fire",
+    "rarity": "common",
+    "cardType": "skill",
+    "energyCost": 1,
+    "effects": [
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 7
+      }
+    ],
+    "effectText": "Gain 7 Block.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-3",
+    "name": "Holly Whip",
+    "element": "nature",
+    "rarity": "rare",
+    "cardType": "attack",
+    "energyCost": 2,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 8,
+        "damageType": "attack",
+        "hits": 1,
+        "scalesWithStrength": true,
+        "affectedByWeak": true,
+        "affectedByVulnerable": true
+      }
+    ],
+    "effectText": "Deal 8 Attack damage.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-4",
+    "name": "Midnight Carol",
+    "element": "dark",
+    "rarity": "rare",
+    "cardType": "spell",
+    "energyCost": 2,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 9,
+        "damageType": "spell",
+        "hits": 1,
+        "scalesWithStrength": false,
+        "affectedByWeak": false,
+        "affectedByVulnerable": false
+      }
+    ],
+    "effectText": "Deal 9 Spell damage.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-5",
+    "name": "Jingle Spark",
+    "element": "lightning",
+    "rarity": "rare",
+    "cardType": "attack",
+    "energyCost": 2,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 10,
+        "damageType": "attack",
+        "hits": 1,
+        "scalesWithStrength": true,
+        "affectedByWeak": true,
+        "affectedByVulnerable": true
+      }
+    ],
+    "effectText": "Deal 10 Attack damage.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-6",
+    "name": "Frostbound Gift",
+    "element": "water",
+    "rarity": "epic",
+    "cardType": "skill",
+    "energyCost": 3,
+    "effects": [
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 11
+      }
+    ],
+    "effectText": "Gain 11 Block.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-7",
+    "name": "Evergreen Wreath",
+    "element": "nature",
+    "rarity": "epic",
+    "cardType": "skill",
+    "energyCost": 3,
+    "effects": [
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 12
+      }
+    ],
+    "effectText": "Gain 12 Block.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-8",
+    "name": "Winter Star",
+    "element": "light",
+    "rarity": "legendary",
+    "cardType": "spell",
+    "energyCost": 3,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 13,
+        "damageType": "spell",
+        "hits": 1,
+        "scalesWithStrength": false,
+        "affectedByWeak": false,
+        "affectedByVulnerable": false
+      }
+    ],
+    "effectText": "Deal 13 Spell damage.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-9",
+    "name": "Yulefire Hearth",
+    "element": "fire",
+    "rarity": "legendary",
+    "cardType": "skill",
+    "energyCost": 4,
+    "effects": [
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 14
+      }
+    ],
+    "effectText": "Gain 14 Block.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-10",
+    "name": "Krampus' Bargain",
+    "element": "dark",
+    "rarity": "mythic",
+    "cardType": "spell",
+    "energyCost": 4,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 15,
+        "damageType": "spell",
+        "hits": 1,
+        "scalesWithStrength": false,
+        "affectedByWeak": false,
+        "affectedByVulnerable": false
+      }
+    ],
+    "effectText": "Deal 15 Spell damage.",
+    "loreText": "A relic of the winter festival."
+  },
+  {
+    "id": "xmas-11",
+    "name": "Aurora of Christmas",
+    "element": "light",
+    "rarity": "mythic",
+    "cardType": "spell",
+    "energyCost": 4,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 16,
+        "damageType": "spell",
+        "hits": 1,
+        "scalesWithStrength": false,
+        "affectedByWeak": false,
+        "affectedByVulnerable": false
+      }
+    ],
+    "effectText": "Deal 16 Spell damage.",
+    "loreText": "A relic of the winter festival."
+  }
+]
 ];
 
 
@@ -1751,6 +1992,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
  * change its ID.
  */
 export type CardId = string;
+
 
 const cardIds = cardDefinitionsV1.map((card) => card.id);
 if (new Set(cardIds).size !== cardIds.length) {
