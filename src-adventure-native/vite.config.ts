@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 
@@ -33,7 +34,7 @@ export default defineConfig({
     name: 'eternal-deck-install-icons',
     generateBundle(_options, bundle) {
       for (const size of [192,512]) this.emitFile({type:'asset',fileName:'app-icon-'+size+'.png',source:iconPng(size)});
-      const root = resolve(process.cwd(), '../public');
+      const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '../public');
       const files: string[] = [];
       const hash = createHash('sha256');
       const walk = (dir: string, prefix: string) => {
