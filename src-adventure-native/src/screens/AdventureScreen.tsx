@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  adventureEventStory, claimEventRisk, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -99,16 +99,17 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
         const node = run.map.nodes[run.pending as string];
         return (
           <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
-            <h2>{NODE_ICON[node.type]} {t(NODE_LABEL[node.type])}</h2>
+            <h2>{NODE_ICON[node.type]} {node.type === 'event' ? t(adventureEventStory(session).title) : t(NODE_LABEL[node.type])}</h2>
             {node.type === 'rest' ? <>
               <p>{t("You rest by a quiet campfire and recover")} {REST_HEAL} HP {t('(never above your maximum).')}</p>
               <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(leaveNode(session))}>{t("Rest and continue")}</button>
             </> : <>
-              <p>{node.type === 'shop' ? t('Trade 3 HP for a temporary card.') : node.type === 'treasure' ? t('Choose a card to add to this run.') : t('Choose a reward or recover 6 HP.')}</p>
+              {node.type === 'event' && <p>{t(adventureEventStory(session).description)}</p>}
+              <p>{node.type === 'shop' ? t('Trade 3 HP for a temporary card.') : node.type === 'treasure' ? t('Choose a card to add to this run.') : t('Pay 3 HP for a card, or recover 6 HP.')}</p>
               <div className="adv-reward-grid">
                 {nodeRewardCards(session).map(card => <button key={card.id} type="button" className="fantasy-btn adv-reward-card"
-                  disabled={node.type === 'shop' && run.hp <= 3}
-                  onClick={() => apply(resolveNodeChoice(session, 'reward', card.id))}>
+                  disabled={(node.type === 'shop' || node.type === 'event') && run.hp <= 3}
+                  onClick={() => apply(node.type === 'event' ? claimEventRisk(session, card.id) : resolveNodeChoice(session, 'reward', card.id))}>
                   <strong>{card.name}</strong><span>{card.effectText}</span>
                 </button>)}
               </div>
