@@ -180,6 +180,19 @@ export function claimEventRisk(session: Session, cardId: string): Session {
   return { ...next, run: { ...next.run, hp: next.run.hp - 3 } };
 }
 
+/** Only remove a card when the resulting run deck remains legal. */
+function removableCardIndices(deck: readonly string[]): number[] {
+  return deck.flatMap((_, index) => {
+    const remaining = deck.filter((__, i) => i !== index);
+    return validateBattleDeck(remaining, cardDefinitionsV1).valid ? [index] : [];
+  });
+}
+
+function removeRandomLegalCard(deck: string[], seed: number): void {
+  const indices = removableCardIndices(deck);
+  if (indices.length) deck.splice(indices[Math.abs(seed) % indices.length], 1);
+}
+
 /** Each discovery offers a different trade-off, rather than the same heal/card choice. */
 export function discoveryOptions(session: Session): { label: string; action: 'vitality' | 'scout' | 'purge' | 'gamble'; disabled: boolean }[] {
   if (session.kind !== 'node') return [];
@@ -191,10 +204,10 @@ export function discoveryOptions(session: Session): { label: string; action: 'vi
   ];
   if (story === 'The abandoned shrine') return [
     { label: 'Offer 3 HP: gain 5 maximum HP', action: 'vitality', disabled: run.hp <= 3 },
-    { label: 'Cleanse: remove one random card from this run', action: 'purge', disabled: run.runDeck.length <= 1 || !validateBattleDeck(run.runDeck.slice(1), cardDefinitionsV1).valid },
+    { label: 'Cleanse: remove one random card from this run', action: 'purge', disabled: removableCardIndices(run.runDeck).length === 0 },
   ];
   if (story === 'The wandering merchant') return [
-    { label: 'Trade 3 HP: remove one random card', action: 'purge', disabled: run.hp <= 3 || run.runDeck.length <= 1 || !validateBattleDeck(run.runDeck.slice(1), cardDefinitionsV1).valid },
+    { label: 'Trade 3 HP: remove one random card', action: 'purge', disabled: run.hp <= 3 || removableCardIndices(run.runDeck).length === 0 },
     { label: 'Ask for directions: recover 3 HP', action: 'scout', disabled: false },
   ];
   return [
@@ -216,9 +229,9 @@ export function resolveDiscovery(session: Session, action: 'vitality' | 'scout' 
     else { maxHp += 3; hp += 3; }
   } else if (story === 'The abandoned shrine') {
     if (action === 'vitality') { hp -= 3; maxHp += 5; hp += 5; }
-    else deck.splice(Math.abs(run.seed + run.visited.length) % deck.length, 1);
+    else removeRandomLegalCard(deck, run.seed + run.visited.length);
   } else if (story === 'The wandering merchant') {
-    if (action === 'purge') { hp -= 3; deck.splice(Math.abs(run.seed + run.visited.length) % deck.length, 1); }
+    if (action === 'purge') { hp -= 3; removeRandomLegalCard(deck, run.seed + run.visited.length); }
     else hp += 3;
   } else if (action === 'gamble') {
     const cards = nodeRewardCards(session);
