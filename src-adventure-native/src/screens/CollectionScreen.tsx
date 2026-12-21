@@ -38,6 +38,7 @@ const ELEMENTS: readonly ElementType[] = [
   'earth',
   'light',
   'dark',
+  'noel',
 ];
 
 const RARITIES: readonly RarityType[] = [
