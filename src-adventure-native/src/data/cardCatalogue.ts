@@ -2098,12 +2098,13 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 5
       },
       {
-        "kind": "fortify",
+        "kind": "apply_status",
         "target": "self",
-        "amount": 5
+        "status": "thorns",
+        "stacks": 2
       }
     ],
-    "effectText": "Gain 5 Block. Convert 5 Block into 1 Shield if possible.",
+    "effectText": "Gain 5 Block and 2 Thorns. Each Attack hit absorbed by Block retaliates for 2 Spell damage, consuming 1 Thorns.",
     "loreText": "A warm biscuit shield lends courage."
   },
   {
@@ -2295,7 +2296,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 7
       }
     ],
-    "effectText": "Lose 3 HP (minimum 1). Drain up to 7 HP from the enemy and heal for HP actually lost.",
+    "effectText": "Pay 3 HP (must have at least 4 HP). Drain up to 7 HP from the enemy and heal for HP actually lost.",
     "loreText": "A dangerous bargain buys power at a price."
   },
   {
