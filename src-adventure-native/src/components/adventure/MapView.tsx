@@ -15,6 +15,8 @@ interface MapViewProps {
 export function MapView({ map, available, visited, position, onChoose }: MapViewProps): ReactElement {
   const { t } = useI18n();
   const nodes = Object.values(map.nodes);
+  // Scouting reveals landmarks within two steps of any explored location.
+  const explored = nodes.filter(node => visited.includes(node.id) || node.id === position);
   const terrain = (x: number, y: number) => {
     const n = Math.abs(x * 31 + y * 17 + map.seed) % 7;
     if (map.actId.includes('frozen')) return n < 3 ? '❄️' : '🏔️';
@@ -27,13 +29,14 @@ export function MapView({ map, available, visited, position, onChoose }: MapView
   return <div style={{display:'grid', gridTemplateColumns:`repeat(${map.lanes}, minmax(0, 1fr))`, gap:4, padding:8, borderRadius:14, background:'linear-gradient(160deg,#163c39,#243044)', border:'1px solid #78958b'}} aria-label={t('World map')}>
     {nodes.sort((a,b) => b.floor-a.floor || a.lane-b.lane).map(node => {
       const here = position === node.id, open = available.includes(node.id), seen = visited.includes(node.id);
-      const known = here || open || seen || node.type === 'boss';
+      const scouted = explored.some(origin => Math.abs(origin.floor - node.floor) + Math.abs(origin.lane - node.lane) <= 2);
+      const known = here || open || seen || scouted || node.type === 'boss';
       const name = t(known ? NODE_LABEL[node.type] : 'Unknown room');
       return <button key={node.id} type="button" disabled={!open} onClick={() => onChoose(node.id)}
         aria-label={here ? t('Current location') : name} title={name}
         style={{gridColumn:node.lane+1, gridRow:map.floors-node.floor+1, minHeight:48, padding:3, borderRadius:8,
           border:here ? '2px solid #ffe18b' : open ? '2px solid #8debd2' : '1px solid #536e69',
-          background:here ? '#76592e' : open ? '#285e55' : seen ? '#334e46' : '#243d3e',
+          background:here ? '#76592e' : open ? '#285e55' : seen ? '#334e46' : scouted ? '#304b48' : '#243d3e',
           color:'#fff', opacity:1, cursor:open ? 'pointer' : 'default', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:2}}>
         <span style={{fontSize:20}}>{here ? '📍' : known ? NODE_ICON[node.type] : terrain(node.lane,node.floor)}</span>
         <span style={{fontSize:10, lineHeight:1.15, overflowWrap:'anywhere'}}>{here ? t('Current location') : known ? name : '···'}</span>
