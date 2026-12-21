@@ -196,7 +196,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
         {activeCombo && battle.lastCombo && <div className="adv-combo-live" role="status" aria-live="polite">
           <span aria-hidden="true">⚡</span><div><strong>{t(activeCombo.name)}</strong><small>{t('Combo activated')} · +{battle.lastCombo.bonusDamage} {t('bonus damage')}</small></div>
-        </div>
+        </div>}
         {battle.lastMinigame && <div className="adv-minigame-result" role="status" aria-live="polite" style={{margin:'10px auto',padding:'9px 14px',maxWidth:420,borderRadius:12,border:'1px solid #f0cd77',background:'linear-gradient(135deg,#251d38ee,#143b49ee)',color:'#fff4d5',textAlign:'center',fontWeight:800,boxShadow:'0 4px 18px #0007'}}>
           {battle.lastMinigame.kind === 'dice'
             ? <>🎲 {t('Dice result')}: {battle.lastMinigame.rolls.join(' + ')} = {battle.lastMinigame.total} ({battle.lastMinigame.rolls.length}d{battle.lastMinigame.sides})</>
