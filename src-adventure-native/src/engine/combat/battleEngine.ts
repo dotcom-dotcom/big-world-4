@@ -108,6 +108,30 @@ function executeEffectCore(
       }
       break;
     }
+    case 'lifesteal': {
+      const hit = resolveDirectHit(opponent, { amount: effect.amount, damageType: 'spell', scalesWithStrength: false, affectedByWeak: false, affectedByVulnerable: false });
+      if (self.hp > 0) self.hp = Math.min(self.maxHp, self.hp + hit.hpLost);
+      if (actor === 'player' && hit.hpLost > 0) emit(state, 'after_damage_dealt', 'player');
+      checkTerminal(state);
+      break;
+    }
+    case 'detonate_burn': {
+      const burn = opponent.statuses.burn?.stacks ?? 0;
+      if (burn > 0) {
+        removeStatus(opponent, 'burn', burn);
+        const hit = resolveDirectHit(opponent, { amount: burn * effect.multiplier, damageType: 'spell', scalesWithStrength: false, affectedByWeak: false, affectedByVulnerable: false });
+        if (actor === 'player' && hit.hpLost > 0) emit(state, 'after_damage_dealt', 'player');
+        checkTerminal(state);
+      }
+      break;
+    }
+    case 'fortify': {
+      if (self.block >= effect.amount && (self.statuses.shield?.stacks ?? 0) < 3) {
+        self.block -= effect.amount;
+        applyStatus(self, 'shield', 1);
+      }
+      break;
+    }
     case 'lose_hp': {
       const remaining = self.hp - effect.amount;
       if (remaining < effect.minRemaining) {
