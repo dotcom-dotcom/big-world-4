@@ -184,3 +184,10 @@
 .adv-battle--cinematic .adv-card[data-rarity="mythic"], .adv-cast-preview__card[data-rarity="mythic"] { --adv-rim:#ff789e; }
 .adv-card__art { border-radius:6px; isolation:isolate; }
 .adv-card__art > :not(.lightning-storm):not(.light-radiance):not(.fire-embers):not(.water-condensation):not(.shadow-mist):not(.fire-scorched-edge) { position:relative; }
+
+/* Adventure-only tactical resource. */
+.adv-tactics { display:flex; flex-direction:column; gap:.35rem; padding:.65rem; margin:.5rem 0; border:1px solid #a78b5a; border-radius:12px; background:linear-gradient(135deg,#29283b,#161d30); color:#fff4db; }
+.adv-tactics small { color:#e2d8c4; }
+.adv-tactics .adv-row { flex-wrap:wrap; gap:.4rem; }
+.adv-tactics button { flex:1 1 110px; min-height:40px; }
+@media(max-width:700px) { .adv-tactics { padding:.45rem; } .adv-tactics button { min-height:44px; } }
