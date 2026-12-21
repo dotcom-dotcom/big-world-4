@@ -12,7 +12,7 @@ import { availableNodeIds, enterNode, completeNode, resolveNonCombatNode, startR
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import type { RunState } from './types.ts';
 import { ADVENTURE_ACTS } from './config.ts';
-import { generateMap } from './mapGenerator.ts';
+import { generateWorld } from './worldGenerator.ts';
 
 export type Session =
   | { kind: 'map'; run: RunState }
@@ -141,7 +141,7 @@ export function nextAct(session: Session): Session {
   const index = ADVENTURE_ACTS.findIndex(act => act.id === run.actId);
   const act = index >= 0 ? ADVENTURE_ACTS[index + 1] : undefined;
   if (!act) return session;
-  const map = generateMap(run.seed, act);
+  const map = generateWorld(run.seed, act);
   return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], status: 'active' } };
 }
 
