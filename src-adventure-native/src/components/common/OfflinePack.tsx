@@ -22,7 +22,7 @@ export function OfflinePack() {
   const [error, setError] = useState(false);
   useEffect(() => {
     let mounted = true;
-    requestPack('OFFLINE_STATUS', m => { if (mounted && m.type === 'status') setReady(!!m.ready); }).catch(() => {});
+    requestPack('OFFLINE_STATUS', m => { if (mounted && m.type === 'status') { setReady(!!m.ready); if (!m.ready && navigator.onLine) { setBusy(true); requestPack('DOWNLOAD_OFFLINE', result => { if (!mounted) return; if (result.type === 'progress') setProgress(result.total ? Math.round(100 * (result.done ?? 0) / result.total) : 0); if (result.type === 'done') { setReady(true); setBusy(false); setProgress(100); } if (result.type === 'error') { setError(true); setBusy(false); } }).catch(() => { if (mounted) { setError(true); setBusy(false); } }); } } }).catch(() => {});
     return () => { mounted = false; };
   }, []);
   const download = async () => {
