@@ -511,6 +511,7 @@ export function playCard(
   }
 
   const map = getCardMap(cards);
+  next.lastMinigame = undefined;
   for (const effect of card.effects) {
     resolveEffect(next, effect, 'player', map);
     if (next.result || next.enemy.hp <= 0) break;
