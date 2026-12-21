@@ -75,6 +75,12 @@ export function playHandCard(session: Session, cardId: string): PlayOutcome {
     if (after.player.block > battle.player.block) lines.push(`You gain ${after.player.block - battle.player.block} Block.`);
     if (after.player.hp > battle.player.hp) lines.push(`You heal ${after.player.hp - battle.player.hp} HP.`);
     if (after.player.hp < battle.player.hp) lines.push(`You lose ${battle.player.hp - after.player.hp} HP.`);
+    const mini = after.lastMinigame;
+    if (mini && JSON.stringify(mini) !== JSON.stringify(battle.lastMinigame)) {
+      lines.push(mini.kind === 'dice'
+        ? 'Dice roll: ' + mini.rolls.join(' + ') + ' = ' + mini.total + '.'
+        : 'Coin flip: ' + mini.face + '.');
+    }
   }
   return { session: { ...session, run, enemy, battle: after, log: keep(session.log, ...lines) } };
 }
