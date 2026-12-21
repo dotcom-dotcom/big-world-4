@@ -15,6 +15,7 @@ import { ShopScreen } from './screens/ShopScreen.tsx';
 import type { ScreenId } from './types/navigation.ts';
 import type { GameSettings } from './types/settings.ts';
 import { RealmIllustration } from './components/common/RealmIllustration.tsx';
+import { InstallApp } from './components/common/InstallApp.tsx';
 import { LanguageProvider, useI18n } from './i18n.tsx';
 
 function AppContent(): ReactElement {
@@ -59,6 +60,7 @@ function AppContent(): ReactElement {
         <button type="button" className={language === "vi" ? "is-active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}>VI</button>
         <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}>EN</button>
       </div>
+      <div className="install-app-entry"><InstallApp /></div>
       {!started ? (
         <main className={`title-screen ${entering ? 'title-screen--entering' : ''}`}>
           <div className="title-screen__sigil" aria-hidden="true">✧</div>
