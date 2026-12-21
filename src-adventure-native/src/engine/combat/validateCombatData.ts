@@ -22,7 +22,7 @@ const STATUS_CAPS: Record<StatusId, number> = {
   regeneration: 10, weak: 2, vulnerable: 2, silence: 2, strength: 10, thorns: 3,
 };
 const TIMED_STATUSES = new Set<StatusId>(['weak', 'vulnerable', 'silence', 'strength']);
-const PLAYER_ONLY_EFFECTS = new Set<CardEffect['kind']>(['draw', 'gain_energy', 'add_power']);
+const PLAYER_ONLY_EFFECTS = new Set<CardEffect['kind']>(['draw', 'gain_energy', 'add_power', 'roll_damage', 'coin_flip', 'slayer_damage', 'combo_damage', 'status_damage', 'detonate_poison', 'shield_bash', 'steal_block', 'charge_damage']);
 
 export interface ValidationIssue {
   path: string;
@@ -80,6 +80,62 @@ function validateEffects(
         break;
       case 'fortify':
         if (effect.target !== 'self' || !Number.isInteger(effect.amount) || effect.amount < 1 || effect.amount > 15) issue(issues, at, 'Invalid fortify.');
+        break;
+      case 'roll_damage':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Dice damage must target one enemy.');
+        if (!Number.isInteger(effect.diceCount) || effect.diceCount < 1 || effect.diceCount > 4) issue(issues, at, 'Dice count must be from 1 to 4.');
+        if (!Number.isInteger(effect.dieSides) || effect.dieSides < 4 || effect.dieSides > 12) issue(issues, at, 'Dice sides must be from 4 to 12.');
+        if (!Number.isInteger(effect.baseDamage) || effect.baseDamage < 0 || effect.baseDamage > 20) issue(issues, at, 'Base damage must be from 0 to 20.');
+        if (!Number.isInteger(effect.damagePerPoint) || effect.damagePerPoint < 1 || effect.damagePerPoint > 4) issue(issues, at, 'Damage per die point must be from 1 to 4.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported dice damage type.');
+        break;
+      case 'coin_flip':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Coin flip must target one enemy.');
+        for (const value of [effect.headsDamage, effect.tailsDamage]) if (!Number.isInteger(value) || value < 0 || value > 25) issue(issues, at, 'Coin damage must be from 0 to 25.');
+        if (!Number.isInteger(effect.selfDamageOnTails) || effect.selfDamageOnTails < 0 || effect.selfDamageOnTails > 10) issue(issues, at, 'Coin backlash must be from 0 to 10.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported coin-flip damage type.');
+        break;
+      case 'slayer_damage':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Slayer damage must target one enemy.');
+        if (!Number.isInteger(effect.baseDamage) || effect.baseDamage < 1 || effect.baseDamage > 25) issue(issues, at, 'Slayer base damage must be from 1 to 25.');
+        if (!Number.isInteger(effect.damagePerKill) || effect.damagePerKill < 1 || effect.damagePerKill > 5) issue(issues, at, 'Slayer damage per kill must be from 1 to 5.');
+        if (!Number.isInteger(effect.maxBonus) || effect.maxBonus < 0 || effect.maxBonus > 25) issue(issues, at, 'Slayer bonus cap must be from 0 to 25.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported slayer damage type.');
+        break;
+      case 'combo_damage':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Combo damage must target one enemy.');
+        if (!Number.isInteger(effect.baseDamage) || effect.baseDamage < 1 || effect.baseDamage > 20) issue(issues, at, 'Combo base damage must be from 1 to 20.');
+        if (!Number.isInteger(effect.damagePerCard) || effect.damagePerCard < 1 || effect.damagePerCard > 5) issue(issues, at, 'Combo damage per card must be from 1 to 5.');
+        if (!Number.isInteger(effect.maxBonus) || effect.maxBonus < 0 || effect.maxBonus > 20) issue(issues, at, 'Combo bonus cap must be from 0 to 20.');
+        if (!Number.isInteger(effect.hits) || effect.hits < 1 || effect.hits > 4) issue(issues, at, 'Combo hit count must be from 1 to 4.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported combo damage type.');
+        break;
+      case 'status_damage':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Status damage must target one enemy.');
+        if (!Number.isInteger(effect.baseDamage) || effect.baseDamage < 1 || effect.baseDamage > 20) issue(issues, at, 'Status base damage must be from 1 to 20.');
+        if (!Number.isInteger(effect.damagePerStack) || effect.damagePerStack < 1 || effect.damagePerStack > 5) issue(issues, at, 'Status damage per stack must be from 1 to 5.');
+        if (!Number.isInteger(effect.maxBonus) || effect.maxBonus < 0 || effect.maxBonus > 20) issue(issues, at, 'Status damage cap must be from 0 to 20.');
+        if (!['burn', 'poison', 'freeze', 'weak', 'vulnerable'].includes(effect.status)) issue(issues, at, 'Unsupported status for bonus damage.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported status damage type.');
+        break;
+      case 'detonate_poison':
+        if (effect.target !== 'single_enemy' || !Number.isInteger(effect.multiplier) || effect.multiplier < 1 || effect.multiplier > 3) issue(issues, at, 'Invalid poison detonation.');
+        break;
+      case 'shield_bash':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Shield Bash must target one enemy.');
+        if (!Number.isInteger(effect.baseDamage) || effect.baseDamage < 0 || effect.baseDamage > 15) issue(issues, at, 'Shield Bash base damage must be from 0 to 15.');
+        if (!Number.isInteger(effect.blockToSpend) || effect.blockToSpend < 1 || effect.blockToSpend > 20) issue(issues, at, 'Shield Bash Block spend must be from 1 to 20.');
+        if (!Number.isInteger(effect.damagePerBlock) || effect.damagePerBlock < 1 || effect.damagePerBlock > 3) issue(issues, at, 'Shield Bash multiplier must be from 1 to 3.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported Shield Bash damage type.');
+        break;
+      case 'steal_block':
+        if (effect.target !== 'single_enemy' || !Number.isInteger(effect.amount) || effect.amount < 1 || effect.amount > 20) issue(issues, at, 'Invalid block theft amount.');
+        break;
+      case 'charge_damage':
+        if (effect.target !== 'single_enemy') issue(issues, at, 'Charge damage must target one enemy.');
+        if (!Number.isInteger(effect.maxEnergy) || effect.maxEnergy < 1 || effect.maxEnergy > 4) issue(issues, at, 'Energy spend cap must be from 1 to 4.');
+        if (!Number.isInteger(effect.damagePerEnergy) || effect.damagePerEnergy < 1 || effect.damagePerEnergy > 8) issue(issues, at, 'Damage per Energy must be from 1 to 8.');
+        if (!['attack', 'spell'].includes(effect.damageType)) issue(issues, at, 'Unsupported charge damage type.');
         break;
       case 'lose_hp':
         if (effect.target !== 'self') issue(issues, at, 'HP costs must target self.');
