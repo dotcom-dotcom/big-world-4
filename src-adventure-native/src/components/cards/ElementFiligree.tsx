@@ -3,6 +3,7 @@ import type { ElementType, RarityType } from '../../types/card.ts';
 
 const tiers: Record<RarityType, number> = { common: 0, rare: 1, epic: 2, legendary: 3, mythic: 4 };
 const colors: Record<ElementType, [string, string, string, string]> = {
+  noel: ['#173a32', '#b52b45', '#f2c35c', '#fff7df'],
   fire: ['#30100b', '#e8491b', '#ff9a36', '#fff0ae'],
   water: ['#082b49', '#147caf', '#4bd8f4', '#e4ffff'],
   nature: ['#153923', '#38864a', '#8bd34e', '#e2ffc1'],
