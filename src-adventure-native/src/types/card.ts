@@ -5,7 +5,8 @@ export type ElementType =
   | 'lightning'
   | 'earth'
   | 'light'
-  | 'dark';
+  | 'dark'
+  | 'noel';
 
 export type RarityType =
   | 'common'
