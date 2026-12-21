@@ -30,7 +30,7 @@ export function startRun(input: StartRunInput): RunState {
   const map = generateWorld(input.seed, input.config ?? ACT_I_PROVISIONAL);
   return {
     seed: input.seed, actId: map.actId, map, position: null, pending: null, visited: [],
-    runDeck: [...input.deck], hp: maxHp, maxHp, status: 'active',
+    runDeck: [...input.deck], hp: maxHp, maxHp, status: 'active', enemiesDefeated: 0,
   };
 }
 
