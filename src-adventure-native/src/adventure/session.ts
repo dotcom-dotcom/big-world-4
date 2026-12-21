@@ -176,3 +176,53 @@ export function claimEventRisk(session: Session, cardId: string): Session {
   if (next === session) return session;
   return { ...next, run: { ...next.run, hp: next.run.hp - 3 } };
 }
+
+/** Each discovery offers a different trade-off, rather than the same heal/card choice. */
+export function discoveryOptions(session: Session): { label: string; action: 'vitality' | 'scout' | 'purge' | 'gamble'; disabled: boolean }[] {
+  if (session.kind !== 'node') return [];
+  const run = session.run;
+  const story = adventureEventStory(session).title;
+  if (story === 'The enchanted spring') return [
+    { label: 'Drink: recover 6 HP', action: 'vitality', disabled: run.hp >= run.maxHp },
+    { label: 'Bathe: gain 3 maximum HP', action: 'scout', disabled: false },
+  ];
+  if (story === 'The abandoned shrine') return [
+    { label: 'Offer 3 HP: gain 5 maximum HP', action: 'vitality', disabled: run.hp <= 3 },
+    { label: 'Cleanse: remove one random card from this run', action: 'purge', disabled: run.runDeck.length <= 1 },
+  ];
+  if (story === 'The wandering merchant') return [
+    { label: 'Trade 3 HP: remove one random card', action: 'purge', disabled: run.hp <= 3 || run.runDeck.length <= 1 },
+    { label: 'Ask for directions: recover 3 HP', action: 'scout', disabled: false },
+  ];
+  return [
+    { label: 'Open the vault: gamble 3 HP for a random card', action: 'gamble', disabled: run.hp <= 3 || nodeRewardCards(session).length === 0 },
+    { label: 'Leave the seal intact', action: 'scout', disabled: false },
+  ];
+}
+
+export function resolveDiscovery(session: Session, action: 'vitality' | 'scout' | 'purge' | 'gamble'): Session {
+  if (session.kind !== 'node') return session;
+  const run = session.run;
+  if (run.map.nodes[run.pending as string]?.type !== 'event') return session;
+  if (!discoveryOptions(session).some(option => option.action === action && !option.disabled)) return session;
+  const story = adventureEventStory(session).title;
+  let hp = run.hp, maxHp = run.maxHp;
+  let deck = [...run.runDeck];
+  if (story === 'The enchanted spring') {
+    if (action === 'vitality') hp += 6;
+    else { maxHp += 3; hp += 3; }
+  } else if (story === 'The abandoned shrine') {
+    if (action === 'vitality') { hp -= 3; maxHp += 5; hp += 5; }
+    else deck.splice(Math.abs(run.seed + run.visited.length) % deck.length, 1);
+  } else if (story === 'The wandering merchant') {
+    if (action === 'purge') { hp -= 3; deck.splice(Math.abs(run.seed + run.visited.length) % deck.length, 1); }
+    else hp += 3;
+  } else if (action === 'gamble') {
+    const cards = nodeRewardCards(session);
+    if (!cards.length) return session;
+    hp -= 3;
+    deck.push(cards[Math.abs(run.seed + run.visited.length) % cards.length].id);
+  }
+  const next = completeNode({ ...run, maxHp, runDeck: deck }, { playerHp: Math.min(maxHp, hp) });
+  return next.status === 'active' ? { kind: 'map', run: next } : { kind: 'over', run: next };
+}
