@@ -60,11 +60,11 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
   const { t } = useI18n();
   const [filter, setFilter] = useState<CollectionFilter>(INITIAL_FILTER);
   const [showcaseOnly, setShowcaseOnly] = useState<boolean>(false);
-  const [ownedOnly, setOwnedOnly] = useState<boolean>(true);
+  const [ownedOnly, setOwnedOnly] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<OwnedCard | null>(null);
 
   const visibleItems = useMemo(() => {
-    const filtered = filterAndSortCollection(items.filter(item => item.quantity > 0), filter);
+    const filtered = filterAndSortCollection(items.filter(item => !ownedOnly || item.quantity > 0), filter);
     return showcaseOnly
       ? filtered.filter(({ card }) => SHOWCASE_CARD_IDS.has(card.id))
       : filtered;
@@ -76,6 +76,11 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
     <section className="eternal-vault">
       <style>{`
         .vault-element-preview { position:relative; isolation:isolate; }
+        .vault-locked .vault-element-preview__fx { display:none; }
+        .vault-locked .card-frame { filter:grayscale(1) brightness(.48); }
+        .vault-locked .card-frame:hover { filter:grayscale(.8) brightness(.65); }
+        .eternal-vault .card-skill-text, .eternal-vault .card-name, .eternal-vault .card-skill-label { color:#fff8e7; opacity:1; text-shadow:0 1px 3px #000; }
+        .eternal-vault .card-effect-box { background:#17202d; }
         .vault-element-preview__fx { position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden; border-radius:14px; }
         .vault-element-preview__fx svg { width:100%; height:100%; display:block; }
         .vault-fx-bolt { animation:vault-strike 4.8s linear infinite; }
@@ -220,7 +225,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
       ) : (
         <div className="collection-grid vault-grid">
           {visibleItems.map((item) => (
-            <div key={item.card.id} className="vault-element-preview">
+            <div key={item.card.id} className={`vault-element-preview ${item.quantity === 0 ? "vault-locked" : ""}`}>
               <div className="vault-element-preview__fx" aria-hidden="true"><VaultCardFx element={item.card.element} /></div>
               <CardView item={item} onInspect={setSelectedItem} />
             </div>
