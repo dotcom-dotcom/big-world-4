@@ -56,7 +56,7 @@ export function startNodeBattle(run: RunState, cards: readonly CardDefinitionV1[
   const node = pendingCombatNode(run);
   const enemy = encounterFor(run);
   const battle = createBattle({
-    playerMaxHp: run.maxHp, enemy, cards, deck: run.runDeck, randomSeed: nodeSeed(run.seed, `${node.id}:battle`) | 0,
+    playerMaxHp: run.maxHp, enemy, cards, deck: run.runDeck, randomSeed: nodeSeed(run.seed, `${node.id}:battle`) | 0, enemiesDefeated: run.enemiesDefeated ?? 0,
   });
   battle.player.hp = run.hp;
   return { battle, enemy };
