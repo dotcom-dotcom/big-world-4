@@ -1,9 +1,9 @@
 import type { MenuItemConfig } from '../types/navigation.ts';
 export const MAIN_MENU_ITEMS: readonly MenuItemConfig[] = [
-  { id: 'adventure', label: 'Adventure', subtitle: 'Embark on the Whispering Emberwood campaign', badge: 'Act I' },
-  { id: 'collection', label: 'Collection', subtitle: 'Browse elemental cards, rarities & lore', badge: '70 Cards' },
-  { id: 'deck-builder', label: 'Deck Builder', subtitle: 'Forge a deck of up to 29 cards' },
-  { id: 'shop', label: 'The Gilded Exchange', subtitle: 'Trade earned coins for recruitment resources', badge: 'Shop' },
-  { id: 'arena', label: 'Arena', subtitle: 'Ranked duels & seasonal trials', badge: 'Online' },
-  { id: 'settings', label: 'Settings', subtitle: 'Audio, animation pace & controls' },
+  { id: 'adventure', label: 'Adventure', subtitle: 'Explore branching paths, meet travellers and fight monsters', badge: 'Start Here' },
+  { id: 'collection', label: 'Collection', subtitle: 'Browse discovered cards and learn what each one does' },
+  { id: 'deck-builder', label: 'Deck Builder', subtitle: 'Build a deck from cards you actually own' },
+  { id: 'shop', label: 'The Gilded Exchange', subtitle: 'Spend earned coins on supplies and recruitment', badge: 'Shop' },
+  { id: 'arena', label: 'Arena', subtitle: 'Create a room and team up with a friend', badge: 'Rooms' },
+  { id: 'settings', label: 'Settings', subtitle: 'Adjust language, sound and visual comfort' },
 ];
