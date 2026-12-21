@@ -76,9 +76,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "burn",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 5 Attack damage twice.",
+    "effectText": "Deal 5 Attack damage twice. Apply 1 Burn.",
     "loreText": "A practiced blade turns every ember into an opening."
   },
   {
@@ -158,9 +164,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "heal",
         "target": "self",
         "amount": 5
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "burn",
+        "stacks": 2
       }
     ],
-    "effectText": "Deal 14 Spell damage. Heal 5 HP.",
+    "effectText": "Deal 14 Spell damage. Heal 5 HP. Apply 2 Burn.",
     "loreText": "Even the final ash remembers how to rise."
   },
   {
@@ -351,9 +363,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "self",
         "status": "regeneration",
         "stacks": 2
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "regeneration",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 4 Block. Apply 2 Regeneration to yourself.",
+    "effectText": "Gain 4 Block. Apply 2 Regeneration to yourself. Gain 1 additional Regeneration.",
     "loreText": "A small root can split the oldest stone."
   },
   {
@@ -391,9 +409,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "cleanse",
         "target": "self",
         "count": 1
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "regeneration",
+        "stacks": 1
       }
     ],
-    "effectText": "Heal 6 HP. Cleanse 1 debuff.",
+    "effectText": "Heal 6 HP. Cleanse 1 debuff. Gain 1 Regeneration.",
     "loreText": "A thousand springs bloom in a single breath."
   },
   {
@@ -511,9 +535,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 10 Spell damage.",
+    "effectText": "Deal 10 Spell damage. Apply 1 Vulnerable.",
     "loreText": "One spark is all the storm needs."
   },
   {
@@ -607,9 +637,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 3
       }
     ],
-    "effectText": "Deal 6 Attack damage.",
+    "effectText": "Deal 6 Attack damage. Gain 3 Block.",
     "loreText": "A simple strike, older than the mountains."
   },
   {
@@ -690,9 +725,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 5
       }
     ],
-    "effectText": "Deal 15 Attack damage.",
+    "effectText": "Deal 15 Attack damage. Gain 5 Block.",
     "loreText": "Continents move for a single decisive blow."
   },
   {
@@ -738,9 +778,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 2
       }
     ],
-    "effectText": "Deal 6 Spell damage.",
+    "effectText": "Deal 6 Spell damage. Heal 2 HP.",
     "loreText": "The first light needs no witness."
   },
   {
@@ -811,9 +856,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "cleanse",
         "target": "self",
         "count": 1
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 3
       }
     ],
-    "effectText": "Deal 12 Spell damage. Cleanse 1 debuff.",
+    "effectText": "Deal 12 Spell damage. Cleanse 1 debuff. Heal 3 HP.",
     "loreText": "A clear ray cuts through corruption."
   },
   {
@@ -870,9 +920,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 8
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 4
       }
     ],
-    "effectText": "Deal 16 Spell damage. Apply 2 Weak. Gain 8 Block.",
+    "effectText": "Deal 16 Spell damage. Apply 2 Weak. Gain 8 Block. Heal 4 HP.",
     "loreText": "The heavens speak, and even tyrants lower their gaze."
   },
   {
@@ -892,9 +947,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 6 Attack damage.",
+    "effectText": "Deal 6 Attack damage. Apply 1 Weak.",
     "loreText": "A blade drawn from the space between heartbeats."
   },
   {
@@ -977,9 +1038,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "poison",
         "stacks": 2
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 4 Spell damage. Apply 1 Weak and 2 Poison.",
+    "effectText": "Deal 4 Spell damage. Apply 1 Weak and 2 Poison. Apply 1 Vulnerable.",
     "loreText": "The dead know the names of every living fear."
   },
   {
@@ -1025,9 +1092,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 2
       }
     ],
-    "effectText": "Deal 18 Attack damage.",
+    "effectText": "Deal 18 Attack damage. Apply 2 Vulnerable.",
     "loreText": "The last shadow arrives without footsteps."
   },
   {
@@ -1131,9 +1204,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "burn",
         "stacks": 2
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "burn",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 18 Spell damage. Apply 2 Burn.",
+    "effectText": "Deal 18 Spell damage. Apply 2 Burn. Apply 1 additional Burn.",
     "loreText": "A newborn sun falls upon the battlefield."
   },
   {
@@ -1252,9 +1331,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "poison",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 5 Spell damage.",
+    "effectText": "Deal 5 Spell damage. Apply 1 Poison.",
     "loreText": "A golden cloud hides a thousand tiny seeds."
   },
   {
@@ -1274,9 +1359,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "heal",
         "target": "self",
         "amount": 3
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "regeneration",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 7 Block. Heal 3 HP.",
+    "effectText": "Gain 7 Block. Heal 3 HP. Gain 1 Regeneration.",
     "loreText": "The old bark mends what the storm has torn."
   },
   {
@@ -1356,9 +1447,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 5 Spell damage.",
+    "effectText": "Deal 5 Spell damage. Apply 1 Vulnerable.",
     "loreText": "A spark finds the shortest path to its mark."
   },
   {
@@ -1526,9 +1623,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 7
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 3
       }
     ],
-    "effectText": "Deal 17 Spell damage. Gain 7 Block.",
+    "effectText": "Deal 17 Spell damage. Gain 7 Block. Gain 3 additional Block.",
     "loreText": "The fault line opens at the command of kings."
   },
   {
@@ -1548,9 +1650,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 2
       }
     ],
-    "effectText": "Deal 6 Attack damage.",
+    "effectText": "Deal 6 Attack damage. Heal 2 HP.",
     "loreText": "A lantern-bearer leads the lost through the dark."
   },
   {
@@ -1735,9 +1842,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "self",
         "amount": 2,
         "minRemaining": 1
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 2
       }
     ],
-    "effectText": "Deal 20 Spell damage. Lose 2 HP (minimum 1 HP remaining).",
+    "effectText": "Deal 20 Spell damage. Lose 2 HP (minimum 1 HP remaining). Apply 2 Weak.",
     "loreText": "The final dusk demands a price from every star."
   }
   ,...([
