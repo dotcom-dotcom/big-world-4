@@ -7,6 +7,13 @@ interface IconProps {
 
 export function ElementIcon({ element, size = 20 }: { element: ElementType; size?: number }): ReactElement {
   switch (element) {
+    case 'noel':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L14.2 7.5L20 8L15.5 12L17 18L12 15L7 18L8.5 12L4 8L9.8 7.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
+          <path d="M12 17V22M8 20L12 18L16 20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+        </svg>
+      );
     case 'fire':
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
