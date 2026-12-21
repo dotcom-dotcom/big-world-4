@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  adventureEventStory, claimEventRisk, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  adventureEventStory, discoveryOptions, resolveDiscovery, claimEventRisk, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -100,7 +100,13 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
         return (
           <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
             <h2>{NODE_ICON[node.type]} {node.type === 'event' ? t(adventureEventStory(session).title) : t(NODE_LABEL[node.type])}</h2>
-            {node.type === 'rest' ? <>
+            {node.type === 'event' ? <>
+              <p>{t(adventureEventStory(session).description)}</p>
+              <div className="adv-actions">
+                {discoveryOptions(session).map(option => <button key={option.action} type="button" className="fantasy-btn fantasy-btn--primary" disabled={option.disabled} onClick={() => apply(resolveDiscovery(session, option.action))}>{t(option.label)}</button>)}
+                <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => apply(resolveNodeChoice(session, 'leave'))}>{t('Continue')}</button>
+              </div>
+            </> : node.type === 'rest' ? <>
               <p>{t("You rest by a quiet campfire and recover")} {REST_HEAL} HP {t('(never above your maximum).')}</p>
               <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(leaveNode(session))}>{t("Rest and continue")}</button>
             </> : <>
