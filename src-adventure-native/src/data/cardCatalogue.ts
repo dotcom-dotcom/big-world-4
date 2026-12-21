@@ -54,9 +54,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 7
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "strength",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 7 Block.",
+    "effectText": "Gain 7 Block. Gain 1 Strength.",
     "loreText": "Ash gathers where the flame refuses to die."
   },
   {
@@ -187,9 +193,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 6
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 6 Block.",
+    "effectText": "Gain 6 Block. Apply 1 Weak.",
     "loreText": "The river bends rather than breaks against iron."
   },
   {
@@ -209,9 +221,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 8 Attack damage.",
+    "effectText": "Deal 8 Attack damage. Apply 1 Weak.",
     "loreText": "A sudden current leaves no time to brace."
   },
   {
@@ -237,9 +255,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "freeze",
         "stacks": 1
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 3
       }
     ],
-    "effectText": "Deal 4 Spell damage. Apply 1 Freeze.",
+    "effectText": "Deal 4 Spell damage. Apply 1 Freeze. Gain 3 Block.",
     "loreText": "Stillness falls faster than the winter tide."
   },
   {
@@ -259,9 +282,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "draw",
         "target": "self",
         "amount": 1
+      },
+      {
+        "kind": "cleanse",
+        "target": "self",
+        "count": 1
       }
     ],
-    "effectText": "Gain 8 Block. Draw 1 card.",
+    "effectText": "Gain 8 Block. Draw 1 card. Cleanse 1 debuff.",
     "loreText": "The river bends rather than breaks against iron."
   },
   {
@@ -340,9 +368,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "poison",
         "stacks": 2
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 2
       }
     ],
-    "effectText": "Deal 5 Attack damage. Apply 2 Poison.",
+    "effectText": "Deal 5 Attack damage. Apply 2 Poison. Heal 2 HP.",
     "loreText": "Every thorn carries the forest's quiet warning."
   },
   {
@@ -387,9 +420,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "poison",
         "stacks": 3
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Apply 3 Poison to the enemy.",
+    "effectText": "Apply 3 Poison to the enemy. Apply 1 Weak.",
     "loreText": "The forest exhales, and the rot begins."
   },
   {
@@ -469,9 +508,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "poison",
         "stacks": 3
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 5
       }
     ],
-    "effectText": "Deal 18 Attack damage. Apply 3 Poison.",
+    "effectText": "Deal 18 Attack damage. Apply 3 Poison. Gain 5 Block.",
     "loreText": "The oldest root remembers the shape of every kingdom."
   },
   {
@@ -491,9 +535,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "draw",
+        "target": "self",
+        "amount": 1
       }
     ],
-    "effectText": "Deal 3 Attack damage twice.",
+    "effectText": "Deal 3 Attack damage twice. Draw 1 card.",
     "loreText": "A flash divides the dark before thunder speaks."
   },
   {
@@ -513,9 +562,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "draw",
         "target": "self",
         "amount": 1
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "strength",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 4 Block. Draw 1 card.",
+    "effectText": "Gain 4 Block. Draw 1 card. Gain 1 Strength.",
     "loreText": "A charged step can turn retreat into momentum."
   },
   {
@@ -615,9 +670,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "draw",
+        "target": "self",
+        "amount": 1
       }
     ],
-    "effectText": "Deal 7 Attack damage three times.",
+    "effectText": "Deal 7 Attack damage three times. Draw 1 card.",
     "loreText": "The storm takes a crown from the sky itself."
   },
   {
@@ -659,9 +719,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 8
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "shield",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 8 Block.",
+    "effectText": "Gain 8 Block. Gain 1 Shield.",
     "loreText": "The mountain does not negotiate."
   },
   {
@@ -676,9 +742,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 14
+      },
+      {
+        "kind": "cleanse",
+        "target": "self",
+        "count": 1
       }
     ],
-    "effectText": "Gain 14 Block.",
+    "effectText": "Gain 14 Block. Cleanse 1 debuff.",
     "loreText": "Stone remembers how to stand."
   },
   {
@@ -703,9 +774,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 4
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 8 Spell damage. Gain 4 Block.",
+    "effectText": "Deal 8 Spell damage. Gain 4 Block. Apply 1 Weak.",
     "loreText": "The deep earth answers with a measured tremor."
   },
   {
@@ -805,9 +882,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "cleanse",
         "target": "self",
         "count": 1
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 2
       }
     ],
-    "effectText": "Gain 5 Block. Cleanse 1 debuff.",
+    "effectText": "Gain 5 Block. Cleanse 1 debuff. Heal 2 HP.",
     "loreText": "A quiet radiance drives the shadow back."
   },
   {
@@ -976,9 +1058,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 10
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Lose 2 HP (minimum 1 HP remaining). Gain 10 Block.",
+    "effectText": "Lose 2 HP (minimum 1 HP remaining). Gain 10 Block. Apply 1 Weak.",
     "loreText": "Power is never free beneath the veil."
   },
   {
@@ -1004,9 +1092,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "draw",
         "target": "self",
         "amount": 2
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 1
       }
     ],
-    "effectText": "Lose 3 HP (minimum 1 HP remaining). Request 2 Energy. Draw 2 cards.",
+    "effectText": "Lose 3 HP (minimum 1 HP remaining). Request 2 Energy. Draw 2 cards. Apply 1 Vulnerable.",
     "loreText": "The abyss always pays in full, if you pay first."
   },
   {
@@ -1120,9 +1214,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "burn",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 5 Attack damage.",
+    "effectText": "Deal 5 Attack damage. Apply 1 Burn.",
     "loreText": "A runner carries a coal through the cinder fields."
   },
   {
@@ -1683,9 +1783,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "weak",
         "stacks": 1
+      },
+      {
+        "kind": "cleanse",
+        "target": "self",
+        "count": 1
       }
     ],
-    "effectText": "Deal 8 Spell damage. Apply 1 Weak.",
+    "effectText": "Deal 8 Spell damage. Apply 1 Weak. Cleanse 1 debuff.",
     "loreText": "The dawn reveals every flaw in the wicked."
   },
   {
@@ -1783,9 +1888,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "poison",
         "stacks": 2
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 6 Spell damage. Apply 2 Poison.",
+    "effectText": "Deal 6 Spell damage. Apply 2 Poison. Apply 1 Weak.",
     "loreText": "A whisper drains the color from living things."
   },
   {
