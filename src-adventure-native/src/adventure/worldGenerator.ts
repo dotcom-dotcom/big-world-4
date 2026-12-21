@@ -30,5 +30,26 @@ export function generateWorld(seed: number, act: ActConfig): AdventureMap {
     const node = candidates.splice(index, 1)[0];
     if (node) node.type = type;
   }
+  // Close some passages to form walls, but never disconnect the world.
+  // A passage can be removed only if another route still connects its endpoints.
+  const reachable = (from: string, to: string): boolean => {
+    const seen = new Set<string>([from]), queue = [from];
+    for (let i = 0; i < queue.length; i++) {
+      const current = queue[i];
+      if (current === to) return true;
+      const adjacent = [...nodes[current].next, ...Object.values(nodes).filter(n => n.next.includes(current)).map(n => n.id)];
+      for (const next of adjacent) if (!seen.has(next)) { seen.add(next); queue.push(next); }
+    }
+    return false;
+  };
+  for (const node of Object.values(nodes)) {
+    if (node.id === start || node.id === boss) continue;
+    for (const target of [...node.next]) {
+      if (target === boss || rng() >= 0.28) continue;
+      const previous = node.next;
+      node.next = previous.filter(id => id !== target);
+      if (!reachable(node.id, target)) node.next = previous;
+    }
+  }
   return { seed, actId: act.id, floors, lanes, nodes, startNodeIds: [start], bossNodeId: boss };
 }
