@@ -142,7 +142,7 @@ export function nextAct(session: Session): Session {
   const act = index >= 0 ? ADVENTURE_ACTS[index + 1] : undefined;
   if (!act) return session;
   const map = generateWorld(run.seed, act);
-  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], status: 'active' } };
+  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], bountyClaimed: false, status: 'active' } };
 }
 
 /** Adventure-only tactical resource: one choice per encounter, never usable while stunned. */
@@ -228,4 +228,15 @@ export function resolveDiscovery(session: Session, action: 'vitality' | 'scout' 
   }
   const next = completeNode({ ...run, maxHp, runDeck: deck }, { playerHp: Math.min(maxHp, hp) });
   return next.status === 'active' ? { kind: 'map', run: next } : { kind: 'over', run: next };
+}
+
+/** A regional bounty rewards exploration and combat, once per act. */
+export function bountyProgress(run: RunState): { fights: number; discoveries: number; ready: boolean } {
+  const fights = run.visited.filter(id => ['combat', 'elite'].includes(run.map.nodes[id]?.type)).length;
+  const discoveries = run.visited.filter(id => ['event', 'treasure'].includes(run.map.nodes[id]?.type)).length;
+  return { fights, discoveries, ready: fights >= 3 && discoveries >= 2 && !run.bountyClaimed };
+}
+export function claimBounty(session: Session): Session {
+  if (session.kind !== 'map' || !bountyProgress(session.run).ready) return session;
+  return { ...session, run: { ...session.run, bountyClaimed: true } };
 }
