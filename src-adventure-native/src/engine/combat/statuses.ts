@@ -3,7 +3,7 @@ import type { StatusId } from '../../types/cardEffects.ts';
 
 export const STATUS_STACK_CAPS: Record<StatusId, number> = {
   burn: 10, poison: 10, freeze: 1, stun: 1, shield: 3,
-  regeneration: 10, weak: 2, vulnerable: 2, silence: 2, strength: 10,
+  regeneration: 10, weak: 2, vulnerable: 2, silence: 2, strength: 10, thorns: 3,
 };
 
 const TIMED_STATUSES = new Set<StatusId>(['weak', 'vulnerable', 'silence', 'strength']);
