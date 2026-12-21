@@ -7,7 +7,6 @@ import {
   CardsIcon,
   CompassIcon,
   DeckIcon,
-  LockIcon,
   SettingsIcon,
 } from '../components/icons/FantasyIcons.tsx';
 
@@ -39,7 +38,11 @@ function renderMenuIcon(id: string): ReactElement {
         </svg>
       );
     case 'arena':
-      return <LockIcon size={22} />;
+      return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 4l5 5m-6 2l3-3m7 12l5-5m-3-3l3 3M8 8l8 8m-2-11l5 5m-12 9l-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
     case 'settings':
     default:
       return <SettingsIcon size={22} />;
