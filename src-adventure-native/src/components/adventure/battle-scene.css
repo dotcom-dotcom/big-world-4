@@ -191,3 +191,27 @@
 .adv-tactics .adv-row { flex-wrap:wrap; gap:.4rem; }
 .adv-tactics button { flex:1 1 110px; min-height:40px; }
 @media(max-width:700px) { .adv-tactics { padding:.45rem; } .adv-tactics button { min-height:44px; } }
+
+/* The deck and hand are one arena grid item. Keep them in the hand row. */
+.adv-battle.adv-battle--cinematic .adv-hand-row {
+  grid-area: hand;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+.adv-battle--cinematic .adv-hand-row .adv-hand {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-x: auto;
+  justify-content: flex-start;
+}
+.adv-battle--cinematic .adv-hand-row .adv-deck-button {
+  flex: 0 0 auto;
+  align-self: center;
+}
+@media (max-width: 700px) {
+  .adv-battle.adv-battle--cinematic .adv-hand-row { gap: 6px; }
+  .adv-battle--cinematic .adv-hand-row .adv-deck-button { max-width: 76px; }
+}
