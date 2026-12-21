@@ -4,7 +4,7 @@ export type EffectTarget = 'self' | 'single_enemy' | 'all_enemies' | 'random_ene
 export type DamageType = 'attack' | 'spell' | 'true';
 export type StatusId =
   | 'burn' | 'poison' | 'freeze' | 'stun' | 'shield'
-  | 'regeneration' | 'weak' | 'vulnerable' | 'silence' | 'strength';
+  | 'regeneration' | 'weak' | 'vulnerable' | 'silence' | 'strength' | 'thorns';
 
 export type CardEffect =
   | {
