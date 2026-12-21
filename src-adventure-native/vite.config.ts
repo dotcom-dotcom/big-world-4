@@ -1,5 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { deflateSync } from 'node:zlib';
 
 // Generate small, dependency-free install icons for the PWA at build time.
@@ -28,8 +31,29 @@ function iconPng(size: number): Buffer {
 export default defineConfig({
   plugins: [react(), {
     name: 'eternal-deck-install-icons',
-    generateBundle() {
+    generateBundle(_options, bundle) {
       for (const size of [192,512]) this.emitFile({type:'asset',fileName:'app-icon-'+size+'.png',source:iconPng(size)});
+      const root = resolve(process.cwd(), '../public');
+      const files: string[] = [];
+      const hash = createHash('sha256');
+      const walk = (dir: string, prefix: string) => {
+        for (const entry of readdirSync(dir, { withFileTypes: true })) {
+          const name = prefix + entry.name;
+          if (entry.isDirectory()) walk(join(dir, entry.name), name + '/');
+          else if (name !== 'sw.js' && name !== 'offline-assets.json') {
+            files.push('/' + name.split('/').map(encodeURIComponent).join('/'));
+            hash.update(name); hash.update(readFileSync(join(dir, entry.name)));
+          }
+        }
+      };
+      walk(root, '');
+      for (const [name, item] of Object.entries(bundle)) {
+        if (name === 'index.html') continue;
+        files.push('/' + name);
+        hash.update(name); hash.update(item.type === 'chunk' ? item.code : item.source);
+      }
+      files.push('/', '/app-icon-192.png', '/app-icon-512.png');
+      this.emitFile({type:'asset',fileName:'offline-assets.json',source:JSON.stringify({version:hash.digest('hex').slice(0,16),urls:[...new Set(files)]})});
     },
     configureServer(server) {
       server.middlewares.use((req,res,next) => {
