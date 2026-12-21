@@ -3,7 +3,7 @@ import type { RarityType } from '../../types/card.ts';
 
 // Each tier removes more of the corners, while leaving the card's text intact.
 const burnSize: Record<RarityType, number> = {
-  common: 1.15, rare: 1.55, epic: 2.0, legendary: 2.5, mythic: 3.0,
+  common: 0.85, rare: 1.05, epic: 1.25, legendary: 1.5, mythic: 1.8,
 };
 const corner: [number, number][] = [
   [0, 0], [42, 0], [37, 4], [31, 3], [27, 9], [23, 7],
