@@ -3,6 +3,15 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "World map": "Bản đồ thế giới",
+  "Current location": "Vị trí hiện tại",
+  "Regional bounty": "Nhiệm vụ khu vực",
+  "Battles": "Trận thắng",
+  "Discoveries": "Khám phá",
+  "Reward claimed": "Đã nhận thưởng",
+  "Claim bounty": "Nhận thưởng nhiệm vụ",
+  "Move to a neighboring location. Explore freely or challenge the boss.": "Di chuyển đến địa điểm lân cận. Tự do khám phá hoặc thách đấu trùm.",
+
   "Drink: recover 6 HP": "Uống: hồi 6 HP",
   "Bathe: gain 3 maximum HP": "Tắm suối: tăng 3 HP tối đa",
   "Offer 3 HP: gain 5 maximum HP": "Hiến 3 HP: tăng 5 HP tối đa",
