@@ -1701,11 +1701,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "kind": "heal",
             "target": "self",
             "amount": 2
-          },
-          {
-            "kind": "cleanse",
-            "target": "self",
-            "count": 1
           }
         ]
       }
