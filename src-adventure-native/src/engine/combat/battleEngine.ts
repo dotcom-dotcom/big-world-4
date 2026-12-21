@@ -201,7 +201,6 @@ function executeEffectCore(
     case 'shield_bash': {
       const spent = Math.min(self.block, effect.blockToSpend);
       self.block -= spent;
-      if (actor === 'player' && spent > 0) emit(state, 'after_block_gained', 'player');
       const amount = effect.baseDamage + spent * effect.damagePerBlock;
       if (amount > 0) resolveCalculatedHit(state, actor, self, opponent, amount, effect.damageType);
       break;
