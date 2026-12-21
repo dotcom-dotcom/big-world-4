@@ -1,3 +1,5 @@
+import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
+import { ChristmasFrame } from '../components/cards/ChristmasFrame.tsx';
 import { useI18n } from '../i18n.tsx';
 import { useMemo, useState, type CSSProperties, type ReactElement } from 'react';
 import { CardArtwork } from '../components/cards/CardArtwork.tsx';
@@ -140,6 +142,14 @@ export function ShopScreen({ onBack, onSaveChange }: ShopScreenProps): ReactElem
               <div className="summon-copy"><span className="shop-kicker">{t(banner === 'standard' ? 'THE WAYFARER GATE' : banner === 'limited' ? 'CHRISTMAS FESTIVAL' : 'THE CELESTIAL GATE')}</span><h2>{t(banner === 'standard' ? 'Standard Recruitment' : banner === 'limited' ? 'Christmas Recruitment' : 'Premium Recruitment')}</h2><p>{t(banner === 'standard' ? 'A balanced pool of the current catalogue. Spend Recruitment Tickets to summon.' : banner === 'limited' ? '12 exclusive winter festival cards. Spend Summoning Crystals to summon.' : 'Spend Summoning Crystals to summon.')}</p><div className="summon-odds"><span>{t("Common")} {'55%'}</span><span>{t("Rare")} {'28%'}</span><span>{t("Epic")} {'12%'}</span><span>{t("Legendary")} {'4%'}</span><span>{t("Mythic")} {'1%'}</span></div></div>
               <div className="summon-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={pulling || (banner === 'standard' ? save.recruitmentTickets < 1 : save.summoningCrystals < 160)} onClick={() => handleSummon(1)}>{t("Summon ×1")} <small>{banner === 'standard' ? t('1 Ticket') : t('160 Crystals')}</small></button><button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={pulling || (banner === 'standard' ? save.recruitmentTickets < 10 : save.summoningCrystals < 1600)} onClick={() => handleSummon(10)}>{t("Summon ×10")} <small>{banner === 'standard' ? t('10 Tickets') : t('1,600 Crystals')}</small></button></div>
             </div>
+          {banner === 'limited' && <section aria-label={t('Christmas featured cards')} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(100px,1fr))',gap:10,margin:'12px 0'}}>
+            {cardDefinitionsV1.filter(card => card.id.startsWith('xmas-')).map(card => <div key={card.id} style={{position:'relative',borderRadius:12,overflow:'hidden',background:'#163a31',padding:10,textAlign:'center',color:'#fff4d5'}}>
+              <ChristmasFrame />
+              <CardArtwork cardId={card.id} cardName={card.name} />
+              <strong style={{display:'block',position:'relative',zIndex:6}}>{card.name}</strong>
+              <small style={{position:'relative',zIndex:6}}>{t(RARITY_LABELS[card.rarity])}</small>
+            </div>)}
+          </section>}
           {pulling && <div className="recruitment-stage shop-summon-stage"><div className="recruitment-orbit orbit-one"/><div className="recruitment-orbit orbit-two"/><div className="recruitment-sigil">✦</div><div className="recruitment-stage-copy"><small>{t("THE PORTAL IS OPEN")}</small><h2>{t("Fate is choosing…")}</h2><p>{t("Your cards are crossing the veil.")}</p></div></div>}
           {pullResults.length > 0 && <section className={`recruitment-results ${revealed ? 'is-visible' : ''}`} aria-live="polite">
             <div className="recruitment-results__head"><div><small>{t("THE PORTAL HAS SPOKEN")}</small><h2>{revealed ? t('Your recruited cards') : t('Summoning…')}</h2></div>{!revealed && <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => { setRevealed(true); setPulling(false); }}>{t("SKIP")}</button>}</div>
