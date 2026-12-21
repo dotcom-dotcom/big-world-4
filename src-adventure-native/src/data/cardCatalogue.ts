@@ -2443,7 +2443,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "effectText": "Deal 20 Spell damage. Lose 2 HP (minimum 1 HP remaining). Apply 2 Weak. Abyss gamble: Heads deals 20 Spell damage; Tails deals 7 and costs 3 HP.",
     "loreText": "The final dusk demands a price from every star."
   }
-]  ,...([
+  ,...([
   {
     "id": "xmas-0",
     "name": "Snowball Strike",
