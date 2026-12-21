@@ -7,43 +7,37 @@ interface MapViewProps {
   map: AdventureMap;
   available: readonly string[];
   visited: readonly string[];
-  onChoose: (nodeId: string) => void;
   position?: string | null;
+  onChoose: (nodeId: string) => void;
 }
 
-const xOf = (map: AdventureMap, lane: number): number => ((lane + 0.5) / map.lanes) * 100;
-const yOf = (map: AdventureMap, floor: number): number => ((map.floors - floor + 0.5) / (map.floors + 1)) * 100;
-
-export function MapView({ map, available, visited, onChoose, position }: MapViewProps): ReactElement {
+/** Top-down world atlas. Only adjacent locations can be entered. */
+export function MapView({ map, available, visited, position, onChoose }: MapViewProps): ReactElement {
   const { t } = useI18n();
   const nodes = Object.values(map.nodes);
-  return (
-    <div className="adv-map" style={{ height: `${(map.floors + 1) * 64}px` }}>
-      <svg className="adv-map__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {nodes.flatMap((node) => node.next.map((id) => {
-          const target = map.nodes[id];
-          const walked = visited.includes(node.id) && visited.includes(id);
-          return (
-            <line key={`${node.id}-${id}`} x1={xOf(map, node.lane)} y1={yOf(map, node.floor)} x2={xOf(map, target.lane)} y2={yOf(map, target.floor)}
-              className={walked ? 'adv-map__line adv-map__line--walked' : 'adv-map__line'} vectorEffect="non-scaling-stroke" />
-          );
-        }))}
-      </svg>
-      {nodes.map((node) => {
-        const isAvailable = available.includes(node.id);
-        const isVisited = visited.includes(node.id);
-        const state = isAvailable ? 'available' : isVisited ? 'visited' : 'locked';
-        const revealed = isVisited || isAvailable || node.type === 'boss';
-        return (
-          <button key={node.id} type="button" disabled={!isAvailable}
-            className={`adv-node adv-node--${revealed ? node.type : 'unknown'} adv-node--${state}`}
-            style={{ left: `${xOf(map, node.lane)}%`, top: `${yOf(map, node.floor)}%` }}
-            title={`${t(revealed ? NODE_LABEL[node.type] : 'Unknown room')} (floor ${node.floor + 1})`} aria-label={`${t(revealed ? NODE_LABEL[node.type] : 'Unknown room')}, ${t('Floor')} ${node.floor + 1}, ${t(state)}`}
-            onClick={() => onChoose(node.id)}>
-            <span aria-hidden="true">{position === node.id ? '📍' : revealed ? NODE_ICON[node.type] : '?'}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
+  const terrain = (x: number, y: number) => {
+    const n = Math.abs(x * 31 + y * 17 + map.seed) % 7;
+    if (map.actId.includes('frozen')) return n < 3 ? '❄️' : '🏔️';
+    if (map.actId.includes('abyssal')) return n < 3 ? '🌊' : '🪨';
+    if (map.actId.includes('storm')) return n < 3 ? '🌩️' : '⛰️';
+    if (map.actId.includes('solar')) return n < 3 ? '🌻' : '☀️';
+    if (map.actId.includes('void')) return n < 3 ? '🌌' : '🪨';
+    return n < 3 ? '🌲' : n < 5 ? '🌿' : '⛰️';
+  };
+  return <div style={{display:'grid', gridTemplateColumns:`repeat(${map.lanes}, minmax(0, 1fr))`, gap:4, padding:8, borderRadius:14, background:'linear-gradient(160deg,#163c39,#243044)', border:'1px solid #78958b'}} aria-label={t('World map')}>
+    {nodes.sort((a,b) => b.floor-a.floor || a.lane-b.lane).map(node => {
+      const here = position === node.id, open = available.includes(node.id), seen = visited.includes(node.id);
+      const known = here || open || seen || node.type === 'boss';
+      const name = t(known ? NODE_LABEL[node.type] : 'Unknown room');
+      return <button key={node.id} type="button" disabled={!open} onClick={() => onChoose(node.id)}
+        aria-label={here ? t('Current location') : name} title={name}
+        style={{gridColumn:node.lane+1, gridRow:map.floors-node.floor+1, minHeight:48, padding:3, borderRadius:8,
+          border:here ? '2px solid #ffe18b' : open ? '2px solid #8debd2' : '1px solid #536e69',
+          background:here ? '#76592e' : open ? '#285e55' : seen ? '#334e46' : '#243d3e',
+          color:'#fff', opacity:1, cursor:open ? 'pointer' : 'default', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:2}}>
+        <span style={{fontSize:20}}>{here ? '📍' : known ? NODE_ICON[node.type] : terrain(node.lane,node.floor)}</span>
+        <span style={{fontSize:10, lineHeight:1.15, overflowWrap:'anywhere'}}>{here ? t('Current location') : known ? name : '···'}</span>
+      </button>;
+    })}
+  </div>;
 }
