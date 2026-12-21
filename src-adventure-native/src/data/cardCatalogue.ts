@@ -1865,16 +1865,22 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 5,
+        "amount": 4,
         "damageType": "attack",
         "hits": 1,
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 5 Attack damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Deal 4 Attack damage. Apply 1 Weak.",
+    "loreText": "A packed snowball chills the enemy's footing."
   },
   {
     "id": "xmas-1",
@@ -1887,11 +1893,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "gain_block",
         "target": "self",
-        "amount": 6
+        "amount": 4
+      },
+      {
+        "kind": "cleanse",
+        "target": "self",
+        "count": 1
       }
     ],
-    "effectText": "Gain 6 Block.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Gain 4 Block. Cleanse 1 debuff.",
+    "loreText": "A lantern that guides away lingering afflictions."
   },
   {
     "id": "xmas-2",
@@ -1904,11 +1915,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "gain_block",
         "target": "self",
-        "amount": 7
+        "amount": 5
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "strength",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 7 Block.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Gain 5 Block. Gain 1 Strength.",
+    "loreText": "A warm biscuit shield lends courage."
   },
   {
     "id": "xmas-3",
@@ -1921,16 +1938,22 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 8,
+        "amount": 6,
         "damageType": "attack",
         "hits": 1,
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "poison",
+        "stacks": 2
       }
     ],
-    "effectText": "Deal 8 Attack damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Deal 6 Attack damage. Apply 2 Poison.",
+    "loreText": "Holly thorns leave a lingering sting."
   },
   {
     "id": "xmas-4",
@@ -1943,16 +1966,28 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 9,
+        "amount": 7,
         "damageType": "spell",
         "hits": 1,
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 9 Spell damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Deal 7 Spell damage. Apply 1 Weak and 1 Vulnerable.",
+    "loreText": "A midnight melody unsettles its listener."
   },
   {
     "id": "xmas-5",
@@ -1965,16 +2000,21 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 10,
+        "amount": 4,
         "damageType": "attack",
-        "hits": 1,
+        "hits": 2,
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
+      },
+      {
+        "kind": "draw",
+        "target": "self",
+        "amount": 1
       }
     ],
-    "effectText": "Deal 10 Attack damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Deal 4 Attack damage twice. Draw 1 card.",
+    "loreText": "Two ringing sparks herald the next move."
   },
   {
     "id": "xmas-6",
@@ -1987,11 +2027,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "gain_block",
         "target": "self",
-        "amount": 11
+        "amount": 8
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "shield",
+        "stacks": 1
       }
     ],
-    "effectText": "Gain 11 Block.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Gain 8 Block and 1 Shield.",
+    "loreText": "An ice-wrapped gift shelters its bearer."
   },
   {
     "id": "xmas-7",
@@ -2004,11 +2050,22 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "gain_block",
         "target": "self",
-        "amount": 12
+        "amount": 6
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "regeneration",
+        "stacks": 2
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 3
       }
     ],
-    "effectText": "Gain 12 Block.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Gain 6 Block, 2 Regeneration and heal 3 HP.",
+    "loreText": "Evergreen branches mend what winter takes."
   },
   {
     "id": "xmas-8",
@@ -2021,16 +2078,26 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 13,
+        "amount": 10,
         "damageType": "spell",
         "hits": 1,
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 5
+      },
+      {
+        "kind": "cleanse",
+        "target": "self",
+        "count": 1
       }
     ],
-    "effectText": "Deal 13 Spell damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Deal 10 Spell damage. Heal 5 HP. Cleanse 1 debuff.",
+    "loreText": "The winter star shines through wounds and curses."
   },
   {
     "id": "xmas-9",
@@ -2043,11 +2110,22 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "gain_block",
         "target": "self",
-        "amount": 14
+        "amount": 8
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "strength",
+        "stacks": 2
+      },
+      {
+        "kind": "gain_energy",
+        "target": "self",
+        "amount": 1
       }
     ],
-    "effectText": "Gain 14 Block.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Gain 8 Block, 2 Strength and 1 Energy.",
+    "loreText": "The hearth's fire steels the body and spirit."
   },
   {
     "id": "xmas-10",
@@ -2058,6 +2136,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 4,
     "effects": [
       {
+        "kind": "lose_hp",
+        "target": "self",
+        "amount": 3,
+        "minRemaining": 1
+      },
+      {
         "kind": "damage",
         "target": "single_enemy",
         "amount": 15,
@@ -2066,10 +2150,22 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "vulnerable",
+        "stacks": 2
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 15 Spell damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Lose 3 HP (minimum 1). Deal 15 Spell damage. Apply 2 Vulnerable and 1 Weak.",
+    "loreText": "A dangerous bargain buys power at a price."
   },
   {
     "id": "xmas-11",
@@ -2082,16 +2178,31 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 16,
+        "amount": 12,
         "damageType": "spell",
         "hits": 1,
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
+      },
+      {
+        "kind": "heal",
+        "target": "self",
+        "amount": 6
+      },
+      {
+        "kind": "cleanse",
+        "target": "self",
+        "count": 2
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 5
       }
     ],
-    "effectText": "Deal 16 Spell damage.",
-    "loreText": "A relic of the winter festival."
+    "effectText": "Deal 12 Spell damage. Heal 6 HP. Cleanse 2 debuffs. Gain 5 Block.",
+    "loreText": "The aurora washes the battlefield in restorative light."
   }
 ] satisfies CardDefinitionV1[])
 ];
