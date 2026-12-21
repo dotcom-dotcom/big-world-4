@@ -1,7 +1,7 @@
 import type { CardDefinitionV1 } from '../types/cardEffects.ts';
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import { ACT_I_PROVISIONAL, DEFAULT_RUN_MAX_HP, REST_HEAL, type ActConfig } from './config.ts';
-import { generateMap } from './mapGenerator.ts';
+import { generateWorld } from './worldGenerator.ts';
 import type { RunState } from './types.ts';
 
 export interface StartRunInput {
@@ -27,7 +27,7 @@ export function startRun(input: StartRunInput): RunState {
   }
   const maxHp = input.maxHp ?? DEFAULT_RUN_MAX_HP;
   if (!Number.isInteger(maxHp) || maxHp < 1) throw new Error('Run max HP must be a positive integer.');
-  const map = generateMap(input.seed, input.config ?? ACT_I_PROVISIONAL);
+  const map = generateWorld(input.seed, input.config ?? ACT_I_PROVISIONAL);
   return {
     seed: input.seed, actId: map.actId, map, position: null, pending: null, visited: [],
     runDeck: [...input.deck], hp: maxHp, maxHp, status: 'active',
