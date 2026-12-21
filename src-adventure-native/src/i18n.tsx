@@ -5,6 +5,12 @@ export type Language = 'vi' | 'en';
 const VI: Record<string, string> = {
   "Noel": "Noel",
   "noel": "Noel",
+  "Dice result": "Kết quả xúc xắc",
+  "Coin toss": "Tung đồng xu",
+  "Heads": "Ngửa",
+  "Tails": "Sấp",
+  "Enemies defeated:": "Quái đã hạ:",
+
   "Ranger contract": "Hợp đồng trinh sát",
   "Clear two new enemy camps": "Dọn sạch hai trại địch mới",
   "Accept ranger contract": "Nhận nhiệm vụ từ trinh sát",
