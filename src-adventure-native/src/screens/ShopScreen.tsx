@@ -54,13 +54,13 @@ export function ShopScreen({ onBack, onSaveChange }: ShopScreenProps): ReactElem
   };
 
   const handleSummon = (count: 1 | 10) => {
-    if (banner === 'limited' || pulling) return;
+    if (pulling) return;
     const cost = banner === 'standard' ? count : count * 160;
     if (banner === 'standard' && save.recruitmentTickets < count) {
       setNotice({ message: t('Not enough Recruitment Tickets.'), success: false });
       return;
     }
-    if (banner === 'premium' && save.summoningCrystals < cost) {
+    if (banner !== 'standard' && save.summoningCrystals < cost) {
       setNotice({ message: t('Not enough Summoning Crystals.'), success: false });
       return;
     }
@@ -70,7 +70,7 @@ export function ShopScreen({ onBack, onSaveChange }: ShopScreenProps): ReactElem
     let next = { ...save };
     const results: PullResult[] = [];
     for (let i = 0; i < count; i += 1) {
-      const summonBanner = banner === 'standard' ? 'standard' : 'mythic';
+      const summonBanner = banner === 'standard' ? 'standard' : banner === 'limited' ? 'featured' : 'mythic';
       const result = summonCard(summonBanner, next);
       next = result.save;
       results.push(result);
@@ -133,15 +133,13 @@ export function ShopScreen({ onBack, onSaveChange }: ShopScreenProps): ReactElem
           <div className="recruitment-banner-tabs" role="tablist" aria-label={t("Recruitment banners")}>
             <button type="button" role="tab" aria-selected={banner === 'standard'} className={banner === 'standard' ? 'recruitment-banner-tab is-active' : 'recruitment-banner-tab'} onClick={() => { setBanner('standard'); setPullResults([]); setRevealed(false); }}>{t("Standard Recruitment")}</button>
             <button type="button" role="tab" aria-selected={banner === 'premium'} className={banner === 'premium' ? 'recruitment-banner-tab is-active' : 'recruitment-banner-tab'} onClick={() => { setBanner('premium'); setPullResults([]); setRevealed(false); }}>{t("Premium Recruitment")}</button>
-            <button type="button" role="tab" aria-selected={banner === 'limited'} className={banner === 'limited' ? 'recruitment-banner-tab is-active' : 'recruitment-banner-tab'} onClick={() => { setBanner('limited'); setPullResults([]); setRevealed(false); }}>{t("Limited Recruitment")}</button>
+            <button type="button" role="tab" aria-selected={banner === 'limited'} className={banner === 'limited' ? 'recruitment-banner-tab is-active' : 'recruitment-banner-tab'} onClick={() => { setBanner('limited'); setPullResults([]); setRevealed(false); }}>{t("🎄 Christmas Event")}</button>
           </div>
-          {banner === 'limited' ? <div className="limited-banner-panel fantasy-panel"><span className="limited-banner-sigil">✦</span><span className="shop-kicker">{t("EVENT EXCLUSIVE")}</span><h2>{t("Event Recruitment")}</h2><p>{t("Exclusive cards will only appear here during special events. This gate is reserved for future limited banners.")}</p><strong>{t("COMING SOON")}</strong></div> : (
-            <div className={`summon-panel fantasy-panel summon-panel--${banner}`}>
+          <div className={`summon-panel fantasy-panel summon-panel--${banner}`}>
               <div className="summon-art-mark">{banner === 'standard' ? '✧' : '✺'}</div>
-              <div className="summon-copy"><span className="shop-kicker">{t(banner === 'standard' ? 'THE WAYFARER GATE' : 'THE CELESTIAL GATE')}</span><h2>{t(banner === 'standard' ? 'Standard Recruitment' : 'Premium Recruitment')}</h2><p>{t(banner === 'standard' ? 'A balanced pool of the current catalogue. Spend Recruitment Tickets to summon.' : 'A higher chance of rare and powerful cards. Spend Summoning Crystals to summon.')}</p><div className="summon-odds"><span>{t("Common")} {banner === 'standard' ? '65%' : '35%'}</span><span>{t("Rare")} {banner === 'standard' ? '25%' : '35%'}</span><span>{t("Epic")} {banner === 'standard' ? '8%' : '20%'}</span><span>{t("Legendary")} {banner === 'standard' ? '1.8%' : '8%'}</span><span>{t("Mythic")} {banner === 'standard' ? '0.2%' : '2%'}</span></div></div>
+              <div className="summon-copy"><span className="shop-kicker">{t(banner === 'standard' ? 'THE WAYFARER GATE' : banner === 'limited' ? 'CHRISTMAS FESTIVAL' : 'THE CELESTIAL GATE')}</span><h2>{t(banner === 'standard' ? 'Standard Recruitment' : banner === 'limited' ? 'Christmas Recruitment' : 'Premium Recruitment')}</h2><p>{t(banner === 'standard' ? 'A balanced pool of the current catalogue. Spend Recruitment Tickets to summon.' : banner === 'limited' ? '12 exclusive winter festival cards. Spend Summoning Crystals to summon.' : 'Spend Summoning Crystals to summon.')}</p><div className="summon-odds"><span>{t("Common")} {'55%'}</span><span>{t("Rare")} {'28%'}</span><span>{t("Epic")} {'12%'}</span><span>{t("Legendary")} {'4%'}</span><span>{t("Mythic")} {'1%'}</span></div></div>
               <div className="summon-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={pulling || (banner === 'standard' ? save.recruitmentTickets < 1 : save.summoningCrystals < 160)} onClick={() => handleSummon(1)}>{t("Summon ×1")} <small>{banner === 'standard' ? t('1 Ticket') : t('160 Crystals')}</small></button><button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={pulling || (banner === 'standard' ? save.recruitmentTickets < 10 : save.summoningCrystals < 1600)} onClick={() => handleSummon(10)}>{t("Summon ×10")} <small>{banner === 'standard' ? t('10 Tickets') : t('1,600 Crystals')}</small></button></div>
             </div>
-          )}
           {pulling && <div className="recruitment-stage shop-summon-stage"><div className="recruitment-orbit orbit-one"/><div className="recruitment-orbit orbit-two"/><div className="recruitment-sigil">✦</div><div className="recruitment-stage-copy"><small>{t("THE PORTAL IS OPEN")}</small><h2>{t("Fate is choosing…")}</h2><p>{t("Your cards are crossing the veil.")}</p></div></div>}
           {pullResults.length > 0 && <section className={`recruitment-results ${revealed ? 'is-visible' : ''}`} aria-live="polite">
             <div className="recruitment-results__head"><div><small>{t("THE PORTAL HAS SPOKEN")}</small><h2>{revealed ? t('Your recruited cards') : t('Summoning…')}</h2></div>{!revealed && <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => { setRevealed(true); setPulling(false); }}>{t("SKIP")}</button>}</div>
