@@ -34,6 +34,14 @@ export function ElementFiligree({ element, rarity }: { element: ElementType; rar
         </defs>
         <rect width="600" height="360" fill={'url(#' + id + '-wash)'} opacity={0.18 + tier * 0.035} />
 
+        {element === 'noel' && <g opacity={strength}>
+          <path d="M0 18 Q75 65 145 15 T290 18 T435 15 T600 18" fill="none" stroke={bright} strokeWidth="8"/>
+          {[65,155,250,350,445,535].map((x,i) => <g key={x} transform={`translate(${x} ${i%2 ? 34 : 25})`}>
+            <path d="M0 0V18" stroke={pale} strokeWidth="3"/>
+            <circle cy="27" r="12" fill={i%2 ? mid : bright} stroke={pale} strokeWidth="2"/>
+          </g>)}
+          {tier >= 2 && <path d="M0 320 Q65 285 120 325 T250 320 T390 325 T520 320 T600 315 V360 H0Z" fill={pale} opacity=".6"/>}
+        </g>}
         {element === 'fire' && <>
           <ellipse cx="300" cy="328" rx="280" ry="118" fill={'url(#' + id + '-aura)'} />
           <g className="element-filigree__flame" opacity={strength}>
