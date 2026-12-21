@@ -240,17 +240,9 @@ function FestivalArt({ cardId, cardName }: CardArtworkProps): ReactElement {
 /** Lightweight edge sparks; the illustration stays unobstructed and accessible. */
 export function CardArtwork({ cardId, cardName }: CardArtworkProps): ReactElement {
   const element = cardId.split('-')[0];
-  const seed = Array.from(cardId).reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
   return (
     <span className="card-art-stage" data-art-element={element}>
       {cardId.startsWith("xmas-") ? <FestivalArt cardId={cardId} cardName={cardName} /> : <CardArtworkImage cardId={cardId} cardName={cardName} />}
-      <span className="card-art-particles" aria-hidden="true">
-        {Array.from({ length: 12 }, (_, i) => {
-          const x = i < 6 ? 3 + ((seed + i * 13) % 15) : 82 + ((seed + i * 7) % 15);
-          const y = 7 + ((seed + i * 29) % 86);
-          return <i key={i} style={{ left: x + '%', top: y + '%', animationDelay: -(i * .37) + 's', animationDuration: (2.8 + (i % 4) * .45) + 's' }} />;
-        })}
-      </span>
     </span>
   );
 }
