@@ -31,6 +31,10 @@ async function downloadPack() {
   const meta = await caches.open(META);
   const old = await meta.match(POINTER);
   const oldName = old ? PREFIX + await old.text() : null;
+  if (name === oldName && await activeCache()) {
+    broadcast({type:'progress', done:urls.length, total:urls.length});
+    return;
+  }
   const cache = await caches.open(name);
   let done = 0;
   broadcast({type:'progress', done, total:urls.length});
@@ -44,7 +48,9 @@ async function downloadPack() {
     await meta.put(POINTER, new Response(manifest.version));
     // Keep the previous complete pack as a fallback; remove older abandoned packs.
     for (const key of await caches.keys()) {
-      if (key.startsWith(PREFIX) && key !== name && key !== oldName) await caches.delete(key);
+      if (key.startsWith(PREFIX) && key !== name && key !== oldName) {
+        try { await caches.delete(key); } catch {}
+      }
     }
   } catch (error) {
     if (name !== oldName) await caches.delete(name);
