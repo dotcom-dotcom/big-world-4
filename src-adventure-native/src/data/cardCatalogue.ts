@@ -2018,7 +2018,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-0",
     "name": "Snowball Strike",
-    "element": "water",
+    "element": "noel",
     "rarity": "common",
     "cardType": "attack",
     "energyCost": 1,
@@ -2046,7 +2046,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-1",
     "name": "Festive Lantern",
-    "element": "light",
+    "element": "noel",
     "rarity": "common",
     "cardType": "skill",
     "energyCost": 1,
@@ -2068,7 +2068,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-2",
     "name": "Gingerbread Guard",
-    "element": "fire",
+    "element": "noel",
     "rarity": "common",
     "cardType": "skill",
     "energyCost": 1,
@@ -2091,7 +2091,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-3",
     "name": "Holly Whip",
-    "element": "nature",
+    "element": "noel",
     "rarity": "rare",
     "cardType": "attack",
     "energyCost": 2,
@@ -2119,7 +2119,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-4",
     "name": "Midnight Carol",
-    "element": "dark",
+    "element": "noel",
     "rarity": "rare",
     "cardType": "spell",
     "energyCost": 2,
@@ -2153,7 +2153,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-5",
     "name": "Jingle Spark",
-    "element": "lightning",
+    "element": "noel",
     "rarity": "rare",
     "cardType": "attack",
     "energyCost": 2,
@@ -2180,7 +2180,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-6",
     "name": "Frostbound Gift",
-    "element": "water",
+    "element": "noel",
     "rarity": "epic",
     "cardType": "skill",
     "energyCost": 3,
@@ -2203,7 +2203,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-7",
     "name": "Evergreen Wreath",
-    "element": "nature",
+    "element": "noel",
     "rarity": "epic",
     "cardType": "skill",
     "energyCost": 3,
@@ -2231,7 +2231,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-8",
     "name": "Winter Star",
-    "element": "light",
+    "element": "noel",
     "rarity": "legendary",
     "cardType": "spell",
     "energyCost": 3,
@@ -2263,7 +2263,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-9",
     "name": "Yulefire Hearth",
-    "element": "fire",
+    "element": "noel",
     "rarity": "legendary",
     "cardType": "skill",
     "energyCost": 4,
@@ -2291,7 +2291,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-10",
     "name": "Krampus' Bargain",
-    "element": "dark",
+    "element": "noel",
     "rarity": "mythic",
     "cardType": "spell",
     "energyCost": 4,
@@ -2331,7 +2331,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
   {
     "id": "xmas-11",
     "name": "Aurora of Christmas",
-    "element": "light",
+    "element": "noel",
     "rarity": "mythic",
     "cardType": "spell",
     "energyCost": 4,
