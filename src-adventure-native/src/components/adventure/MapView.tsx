@@ -34,7 +34,7 @@ export function MapView({ map, available, visited, onChoose }: MapViewProps): Re
         const state = isAvailable ? 'available' : isVisited ? 'visited' : 'locked';
         return (
           <button key={node.id} type="button" disabled={!isAvailable}
-            className={`adv-node adv-node--${node.type} adv-node--${state}`}
+            className={`adv-node adv-node--${isVisited || node.type === 'boss' ? node.type : 'unknown'} adv-node--${state}`}
             style={{ left: `${xOf(map, node.lane)}%`, top: `${yOf(map, node.floor)}%` }}
             title={`${t(isVisited || node.type === 'boss' ? NODE_LABEL[node.type] : 'Unknown room')} (floor ${node.floor + 1})`} aria-label={`${t(isVisited || node.type === 'boss' ? NODE_LABEL[node.type] : 'Unknown room')}, ${t('Floor')} ${node.floor + 1}, ${t(state)}`}
             onClick={() => onChoose(node.id)}>
