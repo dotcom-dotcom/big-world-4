@@ -3,6 +3,12 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Adventure tactics": "Chiến thuật phiêu lưu",
+  "Choose one tactic per battle.": "Chọn một chiến thuật mỗi trận.",
+  "Guard stance": "Thủ thế",
+  "Recover": "Hồi phục",
+  "Tactic: gain 5 Block.": "Chiến thuật: nhận 5 Giáp.",
+  "Tactic: recover 3 HP.": "Chiến thuật: hồi 3 HP.",
   "Animated background": "Nền động",
   "Choose a landscape for the game": "Chọn phong cảnh cho trò chơi",
   "Mountains and river": "Núi và sông",
