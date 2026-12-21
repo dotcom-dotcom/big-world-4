@@ -162,12 +162,16 @@ function executeEffectCore(
       const heads = generated.value < 0.5;
       state.lastMinigame = { kind: 'coin', face: heads ? 'heads' : 'tails' };
       resolveCalculatedHit(state, actor, self, opponent, heads ? effect.headsDamage : effect.tailsDamage, effect.damageType);
-      if (!heads && effect.selfDamageOnTails > 0 && self.hp > 0) {
-        resolveDirectHit(self, {
-          amount: effect.selfDamageOnTails, damageType: 'spell',
-          scalesWithStrength: false, affectedByWeak: false, affectedByVulnerable: false,
-        });
-        checkTerminal(state);
+      if (!heads && effect.selfDamageOnTails > 0 && self.hp > 1) {
+        // A bad coin result can hurt, but the wager itself cannot be a surprise one-shot.
+        const recoil = Math.min(effect.selfDamageOnTails, self.hp - 1);
+        if (recoil > 0) {
+          resolveDirectHit(self, {
+            amount: recoil, damageType: 'spell',
+            scalesWithStrength: false, affectedByWeak: false, affectedByVulnerable: false,
+          });
+          checkTerminal(state);
+        }
       }
       break;
     }
