@@ -9,6 +9,7 @@ async function activeCache() {
   const version = await meta.match(POINTER);
   return version ? caches.open(PREFIX + await version.text()) : null;
 }
+let downloading = null;
 self.addEventListener('message', event => {
   if (event.data?.type !== 'DOWNLOAD_OFFLINE' && event.data?.type !== 'OFFLINE_STATUS') return;
   const port = event.ports[0];
@@ -18,6 +19,7 @@ self.addEventListener('message', event => {
       if (event.data.type === 'OFFLINE_STATUS') {
         send({type:'status', ready:!!(await activeCache())}); return;
       }
+      if (!downloading) downloading = (async () => {
       const response = await fetch('/offline-assets.json', {cache:'no-store'});
       if (!response.ok) throw new Error('manifest');
       const manifest = await response.json();
@@ -37,6 +39,9 @@ self.addEventListener('message', event => {
       }
       const meta = await caches.open(META);
       await meta.put(POINTER, new Response(manifest.version));
+
+      })().finally(() => { downloading = null; });
+      await downloading;
       send({type:'done'});
     } catch (error) { send({type:'error', message:String(error)}); }
   })());
