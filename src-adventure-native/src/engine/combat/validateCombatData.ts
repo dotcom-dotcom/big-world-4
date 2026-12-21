@@ -188,7 +188,12 @@ export function validateCardDefinitions(cards: readonly CardDefinitionV1[]): Val
     if (!card.name.trim()) issue(issues, path, 'Card name cannot be empty.');
     if (!Number.isInteger(card.energyCost) || card.energyCost < 0 || card.energyCost > 10) issue(issues, path, 'Energy cost must be an integer from 0 to 10.');
     validateEffects(card.effects, `${path}.effects`, issues, powerIds);
-    if (card.cardType === 'attack' && !card.effects.some((effect) => effect.kind === 'damage' && effect.damageType === 'attack')) {
+    const hasAttackDamage = card.effects.some((effect) =>
+      (effect.kind === 'damage' || effect.kind === 'roll_damage' || effect.kind === 'coin_flip' ||
+        effect.kind === 'slayer_damage' || effect.kind === 'combo_damage' || effect.kind === 'status_damage' ||
+        effect.kind === 'shield_bash') && effect.damageType === 'attack'
+    );
+    if (card.cardType === 'attack' && !hasAttackDamage) {
       issue(issues, path, 'Attack cards must contain at least one Attack damage effect.');
     }
     const triggers = card.powerTriggers ?? [];
