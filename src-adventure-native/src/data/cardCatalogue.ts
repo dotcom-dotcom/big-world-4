@@ -338,11 +338,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "target": "self",
             "status": "shield",
             "stacks": 1
+          },
+          {
+            "kind": "cleanse",
+            "target": "self",
+            "count": 1
           }
         ]
       }
     ],
-    "effectText": "Once per battle, at the start of your turn, gain 1 Shield.",
+    "effectText": "Once per battle, at the start of your turn, gain 1 Shield and cleanse 1 debuff.",
     "loreText": "The deep makes one promise, and never breaks it."
   },
   {
@@ -478,11 +483,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "kind": "heal",
             "target": "self",
             "amount": 2
+          },
+          {
+            "kind": "apply_status",
+            "target": "self",
+            "status": "regeneration",
+            "stacks": 1
           }
         ]
       }
     ],
-    "effectText": "At the start of each player turn, heal 2 HP.",
+    "effectText": "At the start of each player turn, heal 2 HP and gain 1 Regeneration.",
     "loreText": "Life returns in circles, never in straight lines."
   },
   {
@@ -620,11 +631,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "kind": "draw",
             "target": "self",
             "amount": 1
+          },
+          {
+            "kind": "apply_status",
+            "target": "single_enemy",
+            "status": "vulnerable",
+            "stacks": 1
           }
         ]
       }
     ],
-    "effectText": "At the start of each player turn, draw 1 additional card.",
+    "effectText": "At the start of each player turn, draw 1 card and apply 1 Vulnerable.",
     "loreText": "The storm gathers thoughts faster than lightning."
   },
   {
@@ -831,11 +848,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "kind": "gain_block",
             "target": "self",
             "amount": 6
+          },
+          {
+            "kind": "apply_status",
+            "target": "self",
+            "status": "shield",
+            "stacks": 1
           }
         ]
       }
     ],
-    "effectText": "At the start of each player turn, gain 6 Block.",
+    "effectText": "At the start of each player turn, gain 6 Block and 1 Shield.",
     "loreText": "The throne is carved from the spine of the world."
   },
   {
@@ -1162,11 +1185,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "kind": "heal",
             "target": "self",
             "amount": 2
+          },
+          {
+            "kind": "apply_status",
+            "target": "single_enemy",
+            "status": "weak",
+            "stacks": 1
           }
         ]
       }
     ],
-    "effectText": "At the end of each player turn, heal 2 HP.",
+    "effectText": "At the end of each player turn, heal 2 HP and apply 1 Weak.",
     "loreText": "Hunger is the only prayer the void remembers."
   },
   {
@@ -1380,11 +1409,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "target": "self",
             "status": "shield",
             "stacks": 1
+          },
+          {
+            "kind": "gain_block",
+            "target": "self",
+            "amount": 2
           }
         ]
       }
     ],
-    "effectText": "At the start of each player turn, gain 1 Shield.",
+    "effectText": "At the start of each player turn, gain 1 Shield and 2 Block.",
     "loreText": "Within still water, one blow loses its meaning."
   },
   {
@@ -1490,11 +1524,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "target": "single_enemy",
             "status": "poison",
             "stacks": 1
+          },
+          {
+            "kind": "heal",
+            "target": "self",
+            "amount": 1
           }
         ]
       }
     ],
-    "effectText": "At the end of each player turn, apply 1 Poison.",
+    "effectText": "At the end of each player turn, apply 1 Poison and heal 1 HP.",
     "loreText": "A beautiful flower can carry a patient death."
   },
   {
@@ -1600,11 +1639,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "target": "single_enemy",
             "status": "weak",
             "stacks": 1
+          },
+          {
+            "kind": "draw",
+            "target": "self",
+            "amount": 1
           }
         ]
       }
     ],
-    "effectText": "At the end of each player turn, apply 1 Weak to the enemy.",
+    "effectText": "At the end of each player turn, apply 1 Weak and draw 1 card.",
     "loreText": "A live current disrupts every hostile movement."
   },
   {
@@ -1812,11 +1856,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
             "kind": "cleanse",
             "target": "self",
             "count": 1
+          },
+          {
+            "kind": "heal",
+            "target": "self",
+            "amount": 2
           }
         ]
       }
     ],
-    "effectText": "At the start of each player turn, cleanse 1 debuff from yourself.",
+    "effectText": "At the start of each player turn, cleanse 1 debuff and heal 2 HP.",
     "loreText": "Mercy returns with every sunrise."
   },
   {
@@ -1915,19 +1964,20 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         },
         "effects": [
           {
-            "kind": "heal",
-            "target": "self",
-            "amount": 1
-          },
-          {
             "kind": "gain_block",
             "target": "self",
             "amount": 3
+          },
+          {
+            "kind": "apply_status",
+            "target": "single_enemy",
+            "status": "vulnerable",
+            "stacks": 1
           }
         ]
       }
     ],
-    "effectText": "At the end of each player turn, heal 1 HP and gain 3 Block.",
+    "effectText": "At the end of each player turn, gain 3 Block and apply 1 Vulnerable.",
     "loreText": "The throne feeds its sovereign from the dark between worlds."
   },
   {
