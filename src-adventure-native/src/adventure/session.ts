@@ -142,7 +142,7 @@ export function nextAct(session: Session): Session {
   const act = index >= 0 ? ADVENTURE_ACTS[index + 1] : undefined;
   if (!act) return session;
   const map = generateWorld(run.seed, act);
-  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], bountyClaimed: false, npcQuest: undefined, status: 'active' } };
+  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], bountyClaimed: false, npcQuest: undefined, courierQuest: undefined, status: 'active' } };
 }
 
 /** Adventure-only tactical resource: one choice per encounter, never usable while stunned. */
@@ -276,4 +276,29 @@ export function claimRangerQuest(session: Session): Session {
   if (session.kind !== 'map' || !rangerQuestProgress(session.run).ready) return session;
   const quest = session.run.npcQuest!;
   return { ...session, run: { ...session.run, npcQuest: { ...quest, status: 'claimed' } } };
+}
+
+/** A roadside courier asks the player to recover a lost parcel from a new cache. */
+export function acceptCourierQuest(session: Session): Session {
+  if (session.kind !== 'node' || session.run.courierQuest) return session;
+  const node = session.run.map.nodes[session.run.pending as string];
+  if (node?.type !== 'event') return session;
+  const next = leaveNode(session);
+  return { ...next, run: { ...next.run, courierQuest: {
+    status: 'active', baseline: [...next.run.visited], origin: node.id,
+  } } };
+}
+
+export function courierQuestReady(run: RunState): boolean {
+  const quest = run.courierQuest;
+  return !!quest && quest.status === 'active' && run.visited.some(id =>
+    !quest.baseline.includes(id) && run.map.nodes[id]?.type === 'treasure');
+}
+
+export function claimCourierQuest(session: Session): Session {
+  if (session.kind !== 'map' || !courierQuestReady(session.run)) return session;
+  const quest = session.run.courierQuest!;
+  // Return to the courier to deliver the parcel.
+  if (session.run.position !== quest.origin) return session;
+  return { ...session, run: { ...session.run, courierQuest: { ...quest, status: 'claimed' } } };
 }
