@@ -3,6 +3,14 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Drink: recover 6 HP": "Uống: hồi 6 HP",
+  "Bathe: gain 3 maximum HP": "Tắm suối: tăng 3 HP tối đa",
+  "Offer 3 HP: gain 5 maximum HP": "Hiến 3 HP: tăng 5 HP tối đa",
+  "Cleanse: remove one random card from this run": "Thanh tẩy: bỏ ngẫu nhiên 1 thẻ khỏi bộ bài chuyến đi",
+  "Trade 3 HP: remove one random card": "Đổi 3 HP: bỏ ngẫu nhiên 1 thẻ",
+  "Ask for directions: recover 3 HP": "Hỏi đường: hồi 3 HP",
+  "Open the vault: gamble 3 HP for a random card": "Mở hầm: đổi 3 HP lấy một thẻ ngẫu nhiên",
+  "Leave the seal intact": "Giữ nguyên phong ấn",
   "Unknown room": "Phòng chưa khám phá",
   "The abandoned shrine": "Đền thờ bỏ hoang",
   "A cracked shrine hums with power. Offer blood to claim a card, or rest in its light.": "Ngôi đền nứt vỡ đang phát ra năng lượng. Đổi sinh lực lấy thẻ hoặc nghỉ ngơi trong ánh sáng.",
