@@ -2213,7 +2213,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       }
     ],
-    "effectText": "Gain 5 Block and 2 Thorns. Each Attack hit absorbed by your Block deals 2 Spell damage back and consumes 1 Thorns.",
+    "effectText": "Gain 5 Block and 2 Thorns. Each Attack hit absorbed by your Block retaliates for your current Thorns (2, then 1), consuming 1 Thorns.",
     "loreText": "A warm biscuit shield lends courage."
   },
   {
@@ -2425,7 +2425,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Pay 3 HP (you must remain above 1 HP). Flip a coin: Heads deals 16 Spell damage; Tails deals 5 and costs up to 3 more HP (minimum 1 remains).",
+    "effectText": "Pay 3 HP (you need at least 4 HP before playing). Flip a coin: Heads deals 16 Spell damage; Tails deals 5 and costs up to 3 more HP, but cannot reduce you below 1 HP.",
     "loreText": "A dangerous bargain buys power at a price."
   },
   {
