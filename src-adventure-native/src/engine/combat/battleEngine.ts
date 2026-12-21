@@ -102,6 +102,18 @@ function executeEffectCore(
           affectedByWeak: effect.affectedByWeak,
           affectedByVulnerable: effect.affectedByVulnerable,
         });
+        // Counterstrike only when Block absorbs an Attack; spell retaliation cannot chain.
+        if (effect.damageType === 'attack' && result.blockLost > 0) {
+          const thorns = target.statuses.thorns?.stacks ?? 0;
+          if (thorns > 0 && self.hp > 0) {
+            removeStatus(target, 'thorns', 1);
+            const reflected = resolveDirectHit(self, {
+              amount: thorns, damageType: 'spell', scalesWithStrength: false,
+              affectedByWeak: false, affectedByVulnerable: false,
+            });
+            if (actor === 'enemy' && reflected.hpLost > 0) emit(state, 'after_damage_dealt', 'player');
+          }
+        }
         if (actor === 'player' && result.hpLost > 0) emit(state, 'after_damage_dealt', 'player');
         checkTerminal(state);
         if (state.result) break;
