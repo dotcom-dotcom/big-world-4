@@ -764,9 +764,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "cleanse",
         "target": "self",
         "count": 1
+      },
+      {
+        "kind": "fortify",
+        "target": "self",
+        "amount": 8
       }
     ],
-    "effectText": "Gain 14 Block. Cleanse 1 debuff.",
+    "effectText": "Gain 14 Block. Cleanse 1 debuff. Convert 8 Block into 1 Shield if available.",
     "loreText": "Stone remembers how to stand."
   },
   {
@@ -1221,9 +1226,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "single_enemy",
         "status": "vulnerable",
         "stacks": 2
+      },
+      {
+        "kind": "lifesteal",
+        "target": "single_enemy",
+        "amount": 5
       }
     ],
-    "effectText": "Deal 18 Attack damage. Apply 2 Vulnerable.",
+    "effectText": "Deal 18 Attack damage. Apply 2 Vulnerable. After the attack, drain up to 5 HP from the enemy and heal for HP actually lost.",
     "loreText": "The last shadow arrives without footsteps."
   },
   {
@@ -1332,16 +1342,15 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "apply_status",
         "target": "single_enemy",
         "status": "burn",
-        "stacks": 2
+        "stacks": 3
       },
       {
-        "kind": "apply_status",
+        "kind": "detonate_burn",
         "target": "single_enemy",
-        "status": "burn",
-        "stacks": 1
+        "multiplier": 2
       }
     ],
-    "effectText": "Deal 18 Spell damage. Apply 2 Burn. Apply 1 additional Burn.",
+    "effectText": "Deal 18 Spell damage. Apply 3 Burn, then consume all Burn to deal twice its stacks as Spell damage.",
     "loreText": "A newborn sun falls upon the battlefield."
   },
   {
@@ -1772,9 +1781,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 3
+      },
+      {
+        "kind": "fortify",
+        "target": "self",
+        "amount": 8
       }
     ],
-    "effectText": "Deal 17 Spell damage. Gain 7 Block. Gain 3 additional Block.",
+    "effectText": "Deal 17 Spell damage. Gain 7 Block. Gain 3 additional Block. Convert 8 Block into 1 Shield if available.",
     "loreText": "The fault line opens at the command of kings."
   },
   {
@@ -1909,9 +1923,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 6
+      },
+      {
+        "kind": "lifesteal",
+        "target": "single_enemy",
+        "amount": 3
       }
     ],
-    "effectText": "Lose 1 HP (minimum 1 HP remaining). Gain 6 Block.",
+    "effectText": "Lose 1 HP (minimum 1 HP remaining). Gain 6 Block. After paying the HP cost, drain up to 3 HP from the enemy and heal for HP actually lost.",
     "loreText": "The grave accepts even the smallest offering."
   },
   {
