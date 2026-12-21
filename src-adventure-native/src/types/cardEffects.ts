@@ -20,6 +20,15 @@ export type CardEffect =
   | { kind: 'lifesteal'; target: 'single_enemy'; amount: number }
   | { kind: 'detonate_burn'; target: 'single_enemy'; multiplier: number }
   | { kind: 'fortify'; target: 'self'; amount: number }
+  | { kind: 'roll_damage'; target: 'single_enemy'; diceCount: number; dieSides: number; baseDamage: number; damagePerPoint: number; damageType: 'attack' | 'spell' }
+  | { kind: 'coin_flip'; target: 'single_enemy'; headsDamage: number; tailsDamage: number; selfDamageOnTails: number }
+  | { kind: 'slayer_damage'; target: 'single_enemy'; baseDamage: number; damagePerKill: number; maxBonus: number; damageType: 'attack' | 'spell' }
+  | { kind: 'combo_damage'; target: 'single_enemy'; baseDamage: number; damagePerCard: number; maxBonus: number; hits: number; damageType: 'attack' | 'spell' }
+  | { kind: 'status_damage'; target: 'single_enemy'; baseDamage: number; status: 'burn' | 'poison' | 'freeze' | 'weak' | 'vulnerable'; damagePerStack: number; maxBonus: number; damageType: 'attack' | 'spell' }
+  | { kind: 'detonate_poison'; target: 'single_enemy'; multiplier: number }
+  | { kind: 'shield_bash'; target: 'single_enemy'; baseDamage: number; blockToSpend: number; damagePerBlock: number; damageType: 'attack' | 'spell' }
+  | { kind: 'steal_block'; target: 'single_enemy'; amount: number }
+  | { kind: 'charge_damage'; target: 'single_enemy'; maxEnergy: number; damagePerEnergy: number; damageType: 'attack' | 'spell' }
   | { kind: 'lose_hp'; target: 'self'; amount: number; minRemaining: number }
   | { kind: 'gain_block'; target: 'self'; amount: number }
   | { kind: 'heal'; target: 'self'; amount: number }
