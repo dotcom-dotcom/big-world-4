@@ -72,6 +72,15 @@ function validateEffects(
           issue(issues, at, 'True damage cannot scale with Strength or be modified by Weak/Vulnerable.');
         }
         break;
+      case 'lifesteal':
+        if (effect.target !== 'single_enemy' || !Number.isInteger(effect.amount) || effect.amount < 1 || effect.amount > 15) issue(issues, at, 'Invalid lifesteal.');
+        break;
+      case 'detonate_burn':
+        if (effect.target !== 'single_enemy' || !Number.isInteger(effect.multiplier) || effect.multiplier < 1 || effect.multiplier > 3) issue(issues, at, 'Invalid burn detonation.');
+        break;
+      case 'fortify':
+        if (effect.target !== 'self' || !Number.isInteger(effect.amount) || effect.amount < 1 || effect.amount > 15) issue(issues, at, 'Invalid fortify.');
+        break;
       case 'lose_hp':
         if (effect.target !== 'self') issue(issues, at, 'HP costs must target self.');
         if (!Number.isInteger(effect.amount) || effect.amount < 1 || effect.amount > 30) issue(issues, at, 'HP loss must be an integer from 1 to 30.');
