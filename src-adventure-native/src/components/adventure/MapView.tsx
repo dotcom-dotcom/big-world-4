@@ -8,12 +8,13 @@ interface MapViewProps {
   available: readonly string[];
   visited: readonly string[];
   onChoose: (nodeId: string) => void;
+  position?: string | null;
 }
 
 const xOf = (map: AdventureMap, lane: number): number => ((lane + 0.5) / map.lanes) * 100;
 const yOf = (map: AdventureMap, floor: number): number => ((map.floors - floor + 0.5) / (map.floors + 1)) * 100;
 
-export function MapView({ map, available, visited, onChoose }: MapViewProps): ReactElement {
+export function MapView({ map, available, visited, onChoose, position }: MapViewProps): ReactElement {
   const { t } = useI18n();
   const nodes = Object.values(map.nodes);
   return (
@@ -32,13 +33,14 @@ export function MapView({ map, available, visited, onChoose }: MapViewProps): Re
         const isAvailable = available.includes(node.id);
         const isVisited = visited.includes(node.id);
         const state = isAvailable ? 'available' : isVisited ? 'visited' : 'locked';
+        const revealed = isVisited || isAvailable || node.type === 'boss';
         return (
           <button key={node.id} type="button" disabled={!isAvailable}
-            className={`adv-node adv-node--${isVisited || node.type === 'boss' ? node.type : 'unknown'} adv-node--${state}`}
+            className={`adv-node adv-node--${revealed ? node.type : 'unknown'} adv-node--${state}`}
             style={{ left: `${xOf(map, node.lane)}%`, top: `${yOf(map, node.floor)}%` }}
-            title={`${t(isVisited || node.type === 'boss' ? NODE_LABEL[node.type] : 'Unknown room')} (floor ${node.floor + 1})`} aria-label={`${t(isVisited || node.type === 'boss' ? NODE_LABEL[node.type] : 'Unknown room')}, ${t('Floor')} ${node.floor + 1}, ${t(state)}`}
+            title={`${t(revealed ? NODE_LABEL[node.type] : 'Unknown room')} (floor ${node.floor + 1})`} aria-label={`${t(revealed ? NODE_LABEL[node.type] : 'Unknown room')}, ${t('Floor')} ${node.floor + 1}, ${t(state)}`}
             onClick={() => onChoose(node.id)}>
-            <span aria-hidden="true">{isVisited || node.type === 'boss' ? NODE_ICON[node.type] : '?'}</span>
+            <span aria-hidden="true">{position === node.id ? '📍' : revealed ? NODE_ICON[node.type] : '?'}</span>
           </button>
         );
       })}
