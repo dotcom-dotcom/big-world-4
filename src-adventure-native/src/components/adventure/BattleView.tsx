@@ -11,6 +11,7 @@ import type { CardDefinitionV1, EnemyDefinitionV1 } from '../../types/cardEffect
 import type { BattleState, CombatantState } from '../../types/combat.ts';
 import type { Session } from '../../adventure/session.ts';
 import { canPlay } from '../../adventure/session.ts';
+import { COMBO_RECIPES } from '../../engine/combat/comboCatalogue.ts';
 
 interface BattleViewProps {
   session: Extract<Session, { kind: 'battle' }>;
@@ -170,6 +171,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
   const intent = getCurrentEnemyIntent(battle, enemy);
   const attackTotal = intent.effects.reduce((sum, effect) => sum + (effect.kind === 'damage' ? effect.amount * effect.hits : 0), 0);
   const over = battle.result !== undefined;
+  const activeCombo = battle.lastCombo?.turn === battle.turn ? COMBO_RECIPES.find(combo => combo.id === battle.lastCombo?.id) : undefined;
   const locked = over || battle.playerActionSkipped || castingCard !== null;
 
   const playCardWithAnimation = (card: CardDefinitionV1): void => {
@@ -192,6 +194,9 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         <h2>{enemy.name}</h2>
         <Bar value={battle.enemy.hp} max={battle.enemy.maxHp} kind="enemy" />
         <div className="adv-row">{battle.enemy.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.enemy.block}</span>}<Statuses who={battle.enemy} /></div>
+        {activeCombo && battle.lastCombo && <div className="adv-combo-live" role="status" aria-live="polite">
+          <span aria-hidden="true">⚡</span><div><strong>{t(activeCombo.name)}</strong><small>{t('Combo activated')} · +{battle.lastCombo.bonusDamage} {t('bonus damage')}</small></div>
+        </div>
         {battle.lastMinigame && <div className="adv-minigame-result" role="status" aria-live="polite" style={{margin:'10px auto',padding:'9px 14px',maxWidth:420,borderRadius:12,border:'1px solid #f0cd77',background:'linear-gradient(135deg,#251d38ee,#143b49ee)',color:'#fff4d5',textAlign:'center',fontWeight:800,boxShadow:'0 4px 18px #0007'}}>
           {battle.lastMinigame.kind === 'dice'
             ? <>🎲 {t('Dice result')}: {battle.lastMinigame.rolls.join(' + ')} = {battle.lastMinigame.total} ({battle.lastMinigame.rolls.length}d{battle.lastMinigame.sides})</>

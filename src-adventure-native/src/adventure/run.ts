@@ -38,15 +38,13 @@ export function startRun(input: StartRunInput): RunState {
 export function availableNodeIds(run: RunState): string[] {
   if (run.status !== 'active' || run.pending !== null) return [];
   if (run.position === null) return [...run.map.startNodeIds];
-  // The world is bidirectional: explored locations remain available for travel.
   const current = run.map.nodes[run.position];
-  const neighbours = [...current.next, ...Object.values(run.map.nodes)
-    .filter(node => node.next.includes(current.id)).map(node => node.id)];
-  return [...new Set(neighbours)].filter(id => id !== run.position);
+  return current.next.filter(id => !run.visited.includes(id));
 }
 
 export function enterNode(run: RunState, nodeId: string): RunState {
-  if (!availableNodeIds(run).includes(nodeId)) throw new Error(`Node ${nodeId} cannot be entered now.`);
+  if (run.visited.includes(nodeId)) throw new Error('This location has already been cleared.');
+  if (!availableNodeIds(run).includes(nodeId)) throw new Error(`Node ${nodeId} is not connected to the current path.`);
   return { ...run, runDeck: [...run.runDeck], visited: [...run.visited], pending: nodeId };
 }
 

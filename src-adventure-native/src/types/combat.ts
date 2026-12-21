@@ -1,4 +1,5 @@
 import type { CardDefinitionV1, PowerEvent, StatusId } from './cardEffects.ts';
+import type { ElementType } from './card.ts';
 
 export type BattlePhase = 'player_action' | 'enemy_action' | 'ended';
 export type BattleResult = 'victory' | 'defeat';
@@ -42,6 +43,9 @@ export interface BattleState {
   enemy: CombatantState;
   energy: TurnEnergy;
   cardsCommittedThisTurn: number;
+  lastPlayedElement?: ElementType;
+  comboTriggeredThisTurn?: boolean;
+  lastCombo?: { id: string; bonusDamage: number; turn: number };
   drawPile: string[];
   hand: string[];
   discardPile: string[];

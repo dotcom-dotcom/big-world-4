@@ -14,6 +14,9 @@ import { MapView } from '../components/adventure/MapView.tsx';
 import { NODE_ICON, NODE_LABEL } from '../components/adventure/nodeInfo.ts';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
 import { recordDailyActivity } from '../engine/dailyMissions.ts';
+import { COMBO_RECIPES } from '../engine/combat/comboCatalogue.ts';
+import { loadDiscoveredCombos, recordDiscoveredCombo } from '../engine/combat/comboBookStorage.ts';
+import { ComboBookModal } from '../components/adventure/ComboBookModal.tsx';
 
 interface AdventureScreenProps {
   ownedQuantities: Readonly<Record<string, number>>;
@@ -51,6 +54,8 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
   const [notice, setNotice] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const [showRunDeck, setShowRunDeck] = useState(false);
+  const [showComboBook, setShowComboBook] = useState(false);
+  const [discoveredCombos, setDiscoveredCombos] = useState<string[]>(() => loadDiscoveredCombos());
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
   const newRun = (): void => { setNotice(''); setConfirmReset(false); setSession(prepareRun(ownedQuantities)); };
@@ -75,12 +80,14 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
         <span>❤️ {run.hp} / {run.maxHp} HP</span>
         <span>🃏 {run.runDeck.length} {t('cards')}</span>
         <button type="button" className="fantasy-btn fantasy-btn--ghost adv-run__deck-button" onClick={() => setShowRunDeck(true)} aria-haspopup="dialog">📖 {t('Review Run Deck')}</button>
+        <button type="button" className="fantasy-btn fantasy-btn--ghost adv-run__combo-button" onClick={() => setShowComboBook(true)} aria-haspopup="dialog">📚 {t('Combo Book')} <small>{discoveredCombos.length}/{COMBO_RECIPES.length}</small></button>
         <span>🧭 {t('Nodes cleared:')} {run.visited.length}</span>
         <span>🏆 {t('Enemies defeated:')} {run.enemiesDefeated ?? 0}</span>
         <button type="button" className="fantasy-btn" onClick={() => setConfirmReset(true)}>{t("Reset adventure progress")}</button>
       </div>
 
       {showRunDeck && <AdventureDeckModal cardIds={run.runDeck} onClose={() => setShowRunDeck(false)} />}
+      {showComboBook && <ComboBookModal discoveredIds={discoveredCombos} onClose={() => setShowComboBook(false)} />}
       {confirmReset && <div className="fantasy-panel adv-node-panel" role="alertdialog" aria-label={t("Reset adventure progress")}>
         <p>{t("Reset this adventure? Your collection, coins and saved decks will be kept.")}</p>
         <button type="button" className="fantasy-btn" onClick={newRun}>{t("Confirm reset")}</button>
@@ -113,7 +120,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
               {t('Deliver parcel')} · 300 🪙
             </button>}
           </div>}
-          <p className="adv-hint">{t('Move to a neighboring location. Explore freely or challenge the boss.')}</p>
+          <p className="adv-hint">{t('Choose one of the connected paths ahead. Each place can be cleared only once.')}</p>
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
             .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => {
               if (!run.visited.includes(id)) recordDailyActivity('nodesExplored');
@@ -128,6 +135,10 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           onPlay={(id) => {
             const out = playHandCard(session, id);
             if (out.session !== session) recordDailyActivity('cardsPlayed');
+            if (out.session.kind === 'battle' && out.session.battle.lastCombo &&
+                out.session.battle.lastCombo.id !== session.battle.lastCombo?.id) {
+              setDiscoveredCombos(recordDiscoveredCombo(out.session.battle.lastCombo.id));
+            }
             setNotice(out.message ?? '');
             setSession(out.session);
           }}

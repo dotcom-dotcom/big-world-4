@@ -13,6 +13,7 @@ import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import type { RunState } from './types.ts';
 import { ADVENTURE_ACTS } from './config.ts';
 import { generateWorld } from './worldGenerator.ts';
+import { COMBO_RECIPES } from '../engine/combat/comboCatalogue.ts';
 
 export type Session =
   | { kind: 'map'; run: RunState }
@@ -33,9 +34,6 @@ export function reachableNodes(session: Session): string[] {
 
 export function chooseNode(session: Session, nodeId: string): Session {
   if (session.kind !== 'map') throw new Error('Choose a node from the map.');
-  if (session.run.visited.includes(nodeId) && availableNodeIds(session.run).includes(nodeId)) {
-    return { kind: 'map', run: { ...session.run, position: nodeId } };
-  }
   const run = enterNode(session.run, nodeId);
   if (!isCombatNode(run.map.nodes[nodeId])) return { kind: 'node', run };
   const { battle, enemy } = startNodeBattle(run);
@@ -71,6 +69,10 @@ export function playHandCard(session: Session, cardId: string): PlayOutcome {
   const lines = [`You play ${cardOf(cardId).name}.`];
   if (result.cancelledByFreeze) lines.push('Frozen! The attack is cancelled.');
   else {
+    if (after.lastCombo && after.lastCombo.id !== battle.lastCombo?.id) {
+      const recipe = COMBO_RECIPES.find(combo => combo.id === after.lastCombo?.id);
+      if (recipe) lines.push(`Combo! ${recipe.name}: +${recipe.bonusDamage} bonus damage.`);
+    }
     if (after.enemy.hp < battle.enemy.hp) lines.push(`${enemy.name} loses ${battle.enemy.hp - after.enemy.hp} HP.`);
     if (after.player.block > battle.player.block) lines.push(`You gain ${after.player.block - battle.player.block} Block.`);
     if (after.player.hp > battle.player.hp) lines.push(`You heal ${after.player.hp - battle.player.hp} HP.`);

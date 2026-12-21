@@ -66,31 +66,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "loreText": "Ash gathers where the flame refuses to die."
   },
   {
-    "id": "fire-flame-juggler",
-    "name": "Ashen Duelist",
-    "element": "fire",
-    "rarity": "rare",
-    "cardType": "attack",
-    "energyCost": 2,
-    "effects": [
-      {
-        "kind": "combo_damage",
-        "target": "single_enemy",
-        "baseDamage": 2,
-        "damagePerCard": 1,
-        "maxBonus": 4,
-        "hits": 2,
-        "damageType": "attack"
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "burn",
-        "stacks": 1
-      }
+    "id":"fire-flame-juggler","name":"Ashen Duelist","element":"fire","rarity":"rare","cardType":"attack","energyCost":2,
+    "effects":[
+      {"kind":"damage","target":"single_enemy","amount":7,"damageType":"attack","hits":1,"scalesWithStrength":true,"affectedByWeak":true,"affectedByVulnerable":true},
+      {"kind":"apply_status","target":"single_enemy","status":"burn","stacks":1}
     ],
-    "effectText": "Burn 1. Combo: strike twice.",
-    "loreText": "A practiced blade turns every ember into an opening."
+    "effectText":"Deal 7 damage. Burn 1.","loreText":"A practiced blade turns every ember into an opening."
   },
   {
     "id": "fire-scorch-script",
@@ -193,31 +174,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "loreText": "The river bends rather than breaks against iron."
   },
   {
-    "id": "water-riptide-cut",
-    "name": "Riptide Cut",
-    "element": "water",
-    "rarity": "common",
-    "cardType": "attack",
-    "energyCost": 1,
-    "effects": [
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
-      },
-      {
-        "kind": "combo_damage",
-        "target": "single_enemy",
-        "baseDamage": 3,
-        "damagePerCard": 1,
-        "maxBonus": 4,
-        "hits": 1,
-        "damageType": "attack"
-      }
+    "id":"water-riptide-cut","name":"Riptide Cut","element":"water","rarity":"common","cardType":"attack","energyCost":1,
+    "effects":[
+      {"kind":"apply_status","target":"single_enemy","status":"weak","stacks":1},
+      {"kind":"damage","target":"single_enemy","amount":5,"damageType":"attack","hits":1,"scalesWithStrength":true,"affectedByWeak":true,"affectedByVulnerable":true}
     ],
-    "effectText": "Weaken 1. Combo strike.",
-    "loreText": "A sudden current leaves no time to brace."
+    "effectText":"Weaken 1. Deal 5 damage.","loreText":"A sudden current leaves no time to brace."
   },
   {
     "id": "water-frostbind",
@@ -1499,25 +1461,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "loreText": "A live current disrupts every hostile movement."
   },
   {
-    "id": "lightning-stormbreaker",
-    "name": "Stormbreaker",
-    "element": "lightning",
-    "rarity": "legendary",
-    "cardType": "attack",
-    "energyCost": 4,
-    "effects": [
-      {
-        "kind": "combo_damage",
-        "target": "single_enemy",
-        "baseDamage": 2,
-        "damagePerCard": 1,
-        "maxBonus": 5,
-        "hits": 3,
-        "damageType": "attack"
-      }
-    ],
-    "effectText": "Combo: strike three times.",
-    "loreText": "Three thunderclaps announce the end of the storm."
+    "id":"lightning-stormbreaker","name":"Stormbreaker","element":"lightning","rarity":"legendary","cardType":"attack","energyCost":4,
+    "effects":[{"kind":"damage","target":"single_enemy","amount":4,"damageType":"attack","hits":3,"scalesWithStrength":true,"affectedByWeak":true,"affectedByVulnerable":true}],
+    "effectText":"Strike three times for 4 damage.","loreText":"Three thunderclaps announce the end of the storm."
   },
   {
     "id": "earth-gravel-crush",
@@ -1843,31 +1789,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "loreText": "The final dusk demands a price from every star."
   },
   {
-    "id": "xmas-0",
-    "name": "Snowball Strike",
-    "element": "noel",
-    "rarity": "common",
-    "cardType": "attack",
-    "energyCost": 1,
-    "effects": [
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "freeze",
-        "stacks": 1
-      },
-      {
-        "kind": "combo_damage",
-        "target": "single_enemy",
-        "baseDamage": 3,
-        "damagePerCard": 2,
-        "maxBonus": 6,
-        "hits": 1,
-        "damageType": "attack"
-      }
+    "id":"xmas-0","name":"Snowball Strike","element":"noel","rarity":"common","cardType":"attack","energyCost":1,
+    "effects":[
+      {"kind":"apply_status","target":"single_enemy","status":"freeze","stacks":1},
+      {"kind":"damage","target":"single_enemy","amount":5,"damageType":"attack","hits":1,"scalesWithStrength":true,"affectedByWeak":true,"affectedByVulnerable":true}
     ],
-    "effectText": "Freeze 1. Combo adds more damage.",
-    "loreText": "A packed snowball chills the enemy's footing."
+    "effectText":"Freeze 1. Deal 5 damage.","loreText":"A packed snowball chills the enemy's footing."
   },
   {
     "id": "xmas-1",
@@ -1969,30 +1896,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "loreText": "A midnight melody unsettles its listener."
   },
   {
-    "id": "xmas-5",
-    "name": "Jingle Spark",
-    "element": "noel",
-    "rarity": "rare",
-    "cardType": "attack",
-    "energyCost": 2,
-    "effects": [
-      {
-        "kind": "draw",
-        "target": "self",
-        "amount": 1
-      },
-      {
-        "kind": "combo_damage",
-        "target": "single_enemy",
-        "baseDamage": 2,
-        "damagePerCard": 2,
-        "maxBonus": 6,
-        "hits": 2,
-        "damageType": "attack"
-      }
+    "id":"xmas-5","name":"Jingle Spark","element":"noel","rarity":"rare","cardType":"attack","energyCost":2,
+    "effects":[
+      {"kind":"draw","target":"self","amount":1},
+      {"kind":"damage","target":"single_enemy","amount":3,"damageType":"attack","hits":2,"scalesWithStrength":true,"affectedByWeak":true,"affectedByVulnerable":true}
     ],
-    "effectText": "Draw 1. Combo: strike twice.",
-    "loreText": "Two ringing sparks herald the next move."
+    "effectText":"Draw 1. Strike twice for 3 damage.","loreText":"Two ringing sparks herald the next move."
   },
   {
     "id": "xmas-6",

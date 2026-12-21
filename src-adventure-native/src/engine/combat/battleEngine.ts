@@ -20,6 +20,7 @@ import {
 } from './statuses.ts';
 import { validateBattleDeck, validateCardDefinitions, validateEnemyDefinitions } from './validateCombatData.ts';
 import { getPowerTriggerMaximum, getPowerTriggerUsageKey, isPowerEventEligible, MAX_POWER_RESOLUTIONS_PER_ROOT } from './powerQueue.ts';
+import { findCombo } from './comboCatalogue.ts';
 
 const MAX_CARDS_PER_TURN = 30;
 const MAX_HAND_SIZE = 10;
@@ -404,6 +405,9 @@ function beginPlayerTurn(state: BattleState, cards: ReadonlyMap<string, CardDefi
   state.energy = createTurnEnergy();
   if (carriedEnergy > 0) state.energy = grantEnergy(state.energy, carriedEnergy).turn;
   state.cardsCommittedThisTurn = 0;
+  state.lastPlayedElement = undefined;
+  state.comboTriggeredThisTurn = false;
+  state.lastCombo = undefined;
   resolveRegeneration(state.player);
   emit(state, 'player_turn_start', 'player');
   drainPowerQueue(state, cards);
@@ -457,6 +461,7 @@ export function createBattle(setup: BattleSetup): BattleState {
     enemy: { hp: setup.enemy.maxHp, maxHp: setup.enemy.maxHp, block: 0, statuses: {} },
     energy: createTurnEnergy(),
     cardsCommittedThisTurn: 0,
+    comboTriggeredThisTurn: false,
     drawPile,
     hand,
     discardPile: [],
@@ -524,6 +529,18 @@ export function playCard(
   } else if (!next.result && card.cardType !== 'power') {
     emit(next, 'after_card_played', 'player');
     drainPowerQueue(next, map);
+  }
+
+  // Elemental pair combos are global combat rules, not individual card effects.
+  if (!next.result && next.enemy.hp > 0) {
+    const combo = !next.comboTriggeredThisTurn ? findCombo(next.lastPlayedElement, card.element) : undefined;
+    if (combo) {
+      next.comboTriggeredThisTurn = true;
+      next.lastCombo = { id: combo.id, bonusDamage: combo.bonusDamage, turn: next.turn };
+      resolveCalculatedHit(next, 'player', next.player, next.enemy, combo.bonusDamage, 'spell');
+      drainPowerQueue(next, map);
+    }
+    if (!next.result && next.enemy.hp > 0) next.lastPlayedElement = card.element;
   }
 
   if (card.cardType !== 'power') next.discardPile.push(cardId);
