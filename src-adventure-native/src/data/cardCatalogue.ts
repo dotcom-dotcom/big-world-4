@@ -38,7 +38,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Burn. Roll 1d4; add 1 plus the roll as Attack damage.",
+    "effectText": "Burn 1. Roll 1d4 for damage.",
     "loreText": "A spark from the first forge still bites."
   },
   {
@@ -57,17 +57,11 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "apply_status",
         "target": "self",
-        "status": "strength",
-        "stacks": 1
-      },
-      {
-        "kind": "apply_status",
-        "target": "self",
         "status": "thorns",
         "stacks": 1
       }
     ],
-    "effectText": "Gain 7 Block. Gain 1 Strength. Gain 1 Thorns: the next Attack absorbed by your Block retaliates.",
+    "effectText": "Gain 7 Block and 1 Thorns.",
     "loreText": "Ash gathers where the flame refuses to die."
   },
   {
@@ -94,7 +88,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Burn. Combo: each other card played this turn adds 2 damage to each of 2 hits (up to +6).",
+    "effectText": "Burn 1. Combo strengthens both strikes.",
     "loreText": "A practiced blade turns every ember into an opening."
   },
   {
@@ -121,7 +115,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 2 Burn. Deal bonus Spell damage based on the enemy's Burn stacks (up to +6).",
+    "effectText": "Burn 2. Damage rises with the enemy's Burn.",
     "loreText": "Runes flare brighter as the air grows thin."
   },
   {
@@ -148,7 +142,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "The first card you play each turn applies 1 Burn to the enemy.",
+    "effectText": "Your first card each turn applies Burn 1.",
     "loreText": "A coal from the first dawn still beats beneath the ash."
   },
   {
@@ -159,11 +153,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "cardType": "spell",
     "energyCost": 4,
     "effects": [
-      {
-        "kind": "heal",
-        "target": "self",
-        "amount": 5
-      },
       {
         "kind": "apply_status",
         "target": "single_enemy",
@@ -179,7 +168,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Heal 5 HP. Apply 2 Burn. Deal 12 Spell damage plus 1 for each enemy defeated earlier this run (up to +8).",
+    "effectText": "Burn 2. Damage grows with enemy defeats.",
     "loreText": "Even the final ash remembers how to rise."
   },
   {
@@ -196,18 +185,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 6
       },
       {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
-      },
-      {
         "kind": "steal_block",
         "target": "single_enemy",
         "amount": 4
       }
     ],
-    "effectText": "Gain 6 Block. Apply 1 Weak. Steal up to 4 enemy Block and add it to your own.",
+    "effectText": "Gain 6 Block; steal up to 4 enemy Block.",
     "loreText": "The river bends rather than breaks against iron."
   },
   {
@@ -234,7 +217,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Weak. Combo: gain +1 damage for each other card played this turn (up to +4).",
+    "effectText": "Weaken 1. Combo adds damage to your strike.",
     "loreText": "A sudden current leaves no time to brace."
   },
   {
@@ -252,11 +235,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       },
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 3
-      },
-      {
         "kind": "status_damage",
         "target": "single_enemy",
         "baseDamage": 2,
@@ -266,7 +244,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Freeze. Gain 3 Block. Deal 2 Spell damage plus 4 if the enemy is Frozen.",
+    "effectText": "Freeze 1. Deal bonus damage to frozen foes.",
     "loreText": "Stillness falls faster than the winter tide."
   },
   {
@@ -283,22 +261,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 8
       },
       {
-        "kind": "draw",
-        "target": "self",
-        "amount": 1
-      },
-      {
-        "kind": "cleanse",
-        "target": "self",
-        "count": 1
-      },
-      {
         "kind": "steal_block",
         "target": "single_enemy",
         "amount": 6
       }
     ],
-    "effectText": "Gain 8 Block. Draw 1 card. Cleanse 1 debuff. Steal up to 6 enemy Block and add it to your own.",
+    "effectText": "Gain 8 Block; steal up to 6 enemy Block.",
     "loreText": "The river bends rather than breaks against iron."
   },
   {
@@ -324,7 +292,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, gain 4 Block.",
+    "effectText": "At turn start, gain 4 Block.",
     "loreText": "The glacier remembers every blow."
   },
   {
@@ -356,7 +324,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "Once per battle, at the start of your turn, gain 1 Shield and cleanse 1 debuff.",
+    "effectText": "Once per battle: gain Shield and cleanse 1 debuff.",
     "loreText": "The deep makes one promise, and never breaks it."
   },
   {
@@ -374,11 +342,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       },
       {
-        "kind": "heal",
-        "target": "self",
-        "amount": 2
-      },
-      {
         "kind": "status_damage",
         "target": "single_enemy",
         "baseDamage": 2,
@@ -388,7 +351,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 2 Poison. Heal 2 HP. Deal 2 Attack damage plus 1 per Poison stack (up to +8).",
+    "effectText": "Poison 2. Damage rises with the enemy's Poison.",
     "loreText": "Every thorn carries the forest's quiet warning."
   },
   {
@@ -425,7 +388,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 4 Block. Apply 2 Regeneration to yourself. Gain 1 additional Regeneration. Root lash: spend up to 4 of your Block to deal the same amount as Attack damage.",
+    "effectText": "Gain 4 Block and 3 Regeneration.",
     "loreText": "A small root can split the oldest stone."
   },
   {
@@ -443,18 +406,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 3
       },
       {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
-      },
-      {
         "kind": "detonate_poison",
         "target": "single_enemy",
         "multiplier": 1
       }
     ],
-    "effectText": "Apply 3 Poison to the enemy. Apply 1 Weak. Detonate all Poison on the enemy for immediate damage equal to its stacks.",
+    "effectText": "Poison 3, then detonate all Poison.",
     "loreText": "The forest exhales, and the rot begins."
   },
   {
@@ -474,24 +431,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "cleanse",
         "target": "self",
         "count": 1
-      },
-      {
-        "kind": "apply_status",
-        "target": "self",
-        "status": "regeneration",
-        "stacks": 1
-      },
-      {
-        "kind": "status_damage",
-        "target": "single_enemy",
-        "baseDamage": 1,
-        "status": "poison",
-        "damagePerStack": 1,
-        "maxBonus": 6,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Heal 6 HP. Cleanse 1 debuff. Gain 1 Regeneration. Deal 1 Spell damage plus 1 per Poison stack (up to +6).",
+    "effectText": "Heal 6 HP and cleanse 1 debuff.",
     "loreText": "A thousand springs bloom in a single breath."
   },
   {
@@ -523,7 +465,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, heal 2 HP and gain 1 Regeneration.",
+    "effectText": "At turn start, heal 2 and gain Regeneration.",
     "loreText": "Life returns in circles, never in straight lines."
   },
   {
@@ -541,11 +483,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 3
       },
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 5
-      },
-      {
         "kind": "slayer_damage",
         "target": "single_enemy",
         "baseDamage": 12,
@@ -554,7 +491,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 3 Poison. Gain 5 Block. Deal 12 Attack damage plus 1 per enemy defeated earlier this run (up to +8).",
+    "effectText": "Poison 3. Damage grows with enemy defeats.",
     "loreText": "The oldest root remembers the shape of every kingdom."
   },
   {
@@ -580,7 +517,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Draw 1 card. Chain combo: each other card played this turn adds 1 damage to both hits (up to +4).",
+    "effectText": "Draw 1. Combo strengthens two quick hits.",
     "loreText": "A flash divides the dark before thunder speaks."
   },
   {
@@ -597,17 +534,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 4
       },
       {
-        "kind": "draw",
-        "target": "self",
-        "amount": 1
-      },
-      {
-        "kind": "apply_status",
-        "target": "self",
-        "status": "strength",
-        "stacks": 1
-      },
-      {
         "kind": "charge_damage",
         "target": "single_enemy",
         "maxEnergy": 1,
@@ -615,7 +541,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 4 Block. Draw 1 card. Gain 1 Strength. Discharge 1 unspent Energy for 3 Spell damage.",
+    "effectText": "Gain 4 Block; spend 1 Energy for damage.",
     "loreText": "A charged step can turn retreat into momentum."
   },
   {
@@ -642,7 +568,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Vulnerable. Roll 2d4; deal 3 Spell damage plus the total.",
+    "effectText": "Apply Vulnerable 1. Roll 2d4 for damage.",
     "loreText": "One spark is all the storm needs."
   },
   {
@@ -674,7 +600,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, draw 1 card and apply 1 Vulnerable.",
+    "effectText": "At turn start, draw 1 and apply Vulnerable.",
     "loreText": "The storm gathers thoughts faster than lightning."
   },
   {
@@ -700,7 +626,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, request 1 Energy through grantEnergy.",
+    "effectText": "At turn start, gain 1 Energy.",
     "loreText": "A living circuit channels the storm without end."
   },
   {
@@ -726,7 +652,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Draw 1 card. Roll 3d6; deal 4 Attack damage plus the total.",
+    "effectText": "Draw 1. Roll 3d6 for a heavy strike.",
     "loreText": "The storm takes a crown from the sky itself."
   },
   {
@@ -751,7 +677,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 3 Block. Deal 3 Attack damage, then spend up to 3 Block to deal 1 additional damage per Block spent.",
+    "effectText": "Gain 3 Block, then bash with that Block.",
     "loreText": "A simple strike, older than the mountains."
   },
   {
@@ -772,17 +698,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "self",
         "status": "shield",
         "stacks": 1
-      },
-      {
-        "kind": "shield_bash",
-        "target": "single_enemy",
-        "baseDamage": 0,
-        "blockToSpend": 4,
-        "damagePerBlock": 1,
-        "damageType": "attack"
       }
     ],
-    "effectText": "Gain 8 Block and 1 Shield. Deal 1 Attack damage per Block spent (up to 4).",
+    "effectText": "Gain 8 Block and 1 Shield.",
     "loreText": "The mountain does not negotiate."
   },
   {
@@ -799,22 +717,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 14
       },
       {
-        "kind": "cleanse",
-        "target": "self",
-        "count": 1
-      },
-      {
         "kind": "fortify",
         "target": "self",
         "amount": 8
-      },
-      {
-        "kind": "steal_block",
-        "target": "single_enemy",
-        "amount": 3
       }
     ],
-    "effectText": "Gain 14 Block. Cleanse 1 debuff. Convert 8 Block into 1 Shield if available. Seize up to 3 Block from the enemy before fortifying.",
+    "effectText": "Gain 14 Block; convert 8 into Shield.",
     "loreText": "Stone remembers how to stand."
   },
   {
@@ -831,12 +739,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 4
       },
       {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
-      },
-      {
         "kind": "shield_bash",
         "target": "single_enemy",
         "baseDamage": 4,
@@ -845,7 +747,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 4 Block. Apply 1 Weak. Deal 4 Spell damage, then spend up to 4 Block for 1 additional Spell damage each.",
+    "effectText": "Gain 4 Block; spend Block to strike.",
     "loreText": "The deep earth answers with a measured tremor."
   },
   {
@@ -870,7 +772,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 5 Block. Deal 10 Attack damage plus 1 for each enemy defeated earlier this run (up to +6).",
+    "effectText": "Gain 5 Block. Damage grows with enemy defeats.",
     "loreText": "Continents move for a single decisive blow."
   },
   {
@@ -902,7 +804,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, gain 6 Block and 1 Shield.",
+    "effectText": "At turn start, gain 6 Block and Shield.",
     "loreText": "The throne is carved from the spine of the world."
   },
   {
@@ -927,7 +829,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Heal 2 HP. Flip a coin: Heads deals 9 Spell damage; Tails deals 3 and costs 1 HP.",
+    "effectText": "Heal 2 HP. Flip a coin for damage.",
     "loreText": "The first light needs no witness."
   },
   {
@@ -939,11 +841,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 1,
     "effects": [
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 5
-      },
-      {
         "kind": "cleanse",
         "target": "self",
         "count": 1
@@ -952,18 +849,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "heal",
         "target": "self",
         "amount": 2
-      },
-      {
-        "kind": "roll_damage",
-        "target": "single_enemy",
-        "diceCount": 1,
-        "dieSides": 4,
-        "baseDamage": 0,
-        "damagePerPoint": 1,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Gain 5 Block. Cleanse 1 debuff. Heal 2 HP. Roll 1d4; add the result as Spell damage.",
+    "effectText": "Cleanse 1 debuff and heal 2 HP.",
     "loreText": "A quiet radiance drives the shadow back."
   },
   {
@@ -985,17 +873,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "status": "strength",
         "stacks": 2,
         "durationTurns": 1
-      },
-      {
-        "kind": "shield_bash",
-        "target": "single_enemy",
-        "baseDamage": 0,
-        "blockToSpend": 4,
-        "damagePerBlock": 1,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Gain 7 Block and 2 Strength for 1 turn. Spend up to 4 Block to deal 1 Spell damage per Block spent.",
+    "effectText": "Gain 7 Block and Strength 2 this turn.",
     "loreText": "A shield that teaches its bearer to strike."
   },
   {
@@ -1015,18 +895,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "heal",
         "target": "self",
         "amount": 3
-      },
-      {
-        "kind": "status_damage",
-        "target": "single_enemy",
-        "baseDamage": 2,
-        "status": "vulnerable",
-        "damagePerStack": 2,
-        "maxBonus": 6,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Cleanse 1 debuff. Heal 3 HP. Deal 2 Spell damage plus 2 per Vulnerable stack on the enemy (up to +6).",
+    "effectText": "Cleanse 1 debuff and heal 3 HP.",
     "loreText": "A clear ray cuts through corruption."
   },
   {
@@ -1052,7 +923,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "The first time you gain Block each turn, gain 4 additional Block.",
+    "effectText": "Your first Block each turn grants 4 more.",
     "loreText": "Their song turns courage into shelter."
   },
   {
@@ -1070,25 +941,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       },
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 8
-      },
-      {
         "kind": "heal",
         "target": "self",
         "amount": 4
-      },
-      {
-        "kind": "slayer_damage",
-        "target": "single_enemy",
-        "baseDamage": 12,
-        "damagePerKill": 1,
-        "maxBonus": 8,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Apply 2 Weak. Gain 8 Block. Heal 4 HP. Deal 12 Spell damage plus 1 per enemy defeated earlier this run (up to +8).",
+    "effectText": "Weaken 2 and heal 4 HP.",
     "loreText": "The heavens speak, and even tyrants lower their gaze."
   },
   {
@@ -1114,7 +972,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Weak. Gamble: Heads deals 10 Attack damage; Tails deals 4 and costs 1 HP.",
+    "effectText": "Weaken 1. Flip a coin for a risky strike.",
     "loreText": "A blade drawn from the space between heartbeats."
   },
   {
@@ -1135,23 +993,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_block",
         "target": "self",
         "amount": 10
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
-      },
-      {
-        "kind": "shield_bash",
-        "target": "single_enemy",
-        "baseDamage": 0,
-        "blockToSpend": 6,
-        "damagePerBlock": 1,
-        "damageType": "attack"
       }
     ],
-    "effectText": "Lose 2 HP (minimum 1 HP remaining). Gain 10 Block. Apply 1 Weak. Spend up to 6 of the Block you gained to strike back.",
+    "effectText": "Pay 2 HP to gain 10 Block.",
     "loreText": "Power is never free beneath the veil."
   },
   {
@@ -1172,28 +1016,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_energy",
         "target": "self",
         "amount": 2
-      },
-      {
-        "kind": "draw",
-        "target": "self",
-        "amount": 2
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "vulnerable",
-        "stacks": 1
-      },
-      {
-        "kind": "coin_flip",
-        "target": "single_enemy",
-        "headsDamage": 12,
-        "tailsDamage": 3,
-        "selfDamageOnTails": 2,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Lose 3 HP (minimum 1 remaining). Gain 2 Energy, draw 2 cards and apply 1 Vulnerable. Flip a coin: Heads deals 12 Spell damage; Tails deals 3 and costs up to 2 more HP (minimum 1 remains).",
+    "effectText": "Pay 3 HP to gain 2 Energy.",
     "loreText": "The abyss always pays in full, if you pay first."
   },
   {
@@ -1205,32 +1030,10 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 2,
     "effects": [
       {
-        "kind": "damage",
-        "target": "single_enemy",
-        "amount": 4,
-        "damageType": "spell",
-        "hits": 1,
-        "scalesWithStrength": false,
-        "affectedByWeak": false,
-        "affectedByVulnerable": false
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
-      },
-      {
         "kind": "apply_status",
         "target": "single_enemy",
         "status": "poison",
         "stacks": 2
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "vulnerable",
-        "stacks": 1
       },
       {
         "kind": "detonate_poison",
@@ -1238,7 +1041,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 2
       }
     ],
-    "effectText": "Deal 4 Spell damage. Apply 1 Weak, 2 Poison and 1 Vulnerable. Consume all Poison to deal twice its stacks as additional Spell damage.",
+    "effectText": "Poison 2, then detonate it.",
     "loreText": "The dead know the names of every living fear."
   },
   {
@@ -1270,7 +1073,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the end of each player turn, heal 2 HP and apply 1 Weak.",
+    "effectText": "At turn end, heal 2 and apply Weak 1.",
     "loreText": "Hunger is the only prayer the void remembers."
   },
   {
@@ -1291,17 +1094,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "lifesteal",
         "target": "single_enemy",
         "amount": 5
-      },
-      {
-        "kind": "slayer_damage",
-        "target": "single_enemy",
-        "baseDamage": 12,
-        "damagePerKill": 1,
-        "maxBonus": 8,
-        "damageType": "attack"
       }
     ],
-    "effectText": "Apply 2 Vulnerable. Deal 12 Attack damage plus 1 per enemy defeated earlier this run (up to +8), then drain up to 5 HP from the enemy and heal for HP actually lost.",
+    "effectText": "Vulnerable 2; drain up to 5 HP.",
     "loreText": "The last shadow arrives without footsteps."
   },
   {
@@ -1327,7 +1122,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Burn. Flip a coin: Heads deals 9 Attack damage; Tails deals 4 and costs up to 1 HP (minimum 1 remains).",
+    "effectText": "Burn 1. Flip a coin for a strike.",
     "loreText": "A runner carries a coal through the cinder fields."
   },
   {
@@ -1349,16 +1144,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "status": "strength",
         "stacks": 1,
         "durationTurns": 1
-      },
-      {
-        "kind": "charge_damage",
-        "target": "single_enemy",
-        "maxEnergy": 1,
-        "damagePerEnergy": 4,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Gain 9 Block and 1 Strength for 1 turn. Spend up to 1 unspent Energy to deal 4 Spell damage.",
+    "effectText": "Gain 9 Block and Strength 1 this turn.",
     "loreText": "A veil of sparks hides the moment of attack."
   },
   {
@@ -1390,7 +1178,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "The first time you deal damage each turn, apply 1 Burn and gain 2 Block.",
+    "effectText": "First damage each turn adds Burn 1 and Block 2.",
     "loreText": "A deeper furnace turns every strike into heat and shelter."
   },
   {
@@ -1423,7 +1211,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 2
       }
     ],
-    "effectText": "Deal 18 Spell damage. Apply 3 Burn, then consume all Burn to deal twice its stacks as Spell damage.",
+    "effectText": "Deal 18 damage, apply Burn 3, then detonate Burn.",
     "loreText": "A newborn sun falls upon the battlefield."
   },
   {
@@ -1445,7 +1233,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 3
       }
     ],
-    "effectText": "Gain 5 Block. Slip behind the enemy and steal up to 3 Block.",
+    "effectText": "Gain 5 Block; steal up to 3 enemy Block.",
     "loreText": "The mist parts only after the danger has passed."
   },
   {
@@ -1472,7 +1260,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Weak. Deal 2 Attack damage plus 2 per Weak stack on the enemy (up to +4).",
+    "effectText": "Weaken 1. Damage rises with the enemy's Weak.",
     "loreText": "The current pulls strength from the strongest foe."
   },
   {
@@ -1504,7 +1292,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, gain 1 Shield and 2 Block.",
+    "effectText": "At turn start, gain Shield and 2 Block.",
     "loreText": "Within still water, one blow loses its meaning."
   },
   {
@@ -1529,7 +1317,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Heal 6 HP. Deal 12 Spell damage plus 1 per enemy defeated earlier this run (up to +8).",
+    "effectText": "Heal 6 HP. Damage grows with enemy defeats.",
     "loreText": "The ancient sea rises to reclaim its own."
   },
   {
@@ -1556,7 +1344,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Poison. Deal 2 Spell damage plus 1 per Poison stack on the enemy (up to +6).",
+    "effectText": "Poison 1. Damage rises with the enemy's Poison.",
     "loreText": "A golden cloud hides a thousand tiny seeds."
   },
   {
@@ -1573,24 +1361,13 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 7
       },
       {
-        "kind": "heal",
-        "target": "self",
-        "amount": 3
-      },
-      {
-        "kind": "apply_status",
-        "target": "self",
-        "status": "regeneration",
-        "stacks": 1
-      },
-      {
         "kind": "apply_status",
         "target": "self",
         "status": "thorns",
         "stacks": 2
       }
     ],
-    "effectText": "Gain 7 Block. Heal 3 HP. Gain 1 Regeneration. Gain 2 Thorns; the next two Attacks absorbed by Block retaliate.",
+    "effectText": "Gain 7 Block and 2 Thorns.",
     "loreText": "The old bark mends what the storm has torn."
   },
   {
@@ -1622,7 +1399,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the end of each player turn, apply 1 Poison and heal 1 HP.",
+    "effectText": "At turn end, apply Poison 1 and heal 1 HP.",
     "loreText": "A beautiful flower can carry a patient death."
   },
   {
@@ -1634,25 +1411,10 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 4,
     "effects": [
       {
-        "kind": "damage",
-        "target": "single_enemy",
-        "amount": 14,
-        "damageType": "attack",
-        "hits": 1,
-        "scalesWithStrength": true,
-        "affectedByWeak": true,
-        "affectedByVulnerable": true
-      },
-      {
         "kind": "apply_status",
         "target": "single_enemy",
         "status": "poison",
         "stacks": 3
-      },
-      {
-        "kind": "heal",
-        "target": "self",
-        "amount": 3
       },
       {
         "kind": "detonate_poison",
@@ -1660,7 +1422,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 2
       }
     ],
-    "effectText": "Deal 14 Attack damage. Apply 3 Poison and heal 3 HP. Consume all Poison to deal twice its stacks as additional Spell damage.",
+    "effectText": "Poison 3, then detonate it for a burst.",
     "loreText": "The first flower blooms where the final battle ends."
   },
   {
@@ -1686,7 +1448,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Vulnerable. Coin toss: Heads deals 10 Spell damage; Tails deals 3.",
+    "effectText": "Apply Vulnerable 1. Flip a coin for damage.",
     "loreText": "A spark finds the shortest path to its mark."
   },
   {
@@ -1706,16 +1468,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "draw",
         "target": "self",
         "amount": 1
-      },
-      {
-        "kind": "charge_damage",
-        "target": "single_enemy",
-        "maxEnergy": 1,
-        "damagePerEnergy": 4,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Gain 1 Energy and draw 1 card. Spend up to 1 unspent Energy to deal 4 Spell damage.",
+    "effectText": "Gain 1 Energy and draw 1 card.",
     "loreText": "The body becomes a vessel for one more instant."
   },
   {
@@ -1747,7 +1502,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the end of each player turn, apply 1 Weak and draw 1 card.",
+    "effectText": "At turn end, apply Weak 1 and draw 1.",
     "loreText": "A live current disrupts every hostile movement."
   },
   {
@@ -1768,7 +1523,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Storm chain: each other card played this turn adds 1 damage to each of 3 hits (up to +5).",
+    "effectText": "Combo strengthens three rapid strikes.",
     "loreText": "Three thunderclaps announce the end of the storm."
   },
   {
@@ -1789,7 +1544,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Roll 1d6; deal 2 plus the roll as Attack damage.",
+    "effectText": "Roll 1d6 for extra damage.",
     "loreText": "Even loose stone can break a shield."
   },
   {
@@ -1814,7 +1569,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 12 Block. Spend up to 8 Block to deal 1 Attack damage per Block spent.",
+    "effectText": "Gain 12 Block; spend up to 8 to strike.",
     "loreText": "Iron roots anchor the bearer against the quake."
   },
   {
@@ -1847,7 +1602,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, gain 3 Block and 1 Strength for 1 affected turn.",
+    "effectText": "At turn start, gain 3 Block and Strength 1.",
     "loreText": "A mountain yields ground only to gather strength."
   },
   {
@@ -1882,7 +1637,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Deal 17 Spell damage. Gain 10 Block, convert 8 Block into 1 Shield if possible, then spend up to 5 remaining Block to deal 1 Spell damage per Block spent.",
+    "effectText": "Gain 10 Block; convert 8 into Shield.",
     "loreText": "The fault line opens at the command of kings."
   },
   {
@@ -1907,7 +1662,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Heal 2 HP. Flip a coin: Heads deals 9 Attack damage; Tails deals 2.",
+    "effectText": "Heal 2 HP. Flip a coin for a strike.",
     "loreText": "A lantern-bearer leads the lost through the dark."
   },
   {
@@ -1925,11 +1680,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       },
       {
-        "kind": "cleanse",
-        "target": "self",
-        "count": 1
-      },
-      {
         "kind": "status_damage",
         "target": "single_enemy",
         "baseDamage": 2,
@@ -1939,7 +1689,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Weak and cleanse 1 debuff. Deal 2 Spell damage plus 2 per Weak stack on the enemy (up to +4).",
+    "effectText": "Weaken 1; strike harder against weakened foes.",
     "loreText": "The dawn reveals every flaw in the wicked."
   },
   {
@@ -1970,7 +1720,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the start of each player turn, cleanse 1 debuff and heal 2 HP.",
+    "effectText": "At turn start, cleanse 1 and heal 2 HP.",
     "loreText": "Mercy returns with every sunrise."
   },
   {
@@ -1991,17 +1741,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "target": "self",
         "status": "shield",
         "stacks": 1
-      },
-      {
-        "kind": "shield_bash",
-        "target": "single_enemy",
-        "baseDamage": 0,
-        "blockToSpend": 6,
-        "damagePerBlock": 1,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Gain 12 Block and 1 Shield. Spend up to 6 Block to deal 1 Spell damage per Block spent.",
+    "effectText": "Gain 12 Block and 1 Shield.",
     "loreText": "A seraph spreads its wings over the final refuge."
   },
   {
@@ -2019,25 +1761,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "minRemaining": 1
       },
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 6
-      },
-      {
         "kind": "lifesteal",
         "target": "single_enemy",
         "amount": 3
-      },
-      {
-        "kind": "slayer_damage",
-        "target": "single_enemy",
-        "baseDamage": 2,
-        "damagePerKill": 1,
-        "maxBonus": 6,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Lose 1 HP (minimum 1 remaining) and gain 6 Block. Drain up to 3 HP from the enemy and heal for HP actually lost. Deal +1 Spell damage per enemy defeated earlier this run (up to +6).",
+    "effectText": "Pay 1 HP to drain up to 3 HP.",
     "loreText": "The grave accepts even the smallest offering."
   },
   {
@@ -2049,26 +1778,10 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 2,
     "effects": [
       {
-        "kind": "damage",
-        "target": "single_enemy",
-        "amount": 6,
-        "damageType": "spell",
-        "hits": 1,
-        "scalesWithStrength": false,
-        "affectedByWeak": false,
-        "affectedByVulnerable": false
-      },
-      {
         "kind": "apply_status",
         "target": "single_enemy",
         "status": "poison",
         "stacks": 2
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
       },
       {
         "kind": "detonate_poison",
@@ -2076,7 +1789,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 1
       }
     ],
-    "effectText": "Deal 6 Spell damage. Apply 2 Poison and 1 Weak, then consume all Poison to deal additional Spell damage equal to its stacks.",
+    "effectText": "Poison 2, then detonate all Poison.",
     "loreText": "A whisper drains the color from living things."
   },
   {
@@ -2108,7 +1821,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         ]
       }
     ],
-    "effectText": "At the end of each player turn, gain 3 Block and apply 1 Vulnerable.",
+    "effectText": "At turn end, gain 3 Block and apply Vulnerable 1.",
     "loreText": "The throne feeds its sovereign from the dark between worlds."
   },
   {
@@ -2140,7 +1853,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Lose 2 HP (minimum 1 remaining) and apply 2 Weak. Flip a coin: Heads deals 20 Spell damage; Tails deals 7 and costs up to 3 more HP (minimum 1 remains).",
+    "effectText": "Pay 2 HP. Weaken 2 and gamble a strike.",
     "loreText": "The final dusk demands a price from every star."
   }
   ,...([
@@ -2168,7 +1881,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Weak. Roll 1d6; add the roll as Attack damage.",
+    "effectText": "Weaken 1. Roll 1d6 for damage.",
     "loreText": "A packed snowball chills the enemy's footing."
   },
   {
@@ -2190,7 +1903,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 3
       }
     ],
-    "effectText": "Cleanse 1 debuff. Steal up to 3 enemy Block and add it to your Block.",
+    "effectText": "Cleanse 1 debuff; steal up to 3 Block.",
     "loreText": "A lantern that guides away lingering afflictions."
   },
   {
@@ -2213,7 +1926,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       }
     ],
-    "effectText": "Gain 5 Block and 2 Thorns. Each Attack hit absorbed by your Block retaliates for your current Thorns (2, then 1), consuming 1 Thorns.",
+    "effectText": "Gain 5 Block and 2 Thorns.",
     "loreText": "A warm biscuit shield lends courage."
   },
   {
@@ -2240,7 +1953,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 2 Poison. Deal 1 Attack damage plus 2 per Poison stack on the enemy (up to +6).",
+    "effectText": "Poison 2; damage rises with the enemy's Poison.",
     "loreText": "Holly thorns leave a lingering sting."
   },
   {
@@ -2258,12 +1971,6 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       },
       {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "vulnerable",
-        "stacks": 1
-      },
-      {
         "kind": "coin_flip",
         "target": "single_enemy",
         "headsDamage": 9,
@@ -2272,7 +1979,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 2 Weak and 1 Vulnerable. Flip a coin: Heads deals 9 Spell damage; Tails deals 2 and costs up to 1 HP (minimum 1 remains).",
+    "effectText": "Weaken 2. A coin flip decides Spell damage.",
     "loreText": "A midnight melody unsettles its listener."
   },
   {
@@ -2298,7 +2005,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Draw 1 card. Combo: each other card played this turn adds 2 damage to each of 2 Attack hits (up to +6).",
+    "effectText": "Draw 1. Combo strengthens two strikes.",
     "loreText": "Two ringing sparks herald the next move."
   },
   {
@@ -2321,7 +2028,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 5
       }
     ],
-    "effectText": "Gain 1 Shield. Steal up to 5 enemy Block and add it to your Block.",
+    "effectText": "Gain Shield; steal up to 5 enemy Block.",
     "loreText": "An ice-wrapped gift shelters its bearer."
   },
   {
@@ -2345,7 +2052,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       }
     ],
-    "effectText": "Gain 2 Regeneration and 1 Thorns. Your next Attack hit absorbed by Block retaliates for 1 Spell damage.",
+    "effectText": "Gain Regeneration 2 and Thorns 1.",
     "loreText": "Evergreen branches mend what winter takes."
   },
   {
@@ -2370,7 +2077,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Cleanse 1 debuff. Deal 8 Spell damage plus 1 per enemy defeated earlier this run (up to +8).",
+    "effectText": "Cleanse 1; damage grows with enemy defeats.",
     "loreText": "The winter star shines through wounds and curses."
   },
   {
@@ -2390,16 +2097,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "gain_energy",
         "target": "self",
         "amount": 1
-      },
-      {
-        "kind": "charge_damage",
-        "target": "single_enemy",
-        "maxEnergy": 1,
-        "damagePerEnergy": 3,
-        "damageType": "spell"
       }
     ],
-    "effectText": "Gain 5 Block and 1 Energy. Spend up to 1 unspent Energy to deal 3 Spell damage.",
+    "effectText": "Gain 5 Block and 1 Energy.",
     "loreText": "The hearth's fire steels the body and spirit."
   },
   {
@@ -2425,7 +2125,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Pay 3 HP (you need at least 4 HP before playing). Flip a coin: Heads deals 16 Spell damage; Tails deals 5 and costs up to 3 more HP, but cannot reduce you below 1 HP.",
+    "effectText": "Pay 3 HP. Flip a coin for a heavy strike.",
     "loreText": "A dangerous bargain buys power at a price."
   },
   {
@@ -2451,7 +2151,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Cleanse 1 debuff. Roll 2d4; deal 1 plus the total as Spell damage.",
+    "effectText": "Cleanse 1. Roll 2d4 for damage.",
     "loreText": "The aurora washes the battlefield in restorative light."
   }
 ] satisfies CardDefinitionV1[])
