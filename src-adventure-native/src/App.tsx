@@ -1,23 +1,33 @@
 import { AutoOfflinePack } from './components/common/OfflinePack.tsx';
-import { useEffect, useMemo, useState, type ReactElement, type CSSProperties } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState, type ReactElement, type CSSProperties } from 'react';
 import { CARD_CATALOGUE } from './data/cardCatalogue.ts';
 import { getCollectionSummary } from './engine/cardRules.ts';
 import { completeStarterRecruitment, loadStarterProgress, openStarterPack, saveStarterProgress, type StarterPackId } from './engine/starterRecruitment.ts';
 import { loadSettings, saveSettings } from './engine/settingsStorage.ts';
 import { loadShopSave, saveShopSave } from './engine/shopStorage.ts';
-import { AdventureScreen } from './screens/AdventureScreen.tsx';
-import { CollectionScreen } from './screens/CollectionScreen.tsx';
-import { DeckBuilderScreen } from './screens/DeckBuilderScreen.tsx';
-import { MainMenuScreen } from './screens/MainMenuScreen.tsx';
-import { SettingsScreen } from './screens/SettingsScreen.tsx';
-import { StarterRecruitmentScreen } from './screens/StarterRecruitmentScreen.tsx';
-import { ArenaScreen } from './screens/ArenaScreen.tsx';
-import { ShopScreen } from './screens/ShopScreen.tsx';
+
+
+
+
+
+
+
+
 import type { ScreenId } from './types/navigation.ts';
 import type { GameSettings } from './types/settings.ts';
 import { RealmIllustration } from './components/common/RealmIllustration.tsx';
 import { InstallApp } from './components/common/InstallApp.tsx';
 import { LanguageProvider, useI18n } from './i18n.tsx';
+
+
+const AdventureScreen = lazy(() => import('./screens/AdventureScreen.tsx').then(({ AdventureScreen }) => ({ default: AdventureScreen })));
+const CollectionScreen = lazy(() => import('./screens/CollectionScreen.tsx').then(({ CollectionScreen }) => ({ default: CollectionScreen })));
+const DeckBuilderScreen = lazy(() => import('./screens/DeckBuilderScreen.tsx').then(({ DeckBuilderScreen }) => ({ default: DeckBuilderScreen })));
+const MainMenuScreen = lazy(() => import('./screens/MainMenuScreen.tsx').then(({ MainMenuScreen }) => ({ default: MainMenuScreen })));
+const SettingsScreen = lazy(() => import('./screens/SettingsScreen.tsx').then(({ SettingsScreen }) => ({ default: SettingsScreen })));
+const StarterRecruitmentScreen = lazy(() => import('./screens/StarterRecruitmentScreen.tsx').then(({ StarterRecruitmentScreen }) => ({ default: StarterRecruitmentScreen })));
+const ArenaScreen = lazy(() => import('./screens/ArenaScreen.tsx').then(({ ArenaScreen }) => ({ default: ArenaScreen })));
+const ShopScreen = lazy(() => import('./screens/ShopScreen.tsx').then(({ ShopScreen }) => ({ default: ShopScreen })));
 
 function AppContent(): ReactElement {
   const { language, setLanguage, t } = useI18n();
@@ -74,36 +84,40 @@ function AppContent(): ReactElement {
           </button>
         </main>
       ) : !starterProgress.completed ? (
-        <StarterRecruitmentScreen progress={starterProgress}
-          onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
-          onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
+        <Suspense fallback={<div className="screen-loading" role="status">{language === 'vi' ? 'Đang mở hành trình...' : 'Loading your journey...'}</div>}>
+          <StarterRecruitmentScreen progress={starterProgress}
+            onOpenPack={(packId: StarterPackId) => setStarterProgress(openStarterPack(starterProgress, packId))}
+            onContinue={() => { const next = completeStarterRecruitment(starterProgress); saveStarterProgress(next); setStarterProgress(next); }} />
+        </Suspense>
       ) : <div key={activeScreen} className={`screen-enter screen-enter--${activeScreen}`} data-motion={settings.reducedMotion ? 'off' : settings.animationSpeed}>
-        {activeScreen !== 'menu' && <div className="screen-transition" aria-hidden="true">
-          <div className="screen-transition__rings"><i /><i /><i /></div>
-          <div className="screen-transition__sparks">
-            {Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}
-          </div>
-          <div className="screen-transition__sigil">{({ collection: '♜', 'deck-builder': '✦', adventure: '⚔', shop: '✧', arena: '⚔', settings: '⚙', menu: '✦' })[activeScreen]}</div>
-          <div className="screen-transition__name">{(language === 'vi'
-            ? { collection: 'Bộ sưu tập', 'deck-builder': 'Xây dựng bộ bài', adventure: 'Phiêu lưu', shop: 'Thương hội Hoàng Kim', arena: 'Đấu trường', settings: 'Cài đặt' }
-            : { collection: 'Collection', 'deck-builder': 'Deck Builder', adventure: 'Adventure', shop: 'Shop', arena: 'Arena', settings: 'Settings' })[activeScreen]}</div>
-        </div>}
-        <RealmIllustration screen={activeScreen} />
-        {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
-        {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
-        {activeScreen === 'adventure' && (
-          <AdventureScreen ownedQuantities={ownedQuantities} onEarnCoins={(amount) => {
-            const current = loadShopSave();
-            const next = { ...current, emberCoins: current.emberCoins + amount };
-            saveShopSave(next);
-            setShopSave(next);
-          }} onBack={() => setActiveScreen('menu')} />
-        )}
-        {activeScreen === 'deck-builder' && <DeckBuilderScreen items={collection} onBack={() => setActiveScreen('menu')} />}
-        {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
-        {activeScreen === 'shop' && <ShopScreen onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
-        {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
-      </div>}
+        <Suspense fallback={<div className="screen-loading" role="status">{language === 'vi' ? 'Đang tải khu vực...' : 'Loading area...'}</div>}>
+          {activeScreen !== 'menu' && <div className="screen-transition" aria-hidden="true">
+            <div className="screen-transition__rings"><i /><i /><i /></div>
+            <div className="screen-transition__sparks">
+              {Array.from({ length: 24 }, (_, i) => <i key={i} style={{ '--i': i } as CSSProperties} />)}
+            </div>
+            <div className="screen-transition__sigil">{({ collection: '♜', 'deck-builder': '✦', adventure: '⚔', shop: '✧', arena: '⚔', settings: '⚙', menu: '✦' })[activeScreen]}</div>
+            <div className="screen-transition__name">{(language === 'vi'
+              ? { collection: 'Bộ sưu tập', 'deck-builder': 'Xây dựng bộ bài', adventure: 'Phiêu lưu', shop: 'Thương hội Hoàng Kim', arena: 'Đấu trường', settings: 'Cài đặt' }
+              : { collection: 'Collection', 'deck-builder': 'Deck Builder', adventure: 'Adventure', shop: 'Shop', arena: 'Arena', settings: 'Settings' })[activeScreen]}</div>
+          </div>}
+          <RealmIllustration screen={activeScreen} />
+          {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} onNavigate={setActiveScreen} />}
+          {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
+          {activeScreen === 'adventure' && (
+            <AdventureScreen ownedQuantities={ownedQuantities} onEarnCoins={(amount) => {
+              const current = loadShopSave();
+              const next = { ...current, emberCoins: current.emberCoins + amount };
+              saveShopSave(next);
+              setShopSave(next);
+            }} onBack={() => setActiveScreen('menu')} />
+          )}
+          {activeScreen === 'deck-builder' && <DeckBuilderScreen items={collection} onBack={() => setActiveScreen('menu')} />}
+          {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
+          {activeScreen === 'shop' && <ShopScreen onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
+          {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
+        </Suspense>
+      </div>
     </div>
   );
 }
