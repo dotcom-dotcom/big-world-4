@@ -1,3 +1,4 @@
+import { OfflinePack } from '../components/common/OfflinePack.tsx';
 import { useI18n } from '../i18n.tsx';
 import type { ReactElement } from 'react';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
@@ -33,6 +34,7 @@ export function SettingsScreen({
         }
       />
 
+      <OfflinePack />
       <div className="settings-grid">
         <div className="fantasy-panel setting-row">
           <div><strong>{t('Language')}</strong><div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{t('Apply language across the game')}</div></div>
