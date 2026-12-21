@@ -1,3 +1,4 @@
+import { ChristmasFrame } from './ChristmasFrame.tsx';
 import { FireScorchedEdge, fireCardCutout } from './FireScorchedEdge.tsx';
 import { NatureBreeze } from './NatureBreeze.tsx';
 import { EarthFloat } from './EarthFloat.tsx';
@@ -46,10 +47,11 @@ export function CardDetailModal({ item, onClose }: CardDetailModalProps): ReactE
         className="card-frame card-frame--modal card-frame--action"
       data-element={card.element}
         data-rarity={card.rarity}
-        style={card.element === "fire" ? { clipPath: fireCardCutout(card.rarity) } : undefined}
+        style={card.element === "fire" && !card.id.startsWith("xmas-") ? { clipPath: fireCardCutout(card.rarity) } : undefined}
       onClick={(event) => event.stopPropagation()}
       >
-          {card.element === "fire" && <FireScorchedEdge rarity={card.rarity} />}
+          {card.id.startsWith("xmas-") && <ChristmasFrame />}
+          {card.element === "fire" && !card.id.startsWith("xmas-") && <FireScorchedEdge rarity={card.rarity} />}
           <div className="card-inner-bezel card-detail-inner">
           <div className="card-detail-heading">
             <span className="energy-crystal" title={`${t("Energy Cost")}: ${card.energyCost}`}>
