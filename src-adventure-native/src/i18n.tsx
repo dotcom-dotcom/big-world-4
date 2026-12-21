@@ -3,6 +3,16 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Unknown room": "Phòng chưa khám phá",
+  "The abandoned shrine": "Đền thờ bỏ hoang",
+  "A cracked shrine hums with power. Offer blood to claim a card, or rest in its light.": "Ngôi đền nứt vỡ đang phát ra năng lượng. Đổi sinh lực lấy thẻ hoặc nghỉ ngơi trong ánh sáng.",
+  "The wandering merchant": "Thương nhân lang thang",
+  "A hooded traveler offers a mysterious card in exchange for a little of your strength.": "Một lữ khách trùm đầu đề nghị đổi thẻ bí ẩn lấy một phần sinh lực.",
+  "The enchanted spring": "Suối phù phép",
+  "A spring glows beneath the roots. Drink to recover, or disturb its magic for a card.": "Dòng suối phát sáng dưới rễ cây. Uống để hồi phục hoặc đánh thức phép thuật để nhận thẻ.",
+  "The sealed vault": "Hầm niêm phong",
+  "A forgotten vault responds to your touch. Break the seal at a cost to claim its treasure.": "Hầm cổ phản ứng khi bạn chạm vào. Phá phong ấn để lấy kho báu với một cái giá.",
+  "Pay 3 HP for a card, or recover 6 HP.": "Trả 3 HP để nhận thẻ hoặc hồi 6 HP.",
   "Adventure tactics": "Chiến thuật phiêu lưu",
   "Choose one tactic per battle.": "Chọn một chiến thuật mỗi trận.",
   "Guard stance": "Thủ thế",
