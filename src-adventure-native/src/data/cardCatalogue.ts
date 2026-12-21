@@ -1076,10 +1076,14 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 4,
     "effects": [
       {
-        "kind": "apply_status",
+        "kind": "damage",
         "target": "single_enemy",
-        "status": "vulnerable",
-        "stacks": 2
+        "amount": 9,
+        "damageType": "attack",
+        "hits": 1,
+        "scalesWithStrength": true,
+        "affectedByWeak": true,
+        "affectedByVulnerable": true
       },
       {
         "kind": "lifesteal",
@@ -1087,7 +1091,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 5
       }
     ],
-    "effectText": "Vulnerable 2. Drain up to 5 HP.",
+    "effectText": "Strike for 9. Drain up to 5 HP.",
     "loreText": "The last shadow arrives without footsteps."
   },
   {
@@ -1390,18 +1394,23 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 4,
     "effects": [
       {
+        "kind": "damage",
+        "target": "single_enemy",
+        "amount": 8,
+        "damageType": "attack",
+        "hits": 1,
+        "scalesWithStrength": true,
+        "affectedByWeak": true,
+        "affectedByVulnerable": true
+      },
+      {
         "kind": "apply_status",
         "target": "single_enemy",
         "status": "poison",
         "stacks": 3
-      },
-      {
-        "kind": "detonate_poison",
-        "target": "single_enemy",
-        "multiplier": 2
       }
     ],
-    "effectText": "Poison 3. Detonate all Poison x2.",
+    "effectText": "Strike for 8. Poison 3.",
     "loreText": "The first flower blooms where the final battle ends."
   },
   {
@@ -2132,7 +2141,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "effectText": "Freeze 1. Roll 2d4 damage.",
     "loreText": "The aurora washes the battlefield in restorative light."
   }
-] satisfies CardDefinitionV1[];
+]satisfies CardDefinitionV1[];
 
 
 /**
