@@ -16,7 +16,7 @@ import { generateMap } from './mapGenerator.ts';
 
 export type Session =
   | { kind: 'map'; run: RunState }
-  | { kind: 'battle'; run: RunState; battle: BattleState; enemy: EnemyDefinitionV1; log: string[] }
+  | { kind: 'battle'; run: RunState; battle: BattleState; enemy: EnemyDefinitionV1; log: string[]; tacticUsed?: boolean }
   | { kind: 'node'; run: RunState }
   | { kind: 'over'; run: RunState };
 
@@ -140,4 +140,17 @@ export function nextAct(session: Session): Session {
   if (!act) return session;
   const map = generateMap(run.seed, act);
   return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], status: 'active' } };
+}
+
+/** Adventure-only tactical resource: one choice per encounter, never usable while stunned. */
+export function useAdventureTactic(session: Session, choice: 'guard' | 'recover'): Session {
+  if (session.kind !== 'battle' || session.tacticUsed || session.battle.result ||
+      session.battle.playerActionSkipped || session.battle.phase !== 'player_action') return session;
+  const player = session.battle.player;
+  if (choice === 'recover' && player.hp >= player.maxHp) return session;
+  const next = choice === 'guard'
+    ? { ...player, block: player.block + 5 }
+    : { ...player, hp: Math.min(player.maxHp, player.hp + 3) };
+  return { ...session, tacticUsed: true, battle: { ...session.battle, player: next },
+    log: keep(session.log, choice === 'guard' ? 'Tactic: gain 5 Block.' : 'Tactic: recover 3 HP.') };
 }
