@@ -51,7 +51,7 @@ function advancePity(old:PityCounters,rarity:RarityType):PityCounters{
 export interface PullResult {save:ShopSave;card:CardDefinitionV1;convertedToShards:number;pity:PityCounters;}
 export function summonCard(banner:BannerFamily,current:ShopSave):PullResult{
  const save=normalizeSave(current);const pity=save.pityCounters[banner];const forced=guaranteedRarity(pity);const rarity=forced??rollRarity();
- const pool=cardDefinitionsV1.filter(c=>c.rarity===rarity);const eligible=pool.filter(c=>(save.recruitedCards[c.id]??0)<COPY_CAP[c.rarity]);
+ const pool=cardDefinitionsV1.filter(c=>c.rarity===rarity && (banner==='featured' ? c.id.startsWith('xmas-') : !c.id.startsWith('xmas-')));const eligible=pool.filter(c=>(save.recruitedCards[c.id]??0)<COPY_CAP[c.rarity]);
  const chosenPool=eligible.length?eligible:pool.length?pool:cardDefinitionsV1.filter(c=>c.rarity==='common');
  const card=chosenPool[Math.floor(Math.random()*chosenPool.length)];
  const duplicate=(save.recruitedCards[card.id]??0)>=COPY_CAP[card.rarity];const shards=duplicate?SHARD_VALUE[card.rarity]:0;
