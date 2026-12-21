@@ -188,10 +188,10 @@ export function discoveryOptions(session: Session): { label: string; action: 'vi
   ];
   if (story === 'The abandoned shrine') return [
     { label: 'Offer 3 HP: gain 5 maximum HP', action: 'vitality', disabled: run.hp <= 3 },
-    { label: 'Cleanse: remove one random card from this run', action: 'purge', disabled: run.runDeck.length <= 1 },
+    { label: 'Cleanse: remove one random card from this run', action: 'purge', disabled: run.runDeck.length <= 1 || !validateBattleDeck(run.runDeck.slice(1), cardDefinitionsV1).valid },
   ];
   if (story === 'The wandering merchant') return [
-    { label: 'Trade 3 HP: remove one random card', action: 'purge', disabled: run.hp <= 3 || run.runDeck.length <= 1 },
+    { label: 'Trade 3 HP: remove one random card', action: 'purge', disabled: run.hp <= 3 || run.runDeck.length <= 1 || !validateBattleDeck(run.runDeck.slice(1), cardDefinitionsV1).valid },
     { label: 'Ask for directions: recover 3 HP', action: 'scout', disabled: false },
   ];
   return [
