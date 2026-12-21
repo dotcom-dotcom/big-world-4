@@ -154,3 +154,25 @@ export function useAdventureTactic(session: Session, choice: 'guard' | 'recover'
   return { ...session, tacticUsed: true, battle: { ...session.battle, player: next },
     log: keep(session.log, choice === 'guard' ? 'Tactic: gain 5 Block.' : 'Tactic: recover 3 HP.') };
 }
+
+/** Seeded room stories stay stable when the player reopens the screen. */
+export function adventureEventStory(session: Session): { title: string; description: string } {
+  const stories = [
+    { title: 'The abandoned shrine', description: 'A cracked shrine hums with power. Offer blood to claim a card, or rest in its light.' },
+    { title: 'The wandering merchant', description: 'A hooded traveler offers a mysterious card in exchange for a little of your strength.' },
+    { title: 'The enchanted spring', description: 'A spring glows beneath the roots. Drink to recover, or disturb its magic for a card.' },
+    { title: 'The sealed vault', description: 'A forgotten vault responds to your touch. Break the seal at a cost to claim its treasure.' },
+  ];
+  const index = Math.abs(session.run.seed + session.run.visited.length * 7) % stories.length;
+  return stories[index];
+}
+
+/** Pay a fixed HP cost for an event reward; never kill the player or change ownership. */
+export function claimEventRisk(session: Session, cardId: string): Session {
+  if (session.kind !== 'node' || session.run.hp <= 3) return session;
+  const node = session.run.map.nodes[session.run.pending as string];
+  if (node.type !== 'event') return session;
+  const next = resolveNodeChoice(session, 'reward', cardId);
+  if (next === session) return session;
+  return { ...next, run: { ...next.run, hp: next.run.hp - 3 } };
+}
