@@ -84,7 +84,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       {session.kind === 'map' && (
         <>
           <p className="adv-hint">{t("Choose a glowing node to continue. The boss waits at the top.")}</p>
-          <MapView map={run.map} available={reachableNodes(session)} visited={run.visited} onChoose={(id) => apply(chooseNode(session, id))} />
+          <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} onChoose={(id) => apply(chooseNode(session, id))} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
         </>
       )}
