@@ -142,7 +142,7 @@ export function nextAct(session: Session): Session {
   const act = index >= 0 ? ADVENTURE_ACTS[index + 1] : undefined;
   if (!act) return session;
   const map = generateWorld(run.seed, act);
-  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], bountyClaimed: false, status: 'active' } };
+  return { kind: 'map', run: { ...run, actId: act.id, map, position: null, pending: null, visited: [], bountyClaimed: false, npcQuest: undefined, status: 'active' } };
 }
 
 /** Adventure-only tactical resource: one choice per encounter, never usable while stunned. */
@@ -252,4 +252,28 @@ export function bountyProgress(run: RunState): { fights: number; discoveries: nu
 export function claimBounty(session: Session): Session {
   if (session.kind !== 'map' || !bountyProgress(session.run).ready) return session;
   return { ...session, run: { ...session.run, bountyClaimed: true } };
+}
+
+/** The ranger's contract counts distinct enemy camps cleared after accepting it. */
+export function rangerQuestProgress(run: RunState): { count: number; ready: boolean } {
+  const quest = run.npcQuest;
+  if (!quest) return { count: 0, ready: false };
+  const count = new Set(run.visited.filter(id =>
+    !quest.baseline.includes(id) && ['combat', 'elite'].includes(run.map.nodes[id]?.type)
+  )).size;
+  return { count, ready: quest.status === 'active' && count >= 2 };
+}
+
+export function acceptRangerQuest(session: Session): Session {
+  if (session.kind !== 'node' || session.run.npcQuest) return session;
+  const node = session.run.map.nodes[session.run.pending as string];
+  if (node?.type !== 'event') return session;
+  const next = leaveNode(session);
+  return { ...next, run: { ...next.run, npcQuest: { status: 'active', baseline: [...next.run.visited] } } };
+}
+
+export function claimRangerQuest(session: Session): Session {
+  if (session.kind !== 'map' || !rangerQuestProgress(session.run).ready) return session;
+  const quest = session.run.npcQuest!;
+  return { ...session, run: { ...session.run, npcQuest: { ...quest, status: 'claimed' } } };
 }
