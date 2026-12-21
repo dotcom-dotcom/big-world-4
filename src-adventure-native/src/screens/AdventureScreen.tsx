@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, claimEventRisk, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -83,7 +83,14 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       </div>}
       {session.kind === 'map' && (
         <>
-          <p className="adv-hint">{t("Choose a glowing node to continue. The boss waits at the top.")}</p>
+          <div className="fantasy-panel adv-node-panel">
+            <h2>📜 {t('Regional bounty')}</h2>
+            <p>{t('Battles')}: {bountyProgress(run).fights}/3 · {t('Discoveries')}: {bountyProgress(run).discoveries}/2</p>
+            {run.bountyClaimed ? <span>{t('Reward claimed')}</span> :
+              <button type="button" className="fantasy-btn fantasy-btn--primary" disabled={!bountyProgress(run).ready}
+                onClick={() => { const next = claimBounty(session); if (next !== session) { apply(next); onEarnCoins(150); } }}>{t('Claim bounty')} · 150 🪙</button>}
+          </div>
+          <p className="adv-hint">{t('Move to a neighboring location. Explore freely or challenge the boss.')}</p>
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} onChoose={(id) => apply(chooseNode(session, id))} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
         </>
@@ -110,16 +117,14 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
               <p>{t("You rest by a quiet campfire and recover")} {REST_HEAL} HP {t('(never above your maximum).')}</p>
               <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(leaveNode(session))}>{t("Rest and continue")}</button>
             </> : <>
-              {node.type === 'event' && <p>{t(adventureEventStory(session).description)}</p>}
               <p>{node.type === 'shop' ? t('Trade 3 HP for a temporary card.') : node.type === 'treasure' ? t('Choose a card to add to this run.') : t('Pay 3 HP for a card, or recover 6 HP.')}</p>
               <div className="adv-reward-grid">
                 {nodeRewardCards(session).map(card => <button key={card.id} type="button" className="fantasy-btn adv-reward-card"
-                  disabled={(node.type === 'shop' || node.type === 'event') && run.hp <= 3}
-                  onClick={() => apply(node.type === 'event' ? claimEventRisk(session, card.id) : resolveNodeChoice(session, 'reward', card.id))}>
+                  disabled={node.type === 'shop' && run.hp <= 3}
+                  onClick={() => apply(resolveNodeChoice(session, 'reward', card.id))}>
                   <strong>{card.name}</strong><span>{card.effectText}</span>
                 </button>)}
               </div>
-              {node.type === 'event' && <button type="button" className="fantasy-btn" onClick={() => apply(resolveNodeChoice(session, 'heal'))}>+6 HP</button>}
               <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => apply(resolveNodeChoice(session, 'leave'))}>{t('Continue')}</button>
             </>} 
           </div>
