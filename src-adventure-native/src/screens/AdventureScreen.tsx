@@ -72,6 +72,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
         <span>🃏 {run.runDeck.length} {t('cards')}</span>
         <button type="button" className="fantasy-btn fantasy-btn--ghost adv-run__deck-button" onClick={() => setShowRunDeck(true)} aria-haspopup="dialog">📖 {t('Review Run Deck')}</button>
         <span>🧭 {t('Nodes cleared:')} {run.visited.length}</span>
+        <span>🏆 {t('Enemies defeated:')} {run.enemiesDefeated ?? 0}</span>
         <button type="button" className="fantasy-btn" onClick={() => setConfirmReset(true)}>{t("Reset adventure progress")}</button>
       </div>
 
