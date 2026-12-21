@@ -38,7 +38,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Burn. Roll 1d4 and deal that much bonus Attack damage.",
+    "effectText": "Apply 1 Burn. Roll 1d4; add 1 plus the roll as Attack damage.",
     "loreText": "A spark from the first forge still bites."
   },
   {
@@ -179,7 +179,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Heal 5 HP. Apply 2 Burn. Deal bonus Spell damage for enemies already defeated this run: +2 each, up to +12.",
+    "effectText": "Heal 5 HP. Apply 2 Burn. Deal 12 Spell damage plus 1 for each enemy defeated earlier this run (up to +8).",
     "loreText": "Even the final ash remembers how to rise."
   },
   {
@@ -266,7 +266,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Freeze. Gain 3 Block. Deal +4 Spell damage while the enemy is Frozen.",
+    "effectText": "Apply 1 Freeze. Gain 3 Block. Deal 2 Spell damage plus 4 if the enemy is Frozen.",
     "loreText": "Stillness falls faster than the winter tide."
   },
   {
@@ -388,7 +388,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 2 Poison. Heal 2 HP. Deal bonus damage for every Poison stack already on the enemy (up to +8).",
+    "effectText": "Apply 2 Poison. Heal 2 HP. Deal 2 Attack damage plus 1 per Poison stack (up to +8).",
     "loreText": "Every thorn carries the forest's quiet warning."
   },
   {
@@ -491,7 +491,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Heal 6 HP. Cleanse 1 debuff. Gain 1 Regeneration. Bloom burst: deal bonus Spell damage for Poison already on the enemy (up to +6).",
+    "effectText": "Heal 6 HP. Cleanse 1 debuff. Gain 1 Regeneration. Deal 1 Spell damage plus 1 per Poison stack (up to +6).",
     "loreText": "A thousand springs bloom in a single breath."
   },
   {
@@ -554,7 +554,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 3 Poison. Gain 5 Block. Damage grows by 2 for every enemy defeated earlier this run (up to +10).",
+    "effectText": "Apply 3 Poison. Gain 5 Block. Deal 12 Attack damage plus 1 per enemy defeated earlier this run (up to +8).",
     "loreText": "The oldest root remembers the shape of every kingdom."
   },
   {
@@ -642,7 +642,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Vulnerable. Roll 2d4 and add the total as Spell damage.",
+    "effectText": "Apply 1 Vulnerable. Roll 2d4; deal 3 Spell damage plus the total.",
     "loreText": "One spark is all the storm needs."
   },
   {
@@ -726,7 +726,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Draw 1 card. Roll 3d4; every point becomes bonus Attack damage.",
+    "effectText": "Draw 1 card. Roll 3d6; deal 4 Attack damage plus the total.",
     "loreText": "The storm takes a crown from the sky itself."
   },
   {
@@ -751,7 +751,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 3 Block. Spend up to 3 Block to turn it into extra Attack damage.",
+    "effectText": "Gain 3 Block. Deal 3 Attack damage, then spend up to 3 Block to deal 1 additional damage per Block spent.",
     "loreText": "A simple strike, older than the mountains."
   },
   {
@@ -782,7 +782,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 8 Block. Gain 1 Shield. The wall becomes a battering ram: spend up to 4 Block for damage.",
+    "effectText": "Gain 8 Block and 1 Shield. Deal 1 Attack damage per Block spent (up to 4).",
     "loreText": "The mountain does not negotiate."
   },
   {
@@ -845,7 +845,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 4 Block. Apply 1 Weak. Convert up to 4 of your Block into Spell damage.",
+    "effectText": "Gain 4 Block. Apply 1 Weak. Deal 4 Spell damage, then spend up to 4 Block for 1 additional Spell damage each.",
     "loreText": "The deep earth answers with a measured tremor."
   },
   {
@@ -870,7 +870,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 5 Block. Quake grows stronger: +2 Attack damage per enemy defeated this run (up to +8).",
+    "effectText": "Gain 5 Block. Deal 10 Attack damage plus 1 for each enemy defeated earlier this run (up to +6).",
     "loreText": "Continents move for a single decisive blow."
   },
   {
@@ -963,7 +963,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 5 Block. Cleanse 1 debuff. Heal 2 HP. A flash of light: roll 1d4 for bonus Spell damage.",
+    "effectText": "Gain 5 Block. Cleanse 1 debuff. Heal 2 HP. Roll 1d4; add the result as Spell damage.",
     "loreText": "A quiet radiance drives the shadow back."
   },
   {
@@ -995,7 +995,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 7 Block. Gain 2 Strength for 1 affected turn. Spend up to 4 Block to fire a focused beam for equal Spell damage.",
+    "effectText": "Gain 7 Block and 2 Strength for 1 turn. Spend up to 4 Block to deal 1 Spell damage per Block spent.",
     "loreText": "A shield that teaches its bearer to strike."
   },
   {
@@ -1026,7 +1026,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Cleanse 1 debuff. Heal 3 HP. Deal bonus Spell damage for each Vulnerable stack on the enemy (up to +6).",
+    "effectText": "Cleanse 1 debuff. Heal 3 HP. Deal 2 Spell damage plus 2 per Vulnerable stack on the enemy (up to +6).",
     "loreText": "A clear ray cuts through corruption."
   },
   {
@@ -1088,7 +1088,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 2 Weak. Gain 8 Block. Heal 4 HP. Judgment builds on each enemy defeated this run: +2 damage per kill, up to +10.",
+    "effectText": "Apply 2 Weak. Gain 8 Block. Heal 4 HP. Deal 12 Spell damage plus 1 per enemy defeated earlier this run (up to +8).",
     "loreText": "The heavens speak, and even tyrants lower their gaze."
   },
   {
@@ -1193,7 +1193,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Lose 3 HP (minimum 1 HP remaining). Request 2 Energy. Draw 2 cards. Apply 1 Vulnerable. Blood gamble: Heads deals 12 Spell damage; Tails deals 3 and costs 2 more HP.",
+    "effectText": "Lose 3 HP (minimum 1 remaining). Gain 2 Energy, draw 2 cards and apply 1 Vulnerable. Flip a coin: Heads deals 12 Spell damage; Tails deals 3 and costs up to 2 more HP (minimum 1 remains).",
     "loreText": "The abyss always pays in full, if you pay first."
   },
   {
@@ -1238,7 +1238,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 2
       }
     ],
-    "effectText": "Deal 4 Spell damage. Apply 1 Weak and 2 Poison. Apply 1 Vulnerable. Consume all Poison to inflict twice its stacks as immediate Spell damage.",
+    "effectText": "Deal 4 Spell damage. Apply 1 Weak, 2 Poison and 1 Vulnerable. Consume all Poison to deal twice its stacks as additional Spell damage.",
     "loreText": "The dead know the names of every living fear."
   },
   {
@@ -1301,7 +1301,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 2 Vulnerable. After the attack, drain up to 5 HP from the enemy and heal for HP actually lost. The Reaper grows with the run: +2 Attack damage per enemy defeated, up to +10.",
+    "effectText": "Apply 2 Vulnerable. Deal 12 Attack damage plus 1 per enemy defeated earlier this run (up to +8), then drain up to 5 HP from the enemy and heal for HP actually lost.",
     "loreText": "The last shadow arrives without footsteps."
   },
   {
@@ -1327,7 +1327,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Burn. Ignite the gamble: Heads deals 9 Attack damage; Tails deals 4 and costs 1 HP.",
+    "effectText": "Apply 1 Burn. Flip a coin: Heads deals 9 Attack damage; Tails deals 4 and costs up to 1 HP (minimum 1 remains).",
     "loreText": "A runner carries a coal through the cinder fields."
   },
   {
@@ -1358,7 +1358,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 9 Block. Gain 1 Strength for 1 affected turn. Spend 1 unspent Energy to launch a 4-damage ember.",
+    "effectText": "Gain 9 Block and 1 Strength for 1 turn. Spend up to 1 unspent Energy to deal 4 Spell damage.",
     "loreText": "A veil of sparks hides the moment of attack."
   },
   {
@@ -1472,7 +1472,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Weak. Exploit the enemy's Weak: +2 damage per stack, up to +4.",
+    "effectText": "Apply 1 Weak. Deal 2 Attack damage plus 2 per Weak stack on the enemy (up to +4).",
     "loreText": "The current pulls strength from the strongest foe."
   },
   {
@@ -1529,7 +1529,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Heal 6 HP. The tide swells with every enemy defeated this run: +2 damage per kill, up to +10.",
+    "effectText": "Heal 6 HP. Deal 12 Spell damage plus 1 per enemy defeated earlier this run (up to +8).",
     "loreText": "The ancient sea rises to reclaim its own."
   },
   {
@@ -1556,7 +1556,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Poison. Pollen reacts to Poison: +1 Spell damage per stack, up to +6.",
+    "effectText": "Apply 1 Poison. Deal 2 Spell damage plus 1 per Poison stack on the enemy (up to +6).",
     "loreText": "A golden cloud hides a thousand tiny seeds."
   },
   {
@@ -1660,7 +1660,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 2
       }
     ],
-    "effectText": "Deal 14 Attack damage. Apply 3 Poison. Heal 3 HP. Consume the enemy's Poison and deal twice the consumed stacks as Spell damage.",
+    "effectText": "Deal 14 Attack damage. Apply 3 Poison and heal 3 HP. Consume all Poison to deal twice its stacks as additional Spell damage.",
     "loreText": "The first flower blooms where the final battle ends."
   },
   {
@@ -1715,7 +1715,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Request 1 Energy. Draw 1 card. Discharge 1 unspent Energy for 4 Spell damage.",
+    "effectText": "Gain 1 Energy and draw 1 card. Spend up to 1 unspent Energy to deal 4 Spell damage.",
     "loreText": "The body becomes a vessel for one more instant."
   },
   {
@@ -1789,7 +1789,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Roll 1d6; the falling stone deals bonus Attack damage equal to the roll.",
+    "effectText": "Roll 1d6; deal 2 plus the roll as Attack damage.",
     "loreText": "Even loose stone can break a shield."
   },
   {
@@ -1814,7 +1814,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Gain 12 Block. Turn 8 of your Block into a crushing root strike.",
+    "effectText": "Gain 12 Block. Spend up to 8 Block to deal 1 Attack damage per Block spent.",
     "loreText": "Iron roots anchor the bearer against the quake."
   },
   {
@@ -1882,7 +1882,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 7 Block. Gain 3 additional Block. Convert 8 Block into 1 Shield if available. After fortifying, convert up to 5 remaining Block into Spell damage.",
+    "effectText": "Deal 17 Spell damage. Gain 10 Block, convert 8 Block into 1 Shield if possible, then spend up to 5 remaining Block to deal 1 Spell damage per Block spent.",
     "loreText": "The fault line opens at the command of kings."
   },
   {
@@ -1907,7 +1907,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Heal 2 HP. Fortune's flare: Heads deals 9 Attack damage; Tails deals 2.",
+    "effectText": "Heal 2 HP. Flip a coin: Heads deals 9 Attack damage; Tails deals 2.",
     "loreText": "A lantern-bearer leads the lost through the dark."
   },
   {
@@ -1939,7 +1939,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 1 Weak. Cleanse 1 debuff. Punish Weak enemies: +2 Spell damage per Weak stack, up to +4.",
+    "effectText": "Apply 1 Weak and cleanse 1 debuff. Deal 2 Spell damage plus 2 per Weak stack on the enemy (up to +4).",
     "loreText": "The dawn reveals every flaw in the wicked."
   },
   {
@@ -2001,7 +2001,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 12 Block. Gain 1 Shield. Convert up to 6 Block into a radiant Spell strike.",
+    "effectText": "Gain 12 Block and 1 Shield. Spend up to 6 Block to deal 1 Spell damage per Block spent.",
     "loreText": "A seraph spreads its wings over the final refuge."
   },
   {
@@ -2037,7 +2037,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Lose 1 HP (minimum 1 HP remaining). Gain 6 Block. After paying the HP cost, drain up to 3 HP from the enemy and heal for HP actually lost. The grave toll deepens: +1 Spell damage per enemy defeated this run, up to +6.",
+    "effectText": "Lose 1 HP (minimum 1 remaining) and gain 6 Block. Drain up to 3 HP from the enemy and heal for HP actually lost. Deal +1 Spell damage per enemy defeated earlier this run (up to +6).",
     "loreText": "The grave accepts even the smallest offering."
   },
   {
@@ -2076,7 +2076,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "multiplier": 1
       }
     ],
-    "effectText": "Deal 6 Spell damage. Apply 2 Poison. Apply 1 Weak. Consume Poison and inflict immediate damage equal to its stacks.",
+    "effectText": "Deal 6 Spell damage. Apply 2 Poison and 1 Weak, then consume all Poison to deal additional Spell damage equal to its stacks.",
     "loreText": "A whisper drains the color from living things."
   },
   {
@@ -2140,7 +2140,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Lose 2 HP (minimum 1 HP remaining). Apply 2 Weak. Abyss gamble: Heads deals 20 Spell damage; Tails deals 7 and costs 3 HP.",
+    "effectText": "Lose 2 HP (minimum 1 remaining) and apply 2 Weak. Flip a coin: Heads deals 20 Spell damage; Tails deals 7 and costs up to 3 more HP (minimum 1 remains).",
     "loreText": "The final dusk demands a price from every star."
   }
   ,...([
@@ -2168,7 +2168,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 1 Weak. Roll 1d6 for bonus Attack damage; a high roll hits harder.",
+    "effectText": "Apply 1 Weak. Roll 1d6; add the roll as Attack damage.",
     "loreText": "A packed snowball chills the enemy's footing."
   },
   {
@@ -2190,7 +2190,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 3
       }
     ],
-    "effectText": "Cleanse 1 debuff. Steal up to 3 enemy Block and turn it into protection.",
+    "effectText": "Cleanse 1 debuff. Steal up to 3 enemy Block and add it to your Block.",
     "loreText": "A lantern that guides away lingering afflictions."
   },
   {
@@ -2213,7 +2213,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       }
     ],
-    "effectText": "Gain 5 Block and 2 Thorns. Each Attack hit absorbed by Block retaliates for 2 Spell damage, consuming 1 Thorns.",
+    "effectText": "Gain 5 Block and 2 Thorns. Each Attack hit absorbed by your Block deals 2 Spell damage back and consumes 1 Thorns.",
     "loreText": "A warm biscuit shield lends courage."
   },
   {
@@ -2240,7 +2240,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Apply 2 Poison. Deal +2 damage per Poison stack, up to +6.",
+    "effectText": "Apply 2 Poison. Deal 1 Attack damage plus 2 per Poison stack on the enemy (up to +6).",
     "loreText": "Holly thorns leave a lingering sting."
   },
   {
@@ -2272,7 +2272,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Apply 2 Weak and 1 Vulnerable. Carol of chance: Heads deals 9 Spell damage; Tails deals 2 and costs 1 HP.",
+    "effectText": "Apply 2 Weak and 1 Vulnerable. Flip a coin: Heads deals 9 Spell damage; Tails deals 2 and costs up to 1 HP (minimum 1 remains).",
     "loreText": "A midnight melody unsettles its listener."
   },
   {
@@ -2298,7 +2298,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "attack"
       }
     ],
-    "effectText": "Draw 1 card. Jingle combo: every other card played this turn adds 2 damage to both strikes, up to +6.",
+    "effectText": "Draw 1 card. Combo: each other card played this turn adds 2 damage to each of 2 Attack hits (up to +6).",
     "loreText": "Two ringing sparks herald the next move."
   },
   {
@@ -2321,7 +2321,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 5
       }
     ],
-    "effectText": "Gain 1 Shield. Steal up to 5 enemy Block and turn it into your Shield.",
+    "effectText": "Gain 1 Shield. Steal up to 5 enemy Block and add it to your Block.",
     "loreText": "An ice-wrapped gift shelters its bearer."
   },
   {
@@ -2345,7 +2345,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       }
     ],
-    "effectText": "Gain 2 Regeneration. The wreath's sharp evergreen needles grant 1 Thorns.",
+    "effectText": "Gain 2 Regeneration and 1 Thorns. Your next Attack hit absorbed by Block retaliates for 1 Spell damage.",
     "loreText": "Evergreen branches mend what winter takes."
   },
   {
@@ -2370,7 +2370,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Cleanse 1 debuff. Winter Star gains +2 damage per enemy defeated this run, up to +8.",
+    "effectText": "Cleanse 1 debuff. Deal 8 Spell damage plus 1 per enemy defeated earlier this run (up to +8).",
     "loreText": "The winter star shines through wounds and curses."
   },
   {
@@ -2399,7 +2399,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Gain 5 Block and 1 Energy. Spend 1 unspent Energy to release a 3-damage hearth flare.",
+    "effectText": "Gain 5 Block and 1 Energy. Spend up to 1 unspent Energy to deal 3 Spell damage.",
     "loreText": "The hearth's fire steels the body and spirit."
   },
   {
@@ -2425,7 +2425,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Pay 3 HP (must have at least 4 HP). Drain up to 7 HP from the enemy and heal for HP actually lost. Krampus' wager: Heads deals 16 Spell damage; Tails deals 5 and costs 3 HP.",
+    "effectText": "Pay 3 HP (you must remain above 1 HP). Flip a coin: Heads deals 16 Spell damage; Tails deals 5 and costs up to 3 more HP (minimum 1 remains).",
     "loreText": "A dangerous bargain buys power at a price."
   },
   {
@@ -2439,12 +2439,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "cleanse",
         "target": "self",
-        "count": 2
-      },
-      {
-        "kind": "heal",
-        "target": "self",
-        "amount": 5
+        "count": 1
       },
       {
         "kind": "roll_damage",
@@ -2456,7 +2451,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "damageType": "spell"
       }
     ],
-    "effectText": "Cleanse 2 debuffs. Heal 5 HP. Roll 2d4 and add the total plus 1 as Spell damage.",
+    "effectText": "Cleanse 1 debuff. Roll 2d4; deal 1 plus the total as Spell damage.",
     "loreText": "The aurora washes the battlefield in restorative light."
   }
 ] satisfies CardDefinitionV1[])
