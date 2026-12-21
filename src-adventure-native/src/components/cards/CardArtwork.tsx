@@ -212,13 +212,38 @@ function CardArtworkImage({
   );
 }
 
+// Winter festival illustrations, kept separate from the regular elemental art.
+function FestivalArt({ cardId, cardName }: CardArtworkProps): ReactElement {
+  const index = Number(cardId.slice(5)) || 0;
+  const motifs = [
+    <g><circle cx="256" cy="270" r="115" fill="#d9f4ff"/><path d="M150 245Q250 120 360 235" fill="#fff"/></g>,
+    <g><path d="M190 160H322L345 350H167Z" fill="#f5bc59" stroke="#ffe7a0" strokeWidth="12"/><path d="M220 160Q256 65 292 160" fill="none" stroke="#ffe7a0" strokeWidth="14"/><path d="M256 205L215 290H297Z" fill="#fff6c9"/></g>,
+    <g fill="#c67a43" stroke="#ffe4a7" strokeWidth="10"><circle cx="256" cy="145" r="56"/><path d="M205 200L125 245 155 290 205 267 180 390 235 400 256 320 277 400 332 390 307 267 357 290 387 245 307 200Z"/><circle cx="238" cy="140" r="5" fill="#57321e"/><circle cx="274" cy="140" r="5" fill="#57321e"/></g>,
+    <g><path d="M130 375Q300 240 360 105" fill="none" stroke="#d7ad62" strokeWidth="22"/><path d="M185 315Q80 180 240 230Q205 90 320 180Q410 110 365 250Q290 220 260 320Z" fill="#52b977"/><g fill="#f64d54"><circle cx="250" cy="250" r="20"/><circle cx="285" cy="270" r="18"/><circle cx="285" cy="230" r="17"/></g></g>,
+    <g><path d="M320 105A145 145 0 1 0 400 320Q190 360 320 105Z" fill="#bda8ff"/><path d="M330 190L350 235 400 240 360 270 370 320 330 290 285 320 300 270 260 240 310 235Z" fill="#f5e5ff"/></g>,
+    <g><path d="M280 70L150 270H240L210 430 380 210H275Z" fill="#fff29b" stroke="#b49bff" strokeWidth="14"/></g>,
+    <g><path d="M130 205H382V390H130Z" fill="#6dc4e9" stroke="#d9f8ff" strokeWidth="12"/><path d="M235 205H278V390H235Z" fill="#f8d57a"/><path d="M256 205Q100 90 190 95Q250 95 256 205Q320 70 365 115Q390 165 256 205Z" fill="#f8d57a"/></g>,
+    <g><circle cx="256" cy="256" r="135" fill="none" stroke="#69c47d" strokeWidth="62" strokeDasharray="45 9"/><path d="M256 355L185 405 195 340 256 365 317 340 327 405Z" fill="#e75a66"/><g fill="#f7d76b"><circle cx="140" cy="220" r="14"/><circle cx="340" cy="170" r="14"/><circle cx="370" cy="290" r="14"/></g></g>,
+    <g><path d="M256 65L292 195 420 205 315 285 350 420 256 335 160 420 195 285 92 205 220 195Z" fill="#ffdf78" stroke="#fff5c5" strokeWidth="12"/></g>,
+    <g><path d="M125 360H387V410H125Z" fill="#b47a46"/><path d="M180 355Q115 250 230 160Q220 245 265 205Q310 155 300 90Q430 245 335 355Z" fill="#ff833d"/><path d="M220 355Q190 280 265 225Q265 290 305 260Q345 320 300 355Z" fill="#ffe78c"/></g>,
+    <g><path d="M140 180L110 80 215 155 256 130 297 155 402 80 372 180 395 300 320 395 192 395 117 300Z" fill="#493354" stroke="#d0a3e6" strokeWidth="12"/><path d="M155 235L230 255 195 280ZM357 235L282 255 317 280Z" fill="#ff687b"/><path d="M205 335L230 355 255 330 280 355 305 335" fill="none" stroke="#fff1d9" strokeWidth="10"/></g>,
+    <g><path d="M65 300Q180 80 285 205T465 120Q410 360 285 260T65 360Z" fill="#71e4d0"/><path d="M80 350Q190 170 290 275T455 180" fill="none" stroke="#c8a0ff" strokeWidth="30"/><path d="M256 115L270 150 310 155 280 180 288 220 256 198 224 220 232 180 202 155 242 150Z" fill="#fff1a5"/></g>
+  ];
+  return <svg className="card-art-img" viewBox="0 0 512 512" role="img" aria-label={cardName}>
+    <rect width="512" height="512" rx="28" fill={['#174361','#583a32','#693b32','#204a39','#30264f','#383663'][index % 6]} />
+    {Array.from({length:18},(_,i)=><circle key={i} cx={25+(i*79)%460} cy={22+(i*113)%468} r={3+i%5} fill="#e4f5ff" opacity=".65"/>)}
+    {motifs[index % motifs.length]}
+    <rect x="12" y="12" width="488" height="488" rx="24" fill="none" stroke="#f5d48c" strokeWidth="5"/>
+  </svg>;
+}
+
 /** Lightweight edge sparks; the illustration stays unobstructed and accessible. */
 export function CardArtwork({ cardId, cardName }: CardArtworkProps): ReactElement {
   const element = cardId.split('-')[0];
   const seed = Array.from(cardId).reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
   return (
     <span className="card-art-stage" data-art-element={element}>
-      <CardArtworkImage cardId={cardId} cardName={cardName} />
+      {cardId.startsWith("xmas-") ? <FestivalArt cardId={cardId} cardName={cardName} /> : <CardArtworkImage cardId={cardId} cardName={cardName} />}
       <span className="card-art-particles" aria-hidden="true">
         {Array.from({ length: 12 }, (_, i) => {
           const x = i < 6 ? 3 + ((seed + i * 13) % 15) : 82 + ((seed + i * 7) % 15);
