@@ -20,6 +20,7 @@ interface BattleViewProps {
   notice: string;
   onPlay: (cardId: string) => void;
   onEndTurn: () => void;
+  onTactic: (choice: 'guard' | 'recover') => void;
   onLeave: () => void;
 }
 
@@ -109,7 +110,7 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
   );
 }
 
-export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onLeave }: BattleViewProps): ReactElement {
+export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onTactic, onLeave }: BattleViewProps): ReactElement {
   const { t } = useI18n();
   const [deckOpen, setDeckOpen] = useState(false);
   const [deckTab, setDeckTab] = useState<'all' | 'draw' | 'discard'>('all');
@@ -220,6 +221,14 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         </div>
         <Bar value={battle.player.hp} max={battle.player.maxHp} kind="player" />
         <div className="adv-row">{battle.player.block > 0 && <span className="adv-chip adv-chip--block">🛡 {t("Block")} {battle.player.block}</span>}<Statuses who={battle.player} /></div>
+        <div className="adv-tactics" aria-label={t('Adventure tactics')}>
+          <strong>{t('Adventure tactics')} · {session.tacticUsed ? '0' : '1'}/1</strong>
+          <small>{t('Choose one tactic per battle.')}</small>
+          <div className="adv-row">
+            <button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={locked || session.tacticUsed} onClick={() => onTactic('guard')}>🛡 {t('Guard stance')} +5 {t('Block')}</button>
+            <button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={locked || session.tacticUsed || battle.player.hp >= battle.player.maxHp} onClick={() => onTactic('recover')}>✚ {t('Recover')} +3 HP</button>
+          </div>
+        </div>
         <div className="adv-energy-hint">{t('Unused energy carries to the next turn (up to 4 bonus).')}</div>
         <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
