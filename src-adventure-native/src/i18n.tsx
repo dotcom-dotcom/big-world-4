@@ -3,6 +3,8 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Strike for 8. Poison 3.": "Đánh 8 sát thương. Gây 3 Độc.",
+  "Strike for 9. Drain up to 5 HP.": "Đánh 9 sát thương. Hút tối đa 5 HP.",
   "Noel": "Noel",
   "noel": "Noel",
   "Dice result": "Kết quả xúc xắc",
