@@ -16,6 +16,7 @@ interface MainMenuScreenProps {
   onSettingsChange: (next: GameSettings) => void;
   totalUniqueCards: number;
   totalOwnedCopies: number;
+  totalAvailableCards?: number;
   onNavigate: (screen: ScreenId) => void;
 }
 
@@ -48,23 +49,51 @@ function renderMenuIcon(id: string): ReactElement {
 export function MainMenuScreen({
   totalUniqueCards,
   totalOwnedCopies,
+  totalAvailableCards = 82,
   onNavigate,
 }: MainMenuScreenProps): ReactElement {
   const { t } = useI18n();
+  const catalogueSize = Math.max(1, totalAvailableCards);
+  const discovered = Math.min(totalUniqueCards, catalogueSize);
+  const collectionPercent = Math.round((discovered / catalogueSize) * 100);
+
   return (
     <main className="menu-screen">
       <section className="menu-hero">
-        <span className="menu-eyebrow">{t('Cartoon Fantasy Card RPG')}</span>
+        <span className="menu-eyebrow">{t('YOUR ADVENTURE STARTS HERE')}</span>
         <h1 className="menu-title">LEGENDS OF THE ETERNAL DECK</h1>
         <p className="menu-tagline">
-          {t('Master the seven primal elements, forge a deck of up to 29 cards, and challenge the Whispering Emberwood in tactical turn-based card battles.')}
+          {t('Collect elemental cards, build a deck from cards you own, and uncover new paths through the realms.')}
         </p>
 
-        <div className="menu-showcase">
-          <div className="menu-stat-pill">
-            <strong>{totalUniqueCards}</strong>
-            <span>{t('Unique Sample Cards')}</span>
+        <button type="button" className="menu-primary-cta" onClick={() => onNavigate('adventure')}>
+          <span className="menu-primary-cta__symbol" aria-hidden="true">⚔</span>
+          <span className="menu-primary-cta__copy">
+            <strong>{t('Begin Adventure')}</strong>
+            <small>{t('Explore, meet travellers and face new challenges.')}</small>
+          </span>
+          <span className="menu-primary-cta__arrow" aria-hidden="true">→</span>
+        </button>
+
+        <section className="menu-collection-progress" aria-label={t('Collection progress')}>
+          <div className="menu-collection-progress__heading">
+            <strong>{t('Collection progress')}</strong>
+            <span>{discovered} / {catalogueSize} · {collectionPercent}%</span>
           </div>
+          <div
+            className="menu-collection-progress__track"
+            role="progressbar"
+            aria-label={t('Cards discovered')}
+            aria-valuemin={0}
+            aria-valuemax={catalogueSize}
+            aria-valuenow={discovered}
+          >
+            <span style={{ width: `${collectionPercent}%` }} />
+          </div>
+          <p>{t('Find new cards through Adventure and Recruitment.')}</p>
+        </section>
+
+        <div className="menu-showcase">
           <div className="menu-stat-pill">
             <strong>{totalOwnedCopies}</strong>
             <span>{t('Total Copies Owned')}</span>
@@ -75,12 +104,23 @@ export function MainMenuScreen({
           </div>
         </div>
 
+        <div className="menu-quick-actions" aria-label={t('Quick actions')}>
+          <button type="button" onClick={() => onNavigate('collection')}>
+            <span aria-hidden="true">✧</span>{t('Explore Cards')} <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" onClick={() => onNavigate('deck-builder')}>
+            <span aria-hidden="true">▤</span>{t('Forge a Deck')} <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </section>
 
-      <nav className="fantasy-panel fantasy-panel--gold menu-nav-panel" aria-label={t("Main Menu")}>
+      <nav className="fantasy-panel fantasy-panel--gold menu-nav-panel" aria-label={t('Main Menu')}>
         {MAIN_MENU_ITEMS.map((item) => {
           const isFeatured = item.id === 'adventure';
           const isShop = item.id === 'shop';
+          const badge = item.id === 'collection'
+            ? `${catalogueSize} ${t('Cards')}`
+            : item.badge;
           return (
             <button
               key={item.id}
@@ -88,9 +128,7 @@ export function MainMenuScreen({
               disabled={item.locked}
               className={`menu-nav-btn ${isFeatured ? 'menu-nav-btn--featured' : ''} ${isShop ? 'menu-nav-btn--shop' : ''}`}
               onClick={() => {
-                if (!item.locked) {
-                  onNavigate(item.id);
-                }
+                if (!item.locked) onNavigate(item.id);
               }}
             >
               <div className="menu-nav-left">
@@ -100,10 +138,9 @@ export function MainMenuScreen({
                   <span className="menu-nav-sub">{t(item.subtitle)}</span>
                 </span>
               </div>
-
-              {item.badge && (
+              {badge && (
                 <span className={`menu-badge ${item.locked ? 'menu-badge--locked' : ''}`}>
-                  {t(item.badge)}
+                  {t(badge)}
                 </span>
               )}
             </button>
