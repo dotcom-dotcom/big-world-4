@@ -67,5 +67,5 @@ export function finishNodeBattle(run: RunState, battle: BattleState): RunState {
   pendingCombatNode(run);
   if (battle.result === undefined) throw new Error('The battle is not finished.');
   if (battle.enemyId !== encounterFor(run).id) throw new Error('This battle belongs to a different encounter.');
-  return completeNode(run, { playerHp: battle.result === 'victory' ? battle.player.hp : 0 });
+  return completeNode({ ...run, enemiesDefeated: (run.enemiesDefeated ?? 0) + (battle.result === 'victory' ? 1 : 0) }, { playerHp: battle.result === 'victory' ? battle.player.hp : 0 });
 }
