@@ -17,6 +17,9 @@ export type CardEffect =
       affectedByWeak: boolean;
       affectedByVulnerable: boolean;
     }
+  | { kind: 'lifesteal'; target: 'single_enemy'; amount: number }
+  | { kind: 'detonate_burn'; target: 'single_enemy'; multiplier: number }
+  | { kind: 'fortify'; target: 'self'; amount: number }
   | { kind: 'lose_hp'; target: 'self'; amount: number; minRemaining: number }
   | { kind: 'gain_block'; target: 'self'; amount: number }
   | { kind: 'heal'; target: 'self'; amount: number }
