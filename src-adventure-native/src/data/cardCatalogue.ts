@@ -542,16 +542,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       },
       {
-        "kind": "roll_damage",
+        "kind": "status_damage",
         "target": "single_enemy",
-        "diceCount": 2,
-        "dieSides": 4,
-        "baseDamage": 2,
-        "damagePerPoint": 1,
+        "baseDamage": 4,
+        "status": "vulnerable",
+        "damagePerStack": 3,
+        "maxBonus": 6,
         "damageType": "spell"
       }
     ],
-    "effectText": "Vulnerable 1. Roll 2d4 damage.",
+    "effectText": "Vulnerable 1. Exploit exposed foes.",
     "loreText": "One spark is all the storm needs."
   },
   {
@@ -1528,16 +1528,23 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 1,
     "effects": [
       {
-        "kind": "roll_damage",
+        "kind": "damage",
         "target": "single_enemy",
-        "diceCount": 1,
-        "dieSides": 6,
-        "baseDamage": 2,
-        "damagePerPoint": 1,
-        "damageType": "attack"
+        "amount": 6,
+        "damageType": "attack",
+        "hits": 1,
+        "scalesWithStrength": true,
+        "affectedByWeak": true,
+        "affectedByVulnerable": true
+      },
+      {
+        "kind": "apply_status",
+        "target": "single_enemy",
+        "status": "weak",
+        "stacks": 1
       }
     ],
-    "effectText": "Roll 1d6 for extra damage.",
+    "effectText": "Deal 6 damage. Weaken 1.",
     "loreText": "Even loose stone can break a shield."
   },
   {
@@ -1850,16 +1857,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       },
       {
-        "kind": "roll_damage",
+        "kind": "combo_damage",
         "target": "single_enemy",
-        "diceCount": 1,
-        "dieSides": 6,
-        "baseDamage": 1,
-        "damagePerPoint": 1,
+        "baseDamage": 3,
+        "damagePerCard": 2,
+        "maxBonus": 6,
+        "hits": 1,
         "damageType": "attack"
       }
     ],
-    "effectText": "Freeze 1. Roll 1d6 damage.",
+    "effectText": "Freeze 1. Combo adds more damage.",
     "loreText": "A packed snowball chills the enemy's footing."
   },
   {
@@ -2124,16 +2131,16 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       },
       {
-        "kind": "roll_damage",
+        "kind": "status_damage",
         "target": "single_enemy",
-        "diceCount": 2,
-        "dieSides": 4,
-        "baseDamage": 1,
-        "damagePerPoint": 1,
+        "baseDamage": 4,
+        "status": "freeze",
+        "damagePerStack": 8,
+        "maxBonus": 8,
         "damageType": "spell"
       }
     ],
-    "effectText": "Freeze 1. Roll 2d4 damage.",
+    "effectText": "Freeze 1. Punish frozen foes.",
     "loreText": "The aurora washes the battlefield in restorative light."
   }
 ]satisfies CardDefinitionV1[];

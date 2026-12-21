@@ -13,6 +13,7 @@ import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.t
 import { MapView } from '../components/adventure/MapView.tsx';
 import { NODE_ICON, NODE_LABEL } from '../components/adventure/nodeInfo.ts';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
+import { recordDailyActivity } from '../engine/dailyMissions.ts';
 
 interface AdventureScreenProps {
   ownedQuantities: Readonly<Record<string, number>>;
@@ -59,6 +60,9 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
     if (finished.battle.result === 'victory') {
       const node = finished.run.pending ? finished.run.map.nodes[finished.run.pending] : undefined;
       onEarnCoins(node?.type === 'boss' ? 500 : node?.type === 'elite' ? 200 : 75);
+      recordDailyActivity('battlesWon');
+      if (node?.type === 'elite') recordDailyActivity('eliteDefeats');
+      if (node?.type === 'boss') recordDailyActivity('bossDefeats');
     }
     apply(leaveBattle(finished));
   };
@@ -111,14 +115,22 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           </div>}
           <p className="adv-hint">{t('Move to a neighboring location. Explore freely or challenge the boss.')}</p>
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
-            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => apply(chooseNode(session, id))} />
+            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => {
+              if (!run.visited.includes(id)) recordDailyActivity('nodesExplored');
+              apply(chooseNode(session, id));
+            }} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
         </>
       )}
 
       {session.kind === 'battle' && (
         <BattleView session={session} battle={session.battle} enemy={session.enemy} log={session.log} notice={notice}
-          onPlay={(id) => { const out = playHandCard(session, id); setNotice(out.message ?? ''); setSession(out.session); }}
+          onPlay={(id) => {
+            const out = playHandCard(session, id);
+            if (out.session !== session) recordDailyActivity('cardsPlayed');
+            setNotice(out.message ?? '');
+            setSession(out.session);
+          }}
           onTactic={(choice) => apply(useAdventureTactic(session, choice))} onEndTurn={() => apply(endTurn(session))} onLeave={finishBattle.bind(null, session)} />
       )}
 

@@ -1,7 +1,8 @@
 import { useI18n } from '../i18n.tsx';
-import type { ReactElement } from 'react';
+import { useState, type ReactElement } from 'react';
 import type { GameSettings } from '../types/settings.ts';
 import { MAIN_MENU_ITEMS } from '../data/menuConfig.ts';
+import { DAILY_MISSIONS, claimDailyMission, loadDailyProgress, type DailyProgress } from '../engine/dailyMissions.ts';
 import type { ScreenId } from '../types/navigation.ts';
 import {
   CardsIcon,
@@ -16,6 +17,7 @@ interface MainMenuScreenProps {
   totalUniqueCards: number;
   totalOwnedCopies: number;
   totalAvailableCards?: number;
+  onEarnCoins: (amount: number) => void;
   onNavigate: (screen: ScreenId) => void;
 }
 
@@ -53,9 +55,24 @@ export function MainMenuScreen({
   totalUniqueCards,
   totalOwnedCopies,
   totalAvailableCards = 82,
+  onEarnCoins,
   onNavigate,
 }: MainMenuScreenProps): ReactElement {
   const { t } = useI18n();
+  const [dailyProgress, setDailyProgress] = useState<DailyProgress>(() => loadDailyProgress());
+  const claimMission = (missionId: string): void => {
+    const result = claimDailyMission(missionId);
+    setDailyProgress(result.progress);
+    if (result.reward > 0) onEarnCoins(result.reward);
+  };
+  const achievements = [
+    { id: 'first-victory', title: 'First Victory', value: dailyProgress.lifetime.battlesWon, target: 1 },
+    { id: 'card-adept', title: 'Card Adept', value: dailyProgress.lifetime.cardsPlayed, target: 100 },
+    { id: 'pathfinder', title: 'Pathfinder', value: dailyProgress.lifetime.nodesExplored, target: 25 },
+    { id: 'elite-hunter', title: 'Elite Hunter', value: dailyProgress.lifetime.eliteDefeats, target: 5 },
+    { id: 'boss-breaker', title: 'Boss Breaker', value: dailyProgress.lifetime.bossDefeats, target: 3 },
+    { id: 'card-collector', title: 'Card Collector', value: totalUniqueCards, target: 20 },
+  ];
   const catalogueSize = Math.max(1, totalAvailableCards);
   const discovered = Math.min(totalUniqueCards, catalogueSize);
   const collectionPercent = Math.round((discovered / catalogueSize) * 100);
@@ -150,6 +167,65 @@ export function MainMenuScreen({
           );
         })}
       </nav>
+
+      <section className="daily-goals-panel fantasy-panel" aria-label={t('Daily missions and achievements')}>
+        <div className="daily-goals-heading">
+          <div>
+            <span className="daily-goals-eyebrow">{t('A LITTLE PROGRESS EVERY DAY')}</span>
+            <h2>{t('Daily Missions')}</h2>
+            <p>{t('Complete these goals to earn extra Ember Coins.')}</p>
+          </div>
+          <span className="daily-reset-note">☀ {t('Resets each day')}</span>
+        </div>
+        <div className="daily-mission-grid">
+          {DAILY_MISSIONS.map((mission) => {
+            const value = dailyProgress.daily[mission.metric];
+            const complete = value >= mission.target;
+            const claimed = dailyProgress.claimedMissionIds.includes(mission.id);
+            const percent = Math.min(100, Math.round((value / mission.target) * 100));
+            return (
+              <article className={`daily-mission-card ${complete ? 'is-complete' : ''}`} key={mission.id}>
+                <div className="daily-mission-card__top">
+                  <strong>{t(mission.title)}</strong>
+                  <span>{Math.min(value, mission.target)} / {mission.target}</span>
+                </div>
+                <p>{t(mission.description)}</p>
+                <div className="daily-mission-track" role="progressbar" aria-label={t(mission.title)} aria-valuemin={0} aria-valuemax={mission.target} aria-valuenow={Math.min(value, mission.target)}>
+                  <span style={{ width: percent + '%' }} />
+                </div>
+                <div className="daily-mission-card__bottom">
+                  <span>🪙 {mission.reward}</span>
+                  <button type="button" className="fantasy-btn fantasy-btn--primary" disabled={!complete || claimed}
+                    onClick={() => claimMission(mission.id)}>
+                    {claimed ? t('Claimed') : t('Claim Reward')}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="achievement-heading">
+          <div><h3>{t('Achievement Hall')}</h3><p>{t('Long-term milestones earned through normal play.')}</p></div>
+          <span>{achievements.filter(item => item.value >= item.target).length} / {achievements.length}</span>
+        </div>
+        <div className="achievement-grid">
+          {achievements.map((item) => {
+            const complete = item.value >= item.target;
+            const value = Math.min(item.value, item.target);
+            return (
+              <article className={`achievement-card ${complete ? 'is-unlocked' : ''}`} key={item.id}>
+                <span className="achievement-card__icon" aria-hidden="true">{complete ? '🏅' : '🔒'}</span>
+                <div className="achievement-card__copy">
+                  <strong>{t(item.title)}</strong>
+                  <small>{value} / {item.target}</small>
+                </div>
+                {complete && <span className="achievement-card__check" aria-label={t('Unlocked')}>✓</span>}
+              </article>
+            );
+          })}
+        </div>
+      </section>
     </main>
   );
 }

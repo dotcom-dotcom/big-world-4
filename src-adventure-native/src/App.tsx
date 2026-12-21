@@ -102,7 +102,12 @@ function AppContent(): ReactElement {
               : { collection: 'Collection', 'deck-builder': 'Deck Builder', adventure: 'Adventure', shop: 'Shop', arena: 'Arena', settings: 'Settings' })[activeScreen]}</div>
           </div>}
           <RealmIllustration screen={activeScreen} />
-          {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} totalAvailableCards={CARD_CATALOGUE.length} onNavigate={setActiveScreen} />}
+          {activeScreen === 'menu' && <MainMenuScreen settings={settings} onSettingsChange={setSettings} totalUniqueCards={summary.uniqueOwned} totalOwnedCopies={summary.totalCopies} totalAvailableCards={CARD_CATALOGUE.length} onEarnCoins={(amount) => {
+            const current = loadShopSave();
+            const next = { ...current, emberCoins: current.emberCoins + amount };
+            saveShopSave(next);
+            setShopSave(next);
+          }} onNavigate={setActiveScreen} />}
           {activeScreen === 'collection' && <CollectionScreen items={collection} onBack={() => setActiveScreen('menu')} />}
           {activeScreen === 'adventure' && (
             <AdventureScreen ownedQuantities={ownedQuantities} onEarnCoins={(amount) => {

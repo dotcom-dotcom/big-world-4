@@ -1055,3 +1055,58 @@ body { background:linear-gradient(145deg,#c9e6f3,#eaf5f7 55%,#c5ddea) fixed; }
   #root .home-atmosphere .menu-primary-cta,
   .menu-collection-progress__track span {transition:none}
 }
+
+
+/* Daily goals and achievements — clear, rewarding, and compact. */
+#root .home-atmosphere .daily-goals-panel {
+  grid-column:1 / -1; width:100%; box-sizing:border-box; margin-top:2px;
+  padding:clamp(16px,2vw,26px); border:1px solid #d9e4f02c;
+  border-radius:20px; background:linear-gradient(135deg,#10243be8,#14263be8 55%,#1b2c40e8);
+  box-shadow:0 18px 42px #050b1766, inset 0 1px 0 #ffffff0c;
+}
+.daily-goals-heading,.achievement-heading {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.daily-goals-eyebrow {color:#f3ce83;font-size:.67rem;font-weight:800;letter-spacing:.15em}
+.daily-goals-heading h2,.achievement-heading h3 {margin:4px 0 3px;color:#fff0cd;font-family:var(--font-display)}
+.daily-goals-heading p,.achievement-heading p {color:#d6e2ed;font-size:.8rem;line-height:1.45}
+.daily-reset-note {flex:0 0 auto;padding:7px 10px;border:1px solid #f0d49a55;border-radius:999px;color:#f6d89c;font-size:.72rem;background:#f0c87512}
+.daily-mission-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.daily-mission-card {min-width:0;padding:14px;border:1px solid #d8e6f02b;border-radius:14px;background:#08182a9c;display:flex;flex-direction:column;gap:10px}
+.daily-mission-card.is-complete {border-color:#9fdbb46b;background:linear-gradient(145deg,#163e36a8,#0a1a2bba)}
+.daily-mission-card__top {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;color:#fff1d5}
+.daily-mission-card__top strong {font-size:.9rem;line-height:1.35}
+.daily-mission-card__top span {color:#f5d795;font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.daily-mission-card p {min-height:2.6em;color:#d2dfeb;font-size:.75rem;line-height:1.4}
+.daily-mission-track {height:8px;border-radius:99px;background:#071222;overflow:hidden;border:1px solid #bbd3df29}
+.daily-mission-track span {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#58bca0,#b5e38b,#f3d18b);transition:width .25s ease}
+.daily-mission-card__bottom {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.daily-mission-card__bottom > span {color:#ffdc91;font-size:.82rem;font-weight:800}
+.daily-mission-card__bottom .fantasy-btn {min-height:36px;padding:6px 10px;font-size:.72rem}
+.achievement-heading {margin-top:22px;padding-top:16px;border-top:1px solid #d8e6f02c}
+.achievement-heading > span {color:#f5d795;font-size:.8rem;font-weight:800;white-space:nowrap}
+.achievement-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:12px}
+.achievement-card {display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #d8e6f025;border-radius:12px;background:#07182a88;color:#aebed0}
+.achievement-card.is-unlocked {border-color:#edca795f;background:#49391d66;color:#ffedc6}
+.achievement-card__icon {font-size:1.1rem;flex:0 0 auto;filter:saturate(.8)}
+.achievement-card__copy {display:flex;flex-direction:column;gap:2px;min-width:0}
+.achievement-card__copy strong {font-size:.73rem;line-height:1.25;overflow-wrap:anywhere}
+.achievement-card__copy small {color:#afc2d6;font-size:.67rem;font-variant-numeric:tabular-nums}
+.achievement-card.is-unlocked .achievement-card__copy small {color:#f1d898}
+.achievement-card__check {margin-left:auto;color:#a9e8b7;font-weight:900}
+@media(max-width:900px) {
+  #root .home-atmosphere .daily-goals-panel {grid-column:auto}
+  .daily-mission-grid {grid-template-columns:1fr}
+  .daily-mission-card p {min-height:0}
+  .achievement-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px) {
+  #root .home-atmosphere .daily-goals-panel {padding:13px}
+  .daily-goals-heading {align-items:flex-start}
+  .daily-goals-heading h2 {font-size:1.28rem}
+  .daily-reset-note {font-size:.65rem;padding:6px 8px}
+  .daily-mission-grid {gap:8px}
+  .daily-mission-card {padding:12px}
+  .achievement-grid {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) {
+  .daily-mission-track span {transition:none}
+}
