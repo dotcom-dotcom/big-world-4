@@ -39,6 +39,8 @@ export interface RunState {
   hp: number;
   maxHp: number;
   status: RunStatus;
+  /** Total enemies defeated across this run, carried between encounters. */
+  enemiesDefeated?: number;
   /** Regional bounty claimed once per act. */
   bountyClaimed?: boolean;
   /** Optional regional NPC quest, scoped to this act. */
