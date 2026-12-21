@@ -39,4 +39,6 @@ export interface RunState {
   hp: number;
   maxHp: number;
   status: RunStatus;
+  /** Regional bounty claimed once per act. */
+  bountyClaimed?: boolean;
 }
