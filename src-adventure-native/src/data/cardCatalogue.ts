@@ -2046,8 +2046,8 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "kind": "damage",
         "target": "single_enemy",
         "amount": 4,
-        "damageType": "attack",
         "hits": 1,
+        "damageType": "attack",
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
@@ -2071,17 +2071,17 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 1,
     "effects": [
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 4
-      },
-      {
         "kind": "cleanse",
         "target": "self",
         "count": 1
+      },
+      {
+        "kind": "gain_block",
+        "target": "self",
+        "amount": 3
       }
     ],
-    "effectText": "Gain 4 Block. Cleanse 1 debuff.",
+    "effectText": "Cleanse 1 debuff. Gain 3 Block.",
     "loreText": "A lantern that guides away lingering afflictions."
   },
   {
@@ -2098,13 +2098,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 5
       },
       {
-        "kind": "apply_status",
+        "kind": "fortify",
         "target": "self",
-        "status": "strength",
-        "stacks": 1
+        "amount": 5
       }
     ],
-    "effectText": "Gain 5 Block. Gain 1 Strength.",
+    "effectText": "Gain 5 Block. Convert 5 Block into 1 Shield if possible.",
     "loreText": "A warm biscuit shield lends courage."
   },
   {
@@ -2118,9 +2117,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 6,
-        "damageType": "attack",
+        "amount": 5,
         "hits": 1,
+        "damageType": "attack",
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
@@ -2132,7 +2131,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 2
       }
     ],
-    "effectText": "Deal 6 Attack damage. Apply 2 Poison.",
+    "effectText": "Deal 5 Attack damage. Apply 2 Poison.",
     "loreText": "Holly thorns leave a lingering sting."
   },
   {
@@ -2144,20 +2143,10 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 2,
     "effects": [
       {
-        "kind": "damage",
-        "target": "single_enemy",
-        "amount": 7,
-        "damageType": "spell",
-        "hits": 1,
-        "scalesWithStrength": false,
-        "affectedByWeak": false,
-        "affectedByVulnerable": false
-      },
-      {
         "kind": "apply_status",
         "target": "single_enemy",
         "status": "weak",
-        "stacks": 1
+        "stacks": 2
       },
       {
         "kind": "apply_status",
@@ -2166,7 +2155,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "stacks": 1
       }
     ],
-    "effectText": "Deal 7 Spell damage. Apply 1 Weak and 1 Vulnerable.",
+    "effectText": "Apply 2 Weak and 1 Vulnerable.",
     "loreText": "A midnight melody unsettles its listener."
   },
   {
@@ -2180,9 +2169,9 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 4,
-        "damageType": "attack",
+        "amount": 3,
         "hits": 2,
+        "damageType": "attack",
         "scalesWithStrength": true,
         "affectedByWeak": true,
         "affectedByVulnerable": true
@@ -2193,7 +2182,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 1
       }
     ],
-    "effectText": "Deal 4 Attack damage twice. Draw 1 card.",
+    "effectText": "Deal 3 Attack damage twice. Draw 1 card.",
     "loreText": "Two ringing sparks herald the next move."
   },
   {
@@ -2205,18 +2194,18 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 3,
     "effects": [
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 8
-      },
-      {
         "kind": "apply_status",
         "target": "self",
         "status": "shield",
         "stacks": 1
+      },
+      {
+        "kind": "draw",
+        "target": "self",
+        "amount": 1
       }
     ],
-    "effectText": "Gain 8 Block and 1 Shield.",
+    "effectText": "Gain 1 Shield. Draw 1 card.",
     "loreText": "An ice-wrapped gift shelters its bearer."
   },
   {
@@ -2228,23 +2217,13 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 3,
     "effects": [
       {
-        "kind": "gain_block",
-        "target": "self",
-        "amount": 6
-      },
-      {
         "kind": "apply_status",
         "target": "self",
         "status": "regeneration",
         "stacks": 2
-      },
-      {
-        "kind": "heal",
-        "target": "self",
-        "amount": 3
       }
     ],
-    "effectText": "Gain 6 Block, 2 Regeneration and heal 3 HP.",
+    "effectText": "Gain 2 Regeneration.",
     "loreText": "Evergreen branches mend what winter takes."
   },
   {
@@ -2258,17 +2237,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "damage",
         "target": "single_enemy",
-        "amount": 10,
-        "damageType": "spell",
+        "amount": 8,
         "hits": 1,
+        "damageType": "spell",
         "scalesWithStrength": false,
         "affectedByWeak": false,
         "affectedByVulnerable": false
-      },
-      {
-        "kind": "heal",
-        "target": "self",
-        "amount": 5
       },
       {
         "kind": "cleanse",
@@ -2276,7 +2250,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "count": 1
       }
     ],
-    "effectText": "Deal 10 Spell damage. Heal 5 HP. Cleanse 1 debuff.",
+    "effectText": "Deal 8 Spell damage. Cleanse 1 debuff.",
     "loreText": "The winter star shines through wounds and curses."
   },
   {
@@ -2290,13 +2264,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
       {
         "kind": "gain_block",
         "target": "self",
-        "amount": 8
-      },
-      {
-        "kind": "apply_status",
-        "target": "self",
-        "status": "strength",
-        "stacks": 2
+        "amount": 5
       },
       {
         "kind": "gain_energy",
@@ -2304,7 +2272,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "amount": 1
       }
     ],
-    "effectText": "Gain 8 Block, 2 Strength and 1 Energy.",
+    "effectText": "Gain 5 Block and 1 Energy.",
     "loreText": "The hearth's fire steels the body and spirit."
   },
   {
@@ -2322,29 +2290,12 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
         "minRemaining": 1
       },
       {
-        "kind": "damage",
+        "kind": "lifesteal",
         "target": "single_enemy",
-        "amount": 15,
-        "damageType": "spell",
-        "hits": 1,
-        "scalesWithStrength": false,
-        "affectedByWeak": false,
-        "affectedByVulnerable": false
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "vulnerable",
-        "stacks": 2
-      },
-      {
-        "kind": "apply_status",
-        "target": "single_enemy",
-        "status": "weak",
-        "stacks": 1
+        "amount": 7
       }
     ],
-    "effectText": "Lose 3 HP (minimum 1). Deal 15 Spell damage. Apply 2 Vulnerable and 1 Weak.",
+    "effectText": "Lose 3 HP (minimum 1). Drain up to 7 HP from the enemy and heal for HP actually lost.",
     "loreText": "A dangerous bargain buys power at a price."
   },
   {
@@ -2356,32 +2307,23 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "energyCost": 4,
     "effects": [
       {
-        "kind": "damage",
-        "target": "single_enemy",
-        "amount": 12,
-        "damageType": "spell",
-        "hits": 1,
-        "scalesWithStrength": false,
-        "affectedByWeak": false,
-        "affectedByVulnerable": false
-      },
-      {
-        "kind": "heal",
-        "target": "self",
-        "amount": 6
-      },
-      {
         "kind": "cleanse",
         "target": "self",
         "count": 2
       },
       {
-        "kind": "gain_block",
+        "kind": "heal",
         "target": "self",
         "amount": 5
+      },
+      {
+        "kind": "apply_status",
+        "target": "self",
+        "status": "shield",
+        "stacks": 1
       }
     ],
-    "effectText": "Deal 12 Spell damage. Heal 6 HP. Cleanse 2 debuffs. Gain 5 Block.",
+    "effectText": "Cleanse 2 debuffs. Heal 5 HP. Gain 1 Shield.",
     "loreText": "The aurora washes the battlefield in restorative light."
   }
 ] satisfies CardDefinitionV1[])
