@@ -41,4 +41,6 @@ export interface RunState {
   status: RunStatus;
   /** Regional bounty claimed once per act. */
   bountyClaimed?: boolean;
+  /** Optional regional NPC quest, scoped to this act. */
+  npcQuest?: { status: 'active' | 'claimed'; baseline: string[] };
 }
