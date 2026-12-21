@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  acceptCourierQuest, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -99,9 +99,18 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
                 {t('Claim bounty')} · 250 🪙
               </button>}
           </div>}
+          {run.courierQuest && <div className="fantasy-panel adv-node-panel">
+            <h2>📦 {t('Lost parcel')}</h2>
+            <p>{t(run.courierQuest.status === 'claimed' ? 'Reward claimed' : courierQuestReady(run) ? 'Return to the courier to deliver the parcel.' : 'Find a new treasure cache to recover the parcel.')}</p>
+            {run.courierQuest.status === 'active' && <button type="button" className="fantasy-btn fantasy-btn--primary"
+              disabled={!courierQuestReady(run) || run.position !== run.courierQuest.origin}
+              onClick={() => { const next = claimCourierQuest(session); if (next !== session) { apply(next); onEarnCoins(300); } }}>
+              {t('Deliver parcel')} · 300 🪙
+            </button>}
+          </div>}
           <p className="adv-hint">{t('Move to a neighboring location. Explore freely or challenge the boss.')}</p>
-          <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
-            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []} onChoose={(id) => apply(chooseNode(session, id))} />
+          <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
+            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => apply(chooseNode(session, id))} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
         </>
       )}
@@ -120,6 +129,9 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             {node.type === 'event' ? <>
               <p>{t(adventureEventStory(session).description)}</p>
               <div className="adv-actions">
+                {!run.courierQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptCourierQuest(session))}>
+                  📦 {t('Accept lost parcel quest')}
+                </button>}
                 {!run.npcQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptRangerQuest(session))}>
                   🏹 {t('Accept ranger contract')}
                 </button>}
