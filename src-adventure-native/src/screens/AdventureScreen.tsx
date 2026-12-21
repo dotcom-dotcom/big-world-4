@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -92,7 +92,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       {session.kind === 'battle' && (
         <BattleView session={session} battle={session.battle} enemy={session.enemy} log={session.log} notice={notice}
           onPlay={(id) => { const out = playHandCard(session, id); setNotice(out.message ?? ''); setSession(out.session); }}
-          onEndTurn={() => apply(endTurn(session))} onLeave={finishBattle.bind(null, session)} />
+          onTactic={(choice) => apply(useAdventureTactic(session, choice))} onEndTurn={() => apply(endTurn(session))} onLeave={finishBattle.bind(null, session)} />
       )}
 
       {session.kind === 'node' && (() => {
