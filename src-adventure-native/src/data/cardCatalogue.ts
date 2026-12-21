@@ -1740,7 +1740,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "effectText": "Deal 20 Spell damage. Lose 2 HP (minimum 1 HP remaining).",
     "loreText": "The final dusk demands a price from every star."
   }
-  ,...[
+  ,...([
   {
     "id": "xmas-0",
     "name": "Snowball Strike",
@@ -1980,7 +1980,7 @@ export const cardDefinitionsV1: CardDefinitionV1[] = [
     "effectText": "Deal 16 Spell damage.",
     "loreText": "A relic of the winter festival."
   }
-]
+] satisfies CardDefinitionV1[])
 ];
 
 
