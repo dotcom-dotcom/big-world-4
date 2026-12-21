@@ -3,6 +3,9 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactElem
 export type Language = 'vi' | 'en';
 
 const VI: Record<string, string> = {
+  "Ranger contract": "Hợp đồng trinh sát",
+  "Clear two new enemy camps": "Dọn sạch hai trại địch mới",
+  "Accept ranger contract": "Nhận nhiệm vụ từ trinh sát",
   "World map": "Bản đồ thế giới",
   "Current location": "Vị trí hiện tại",
   "Regional bounty": "Nhiệm vụ khu vực",
