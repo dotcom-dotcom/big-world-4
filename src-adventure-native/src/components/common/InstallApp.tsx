@@ -26,7 +26,7 @@ export function InstallApp() {
     <button type="button" className="fantasy-btn" onClick={install}>↓ {vi ? 'Cài đặt ứng dụng' : 'Install app'}</button>
     {help && <div className="install-app__help" role="dialog" aria-label={vi ? 'Hướng dẫn cài đặt' : 'Install instructions'}>
       <strong>{vi ? 'Cài game lên thiết bị' : 'Install the game'}</strong>
-      <p>{vi ? 'Android / Chrome: mở menu ⋮ → Cài đặt ứng dụng hoặc Thêm vào màn hình chính. iPhone / Safari: Chia sẻ → Thêm vào Màn hình chính. Máy tính: chọn biểu tượng cài đặt trên thanh địa chỉ (nếu trình duyệt hỗ trợ). Cần kết nối mạng để chơi.' : 'Android / Chrome: menu ⋮ → Install app or Add to Home screen. iPhone / Safari: Share → Add to Home Screen. On desktop, use the install icon in the address bar if supported. Internet is required to play.'}</p>
+      <p>{vi ? 'Android / Chrome: mở menu ⋮ → Cài đặt ứng dụng hoặc Thêm vào màn hình chính. iPhone / Safari: Chia sẻ → Thêm vào Màn hình chính. Máy tính: chọn biểu tượng cài đặt trên thanh địa chỉ (nếu trình duyệt hỗ trợ). Để chơi offline, vào Cài đặt và tải gói dữ liệu trước.' : 'Android / Chrome: menu ⋮ → Install app or Add to Home screen. iPhone / Safari: Share → Add to Home Screen. On desktop, use the install icon in the address bar if supported. To play offline, first download the offline pack in Settings.'}</p>
       <button type="button" className="fantasy-btn" onClick={() => setHelp(false)}>{vi ? 'Đóng' : 'Close'}</button>
     </div>}
   </div>;
