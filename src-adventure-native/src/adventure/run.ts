@@ -37,7 +37,12 @@ export function startRun(input: StartRunInput): RunState {
 /** Nodes the player may enter next. Empty while a node is pending or after the run has ended. */
 export function availableNodeIds(run: RunState): string[] {
   if (run.status !== 'active' || run.pending !== null) return [];
-  return run.position === null ? [...run.map.startNodeIds] : [...run.map.nodes[run.position].next];
+  if (run.position === null) return [...run.map.startNodeIds];
+  // The world is bidirectional: explored locations remain available for travel.
+  const current = run.map.nodes[run.position];
+  const neighbours = [...current.next, ...Object.values(run.map.nodes)
+    .filter(node => node.next.includes(current.id)).map(node => node.id)];
+  return [...new Set(neighbours)].filter(id => id !== run.position);
 }
 
 export function enterNode(run: RunState, nodeId: string): RunState {
