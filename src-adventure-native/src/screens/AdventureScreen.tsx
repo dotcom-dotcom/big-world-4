@@ -6,7 +6,7 @@ import { useI18n } from '../i18n.tsx';
 import { useState, useEffect, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  acceptCourierQuest, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  acceptCourierQuest, hasReachableParcel, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -146,9 +146,10 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           {notice && <p className="adv-notice" role="alert">{notice}</p>}
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
             .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' && !courierQuestReady(run) ? Object.values(run.map.nodes).filter(node => node.type === 'treasure' && !run.visited.includes(node.id)).map(node => node.id) : [])]} onChoose={(id) => {
-              if (!run.visited.includes(id)) recordDailyActivity('nodesExplored');
               try {
-                apply(chooseNode(session, id));
+                const next = chooseNode(session, id);
+                if (next.kind === 'map' && next.run.visited.length > run.visited.length) recordDailyActivity('nodesExplored');
+                apply(next);
               } catch (error) {
                 setNotice(error instanceof Error ? error.message : 'Could not start encounter.');
               }
@@ -180,7 +181,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             {node.type === 'event' ? <>
               <p>{t(adventureEventStory(session).description)}</p>
               <div className="adv-actions">
-                {!run.courierQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptCourierQuest(session))}>
+                {!run.courierQuest && hasReachableParcel(leaveNode(session).run) && <button type="button" className="fantasy-btn" onClick={() => apply(acceptCourierQuest(session))}>
                   📦 {t('Accept lost parcel quest')}
                 </button>}
                 {!run.npcQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptRangerQuest(session))}>
