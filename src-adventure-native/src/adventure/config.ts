@@ -28,7 +28,7 @@ export const ACT_I_PROVISIONAL: ActConfig = {
   lanes: 5,
   paths: 4,
   treasureFloor: 4,
-  weights: { combat: 48, event: 20, elite: 10, shop: 8, rest: 14 },
+  weights: { combat: 62, event: 6, elite: 10, shop: 8, rest: 14 },
   minFloor: { elite: 3, shop: 2, rest: 2 },
   required: { elite: 1, shop: 1, rest: 2 },
 };
