@@ -283,9 +283,10 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
       <details className="fantasy-panel adv-log" aria-live="polite"><summary style={{cursor:"pointer",fontWeight:700}}>{t("Battle log")}</summary>
         {log.map((line, index) => <div key={`${index}-${line}`}>{t(line)}</div>)}
-        {notice && <div className="adv-notice">{t(notice)}</div>}
+        
       </details>
 
+      {notice && <div className="adv-notice" role="alert">{t(notice)}</div>}
       {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={castingCard !== null} onClick={onEndTurn}>{t("End Turn")}</button></div>}
 
 
