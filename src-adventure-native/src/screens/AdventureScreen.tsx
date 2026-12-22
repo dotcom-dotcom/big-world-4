@@ -111,9 +111,9 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           </div>}
           {run.courierQuest && <div className="fantasy-panel adv-node-panel">
             <h2>📦 {t('Lost parcel')}</h2>
-            <p>{t(run.courierQuest.status === 'claimed' ? 'Reward claimed' : courierQuestReady(run) ? 'Return to the courier to deliver the parcel.' : 'Find a new treasure cache to recover the parcel.')}</p>
+            <p>{t(run.courierQuest.status === 'claimed' ? 'Reward claimed' : courierQuestReady(run) ? 'Parcel found. Deliver it from your current location.' : 'Find a new treasure cache to recover the parcel.')}</p>
             {run.courierQuest.status === 'active' && <button type="button" className="fantasy-btn fantasy-btn--primary"
-              disabled={!courierQuestReady(run) || run.position !== run.courierQuest.origin}
+              disabled={!courierQuestReady(run)}
               onClick={() => { const next = claimCourierQuest(session); if (next !== session) { apply(next); onEarnCoins(300); } }}>
               {t('Deliver parcel')} · 300 🪙
             </button>}
@@ -121,7 +121,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           <p className="adv-hint">{t('Choose one of the connected paths ahead. Each place can be cleared only once.')}</p>
           {notice && <p className="adv-notice" role="alert">{notice}</p>}
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
-            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => {
+            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' && !courierQuestReady(run) ? Object.values(run.map.nodes).filter(node => node.type === 'treasure' && !run.visited.includes(node.id)).map(node => node.id) : [])]} onChoose={(id) => {
               if (!run.visited.includes(id)) recordDailyActivity('nodesExplored');
               try {
                 apply(chooseNode(session, id));
