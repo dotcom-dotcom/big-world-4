@@ -119,7 +119,7 @@ function AppContent(): ReactElement {
           )}
           {activeScreen === 'deck-builder' && <DeckBuilderScreen items={collection} onBack={() => setActiveScreen('menu')} />}
           {activeScreen === 'arena' && <ArenaScreen onBack={() => setActiveScreen('menu')} />}
-          {activeScreen === 'shop' && <ShopScreen onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
+          {activeScreen === 'shop' && <ShopScreen starterOwned={starterProgress.ownedQuantities} onSaveChange={setShopSave} onBack={() => setActiveScreen('menu')} />}
           {activeScreen === 'settings' && <SettingsScreen settings={settings} onChange={setSettings} onBack={() => setActiveScreen('menu')} />}
         </Suspense>
       </div>}
