@@ -307,7 +307,6 @@ export function courierQuestReady(run: RunState): boolean {
 export function claimCourierQuest(session: Session): Session {
   if (session.kind !== 'map' || !courierQuestReady(session.run)) return session;
   const quest = session.run.courierQuest!;
-  // Return to the courier to deliver the parcel.
-  if (session.run.position !== quest.origin) return session;
+  // Routes are forward-only: deliver at the current location once the parcel is found.
   return { ...session, run: { ...session.run, courierQuest: { ...quest, status: 'claimed' } } };
 }
