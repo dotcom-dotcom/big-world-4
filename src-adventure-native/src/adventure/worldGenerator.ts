@@ -103,5 +103,10 @@ export function generateWorld(seed:number,act:ActConfig):AdventureMap{
    current+=1;
   }
  }
+ // Quiet stretches replace ordinary fights, never landmarks or the opening floor.
+ // Keep routes intact; a quiet road costs no HP and grants no rewards.
+ for(const node of Object.values(nodes)){
+  if(node.type==='combat'&&node.floor>1&&node.floor<floors-1&&rng()<0.28)node.type='empty';
+ }
  return {seed,actId:act.id,floors,lanes,nodes,startNodeIds:[startId],bossNodeId:bossId};
 }
