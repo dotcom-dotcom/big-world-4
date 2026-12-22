@@ -1,3 +1,6 @@
+import { ComboBookModal } from '../components/adventure/ComboBookModal.tsx';
+import { loadDiscoveredCombos } from '../engine/combat/comboBookStorage.ts';
+import { COMBO_RECIPES } from '../engine/combat/comboCatalogue.ts';
 import { useI18n } from '../i18n.tsx';
 import { useMemo, useState, useId, type ReactElement } from 'react';
 import { CardDetailModal } from '../components/cards/CardDetailModal.tsx';
@@ -59,6 +62,8 @@ const INITIAL_FILTER: CollectionFilter = {
 
 export function CollectionScreen({ items, onBack }: CollectionScreenProps): ReactElement {
   const { t } = useI18n();
+  const [showComboBook, setShowComboBook] = useState(false);
+  const [comboIds] = useState(() => loadDiscoveredCombos());
   const [filter, setFilter] = useState<CollectionFilter>(INITIAL_FILTER);
   const [showcaseOnly, setShowcaseOnly] = useState<boolean>(false);
   const [ownedOnly, setOwnedOnly] = useState<boolean>(false);
@@ -106,6 +111,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
         onBack={onBack}
         rightSlot={
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => setShowComboBook(true)} aria-haspopup="dialog">📚 {t("Combo Book")} ({comboIds.length}/{COMBO_RECIPES.length})</button>
             <button type="button" className={`fantasy-btn ${ownedOnly ? 'fantasy-btn--primary' : 'fantasy-btn--ghost'}`} onClick={() => { setOwnedOnly(true); setShowcaseOnly(false); }}>
               {t("Owned Cards")} ({summary.uniqueOwned})
             </button>
@@ -127,6 +133,7 @@ export function CollectionScreen({ items, onBack }: CollectionScreenProps): Reac
         }
       />
 
+      {showComboBook && <ComboBookModal discoveredIds={comboIds} onClose={() => setShowComboBook(false)} />}
       <div className="fantasy-panel collection-toolbar vault-toolbar">
         <div className="collection-search-row">
           <input
