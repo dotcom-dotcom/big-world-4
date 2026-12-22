@@ -1,4 +1,4 @@
-import { AutoOfflinePack } from './components/common/OfflinePack.tsx';
+
 import { Suspense, lazy, useEffect, useMemo, useState, type ReactElement, type CSSProperties } from 'react';
 import { CARD_CATALOGUE } from './data/cardCatalogue.ts';
 import { getCollectionSummary } from './engine/cardRules.ts';
@@ -66,7 +66,7 @@ function AppContent(): ReactElement {
 
   return (
     <div className={`app-shell ${activeScreen === 'menu' ? 'home-atmosphere' : ''}`}>
-      <AutoOfflinePack />
+
       <div className="app-language-switcher" role="group" aria-label="Language / Ngôn ngữ">
         <span>LANG</span>
         <button type="button" className={language === "vi" ? "is-active" : ""} aria-pressed={language === "vi"} onClick={() => setLanguage("vi")}>VI</button>
