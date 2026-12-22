@@ -559,11 +559,10 @@ export function endPlayerTurn(
 ): BattleState {
   const next = structuredClone(state) as BattleState;
   if (next.phase !== 'player_action' || next.result) return next;
-  const runIds = new Set([...state.hand, ...state.drawPile, ...state.discardPile, ...state.activePowers.map(power => power.card.id)]);
-  const catalogueValidation = validateCardDefinitions(cards.filter(card => runIds.has(card.id)), cards);
-  const enemyValidation = validateEnemyDefinitions([enemy]);
-  if (!catalogueValidation.valid || !enemyValidation.valid || enemy.id !== next.enemyId) {
-    throw new Error('Battle turn received an invalid or mismatched card catalogue/enemy definition.');
+  // The battle and its catalogue were validated at creation. Revalidating the
+  // transient piles here can reject a valid turn after a Power is activated.
+  if (enemy.id !== next.enemyId || enemy.intents.length !== next.enemyIntentCount) {
+    throw new Error('Battle enemy definition does not match.');
   }
   const map = getCardMap(cards);
   resolveEndOfTurnStatuses(next, 'player', map);
