@@ -3,7 +3,7 @@ import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
 import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import { useI18n } from '../i18n.tsx';
-import { useState, useEffect, type ReactElement } from 'react';
+import { useState, useEffect, useRef, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
   acceptCourierQuest, hasReachableParcel, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
@@ -73,6 +73,19 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       if (session) localStorage.setItem(RUN_KEY, JSON.stringify(session));
       else localStorage.removeItem(RUN_KEY);
     } catch { /* Storage unavailable; current run remains playable. */ }
+  }, [session]);
+  const lastVisited = useRef<{ act: string; ids: string[] } | null>(
+    session ? { act: session.run.actId, ids: [...session.run.visited] } : null
+  );
+  useEffect(() => {
+    if (!session) { lastVisited.current = null; return; }
+    const { actId, visited } = session.run;
+    const previous = lastVisited.current;
+    if (previous && previous.act === actId) {
+      const added = visited.filter(id => !previous.ids.includes(id)).length;
+      if (added) recordDailyActivity('nodesExplored', added);
+    }
+    lastVisited.current = { act: actId, ids: [...visited] };
   }, [session]);
   const [notice, setNotice] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
@@ -148,7 +161,6 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' && !courierQuestReady(run) ? Object.values(run.map.nodes).filter(node => node.type === 'treasure' && !run.visited.includes(node.id)).map(node => node.id) : [])]} onChoose={(id) => {
               try {
                 const next = chooseNode(session, id);
-                if (next.kind === 'map' && next.run.visited.length > run.visited.length) recordDailyActivity('nodesExplored');
                 apply(next);
               } catch (error) {
                 setNotice(error instanceof Error ? error.message : 'Could not start encounter.');
