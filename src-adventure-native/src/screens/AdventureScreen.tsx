@@ -119,10 +119,15 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             </button>}
           </div>}
           <p className="adv-hint">{t('Choose one of the connected paths ahead. Each place can be cleared only once.')}</p>
+          {notice && <p className="adv-notice" role="alert">{notice}</p>}
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
             .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => {
               if (!run.visited.includes(id)) recordDailyActivity('nodesExplored');
-              apply(chooseNode(session, id));
+              try {
+                apply(chooseNode(session, id));
+              } catch (error) {
+                setNotice(error instanceof Error ? error.message : 'Could not start encounter.');
+              }
             }} />
           <div className="adv-legend">{(Object.keys(NODE_ICON) as Array<keyof typeof NODE_ICON>).map((type) => <span key={type}>{NODE_ICON[type]} {t(NODE_LABEL[type])}</span>)}</div>
         </>
