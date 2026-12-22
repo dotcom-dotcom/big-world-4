@@ -38,8 +38,9 @@ export function MapView({map,available,visited,position,questTargets=[],onChoose
    const target=questTargets.includes(node.id)&&!seen;
    const known=here||open||scouted||node.type==='boss';
    const name=t(seen?'Completed location':known?NODE_LABEL[node.type]:'Unknown room');
-   const icon=here?'📍':seen?'✓':target?'🏹':known?NODE_ICON[node.type]:terrain(node.lane,node.floor);
-   const label=here?t('Current location'):seen?t('Completed location'):known?name:'···';
+   const icon=here?'📍':seen?'':target?'🏹':known?NODE_ICON[node.type]:terrain(node.lane,node.floor);
+   const label=here?t('Current location'):seen?'':known?name:'···';
+   if(seen&&!here)return <span key={node.id} aria-hidden="true" style={{gridColumn:node.lane+1,gridRow:map.floors-node.floor+1,minHeight:48,pointerEvents:'none'}} />;
    return <button key={node.id} type="button" disabled={!open} onClick={()=>onChoose(node.id)} aria-label={here?t('Current location'):name} title={name}
     style={{gridColumn:node.lane+1,gridRow:map.floors-node.floor+1,minHeight:48,padding:3,borderRadius:8,position:'relative',zIndex:1,
      border:here?'2px solid #ffe18b':target?'2px solid #f5ad62':open?'2px solid #8debd2':seen?'1px solid #78988b':'1px solid #536e69',
