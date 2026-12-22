@@ -35,6 +35,7 @@ export function reachableNodes(session: Session): string[] {
 export function chooseNode(session: Session, nodeId: string): Session {
   if (session.kind !== 'map') throw new Error('Choose a node from the map.');
   const run = enterNode(session.run, nodeId);
+  if (run.map.nodes[nodeId].type === 'empty') return { kind: 'map', run: resolveNonCombatNode(run) };
   if (!isCombatNode(run.map.nodes[nodeId])) return { kind: 'node', run };
   const { battle, enemy } = startNodeBattle(run);
   return { kind: 'battle', run, battle, enemy, log: [`${enemy.name} appears!`] };
