@@ -3,10 +3,10 @@ import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
 import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import { useI18n } from '../i18n.tsx';
-import { useState, type ReactElement } from 'react';
+import { useState, useEffect, useRef, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
-  acceptCourierQuest, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
+  acceptCourierQuest, hasReachableParcel, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
 } from '../adventure/session.ts';
 import { BattleView } from '../components/adventure/BattleView.tsx';
 import { AdventureDeckModal } from '../components/adventure/AdventureDeckModal.tsx';
@@ -47,9 +47,46 @@ function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
   return newSession(freshSeed(), owned, deck);
 }
 
+const RUN_KEY = 'eternal_deck_adventure_session_v1';
+function restoreSession(owned: Readonly<Record<string, number>>): Session | null {
+  try {
+    const raw = localStorage.getItem(RUN_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as Session;
+    if (!saved || !['map', 'node', 'battle', 'over'].includes(saved.kind) ||
+        !saved.run || !saved.run.map?.nodes || !Array.isArray(saved.run.runDeck) ||
+        !Array.isArray(saved.run.visited) || !Number.isFinite(saved.run.hp)) return null;
+    const store = loadDeckStore();
+    const selected = store.decks.find(d => d.id === store.activeDeckId);
+    if (!selected || selected.cardIds.some((id, i, ids) =>
+      ids.slice(0, i + 1).filter(x => x === id).length > (owned[id] ?? 0))) return null;
+    if (saved.kind === 'battle' && (!saved.battle || !saved.enemy)) return null;
+    return saved;
+  } catch { return null; }
+}
+
 export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: AdventureScreenProps): ReactElement {
   const { t } = useI18n();
-  const [session, setSession] = useState<Session | null>(() => prepareRun(ownedQuantities));
+  const [session, setSession] = useState<Session | null>(() => restoreSession(ownedQuantities) ?? prepareRun(ownedQuantities));
+  useEffect(() => {
+    try {
+      if (session) localStorage.setItem(RUN_KEY, JSON.stringify(session));
+      else localStorage.removeItem(RUN_KEY);
+    } catch { /* Storage unavailable; current run remains playable. */ }
+  }, [session]);
+  const lastVisited = useRef<{ act: string; ids: string[] } | null>(
+    session ? { act: session.run.actId, ids: [...session.run.visited] } : null
+  );
+  useEffect(() => {
+    if (!session) { lastVisited.current = null; return; }
+    const { actId, visited } = session.run;
+    const previous = lastVisited.current;
+    if (previous && previous.act === actId) {
+      const added = visited.filter(id => !previous.ids.includes(id)).length;
+      if (added) recordDailyActivity('nodesExplored', added);
+    }
+    lastVisited.current = { act: actId, ids: [...visited] };
+  }, [session]);
   const [notice, setNotice] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const [showRunDeck, setShowRunDeck] = useState(false);
@@ -111,9 +148,9 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           </div>}
           {run.courierQuest && <div className="fantasy-panel adv-node-panel">
             <h2>📦 {t('Lost parcel')}</h2>
-            <p>{t(run.courierQuest.status === 'claimed' ? 'Reward claimed' : courierQuestReady(run) ? 'Return to the courier to deliver the parcel.' : 'Find a new treasure cache to recover the parcel.')}</p>
+            <p>{t(run.courierQuest.status === 'claimed' ? 'Reward claimed' : courierQuestReady(run) ? 'Parcel found. Deliver it from your current location.' : 'Find a new treasure cache to recover the parcel.')}</p>
             {run.courierQuest.status === 'active' && <button type="button" className="fantasy-btn fantasy-btn--primary"
-              disabled={!courierQuestReady(run) || run.position !== run.courierQuest.origin}
+              disabled={!courierQuestReady(run)}
               onClick={() => { const next = claimCourierQuest(session); if (next !== session) { apply(next); onEarnCoins(300); } }}>
               {t('Deliver parcel')} · 300 🪙
             </button>}
@@ -121,10 +158,10 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
           <p className="adv-hint">{t('Choose one of the connected paths ahead. Each place can be cleared only once.')}</p>
           {notice && <p className="adv-notice" role="alert">{notice}</p>}
           <MapView map={run.map} position={run.position} available={reachableNodes(session)} visited={run.visited} questTargets={[...(run.npcQuest?.status === 'active' ? Object.values(run.map.nodes)
-            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' ? [run.courierQuest.origin] : [])]} onChoose={(id) => {
-              if (!run.visited.includes(id)) recordDailyActivity('nodesExplored');
+            .filter(node => ['combat', 'elite'].includes(node.type) && !run.visited.includes(node.id)).map(node => node.id) : []), ...(run.courierQuest?.status === 'active' && !courierQuestReady(run) ? Object.values(run.map.nodes).filter(node => node.type === 'treasure' && !run.visited.includes(node.id)).map(node => node.id) : [])]} onChoose={(id) => {
               try {
-                apply(chooseNode(session, id));
+                const next = chooseNode(session, id);
+                apply(next);
               } catch (error) {
                 setNotice(error instanceof Error ? error.message : 'Could not start encounter.');
               }
@@ -156,7 +193,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             {node.type === 'event' ? <>
               <p>{t(adventureEventStory(session).description)}</p>
               <div className="adv-actions">
-                {!run.courierQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptCourierQuest(session))}>
+                {!run.courierQuest && hasReachableParcel(leaveNode(session).run) && <button type="button" className="fantasy-btn" onClick={() => apply(acceptCourierQuest(session))}>
                   📦 {t('Accept lost parcel quest')}
                 </button>}
                 {!run.npcQuest && <button type="button" className="fantasy-btn" onClick={() => apply(acceptRangerQuest(session))}>

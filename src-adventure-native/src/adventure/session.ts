@@ -287,12 +287,29 @@ export function claimRangerQuest(session: Session): Session {
   return { ...session, run: { ...session.run, npcQuest: { ...quest, status: 'claimed' } } };
 }
 
+/** Whether a treasure remains reachable on at least one forward route. */
+export function hasReachableParcel(run: RunState): boolean {
+  const queue = [...availableNodeIds(run)];
+  const seen = new Set<string>();
+  while (queue.length) {
+    const id = queue.pop()!;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const node = run.map.nodes[id];
+    if (!node || run.visited.includes(id)) continue;
+    if (node.type === 'treasure') return true;
+    queue.push(...node.next);
+  }
+  return false;
+}
+
 /** A roadside courier asks the player to recover a lost parcel from a new cache. */
 export function acceptCourierQuest(session: Session): Session {
   if (session.kind !== 'node' || session.run.courierQuest) return session;
   const node = session.run.map.nodes[session.run.pending as string];
   if (node?.type !== 'event') return session;
   const next = leaveNode(session);
+  if (!hasReachableParcel(next.run)) return session;
   return { ...next, run: { ...next.run, courierQuest: {
     status: 'active', baseline: [...next.run.visited], origin: node.id,
   } } };
@@ -307,7 +324,6 @@ export function courierQuestReady(run: RunState): boolean {
 export function claimCourierQuest(session: Session): Session {
   if (session.kind !== 'map' || !courierQuestReady(session.run)) return session;
   const quest = session.run.courierQuest!;
-  // Return to the courier to deliver the parcel.
-  if (session.run.position !== quest.origin) return session;
+  // Routes are forward-only: deliver at the current location once the parcel is found.
   return { ...session, run: { ...session.run, courierQuest: { ...quest, status: 'claimed' } } };
 }
