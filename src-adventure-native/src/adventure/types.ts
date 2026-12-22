@@ -1,4 +1,4 @@
-export type NodeType = 'combat' | 'elite' | 'rest' | 'shop' | 'event' | 'treasure' | 'boss';
+export type NodeType = 'combat' | 'elite' | 'rest' | 'shop' | 'event' | 'empty' | 'treasure' | 'boss';
 
 export interface MapNode {
   id: string;
