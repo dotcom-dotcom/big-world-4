@@ -239,7 +239,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={locked || session.tacticUsed || battle.player.hp >= battle.player.maxHp} onClick={() => onTactic('recover')}>✚ {t('Recover')} +3 HP</button>
           </div>
         </div>
-        <div className="adv-energy-hint">{t('Unused energy carries to the next turn (up to 4 bonus).')}</div>
+        <div className="adv-energy-hint">{t('Energy resets each turn. Unused energy expires.')}</div>
         <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
