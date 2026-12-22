@@ -175,10 +175,10 @@ function validateEffects(
   });
 }
 
-export function validateCardDefinitions(cards: readonly CardDefinitionV1[]): ValidationResult {
+export function validateCardDefinitions(cards: readonly CardDefinitionV1[], catalogue: readonly CardDefinitionV1[] = cards): ValidationResult {
   const issues: ValidationIssue[] = [];
   const ids = new Set<string>();
-  const powerIds = new Set(cards.filter((card) => card.cardType === 'power').map((card) => card.id));
+  const powerIds = new Set(catalogue.filter((card) => card.cardType === 'power').map((card) => card.id));
 
   cards.forEach((card, index) => {
     const path = `cards[${index}:${card.id}]`;
