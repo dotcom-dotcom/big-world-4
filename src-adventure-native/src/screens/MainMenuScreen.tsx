@@ -1,6 +1,3 @@
-import { ComboBookModal } from '../components/adventure/ComboBookModal.tsx';
-import { loadDiscoveredCombos } from '../engine/combat/comboBookStorage.ts';
-import { COMBO_RECIPES } from '../engine/combat/comboCatalogue.ts';
 import { useI18n } from '../i18n.tsx';
 import { useState, type ReactElement } from 'react';
 import type { GameSettings } from '../types/settings.ts';
@@ -62,8 +59,6 @@ export function MainMenuScreen({
   onNavigate,
 }: MainMenuScreenProps): ReactElement {
   const { t } = useI18n();
-  const [showComboBook, setShowComboBook] = useState(false);
-  const [comboIds] = useState(() => loadDiscoveredCombos());
   const [dailyProgress, setDailyProgress] = useState<DailyProgress>(() => loadDailyProgress());
   const claimMission = (missionId: string): void => {
     const result = claimDailyMission(missionId);
@@ -84,11 +79,6 @@ export function MainMenuScreen({
 
   return (
     <main className="menu-screen">
-      <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => setShowComboBook(true)} aria-haspopup="dialog" style={{position:'relative',zIndex:2}}>
-        📚 {t('Combo Book')} · {comboIds.length}/{COMBO_RECIPES.length}
-      </button>
-      {showComboBook && <ComboBookModal discoveredIds={comboIds} onClose={() => setShowComboBook(false)} />}
-      <small style={{opacity:0.7}}>Build: routes-combo-v2</small>
       <section className="menu-hero">
         <span className="menu-eyebrow">{t('YOUR ADVENTURE STARTS HERE')}</span>
         <h1 className="menu-title">LEGENDS OF THE ETERNAL DECK</h1>
