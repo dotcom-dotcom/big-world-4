@@ -145,7 +145,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
             setNotice(out.message ?? '');
             setSession(out.session);
           }}
-          onTactic={(choice) => apply(useAdventureTactic(session, choice))} onEndTurn={() => apply(endTurn(session))} onLeave={finishBattle.bind(null, session)} />
+          onTactic={(choice) => apply(useAdventureTactic(session, choice))} onEndTurn={() => { try { apply(endTurn(session)); } catch (error) { setNotice(error instanceof Error ? error.message : 'Could not end turn.'); } }} onLeave={finishBattle.bind(null, session)} />
       )}
 
       {session.kind === 'node' && (() => {
