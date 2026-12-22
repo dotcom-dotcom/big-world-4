@@ -418,9 +418,12 @@ function beginPlayerTurn(state: BattleState, cards: ReadonlyMap<string, CardDefi
 }
 
 export function createBattle(setup: BattleSetup): BattleState {
-  const cardsValidation = validateCardDefinitions(setup.cards);
+  // Validate the cards used by this run, not unrelated collection entries.
+  const runIds = new Set(setup.deck);
+  const runCards = setup.cards.filter(card => runIds.has(card.id));
+  const cardsValidation = validateCardDefinitions(runCards);
   if (!cardsValidation.valid) {
-    throw new Error(`Invalid card catalogue: ${cardsValidation.issues.map((item) => item.message).join('; ')}`);
+    throw new Error(`Invalid run cards: ${cardsValidation.issues.map((item) => item.message).join('; ')}`);
   }
   const enemyValidation = validateEnemyDefinitions([setup.enemy]);
   if (!enemyValidation.valid) {
@@ -487,8 +490,10 @@ export function playCard(
   cards: readonly CardDefinitionV1[],
 ): PlayCardResult {
   const next = structuredClone(state) as BattleState;
-  const catalogueValidation = validateCardDefinitions(cards);
-  if (!catalogueValidation.valid) return { state: next, played: false, cancelledByFreeze: false, reason: 'Invalid card catalogue.' };
+  const catalogueValidation = validateCardDefinitions(cards.filter(card =>
+    state.hand.includes(card.id) || state.drawPile.includes(card.id) || state.discardPile.includes(card.id) ||
+    state.activePowers.some(power => power.card.id === card.id)));
+  if (!catalogueValidation.valid) return { state: next, played: false, cancelledByFreeze: false, reason: 'Invalid run cards: ' + catalogueValidation.issues.map(issue => issue.message).join('; ') };
   if (next.phase !== 'player_action' || next.result) return { state: next, played: false, cancelledByFreeze: false, reason: 'Not the player action phase.' };
   if (next.playerActionSkipped) return { state: next, played: false, cancelledByFreeze: false, reason: 'Player is Stunned and cannot play cards this turn.' };
   const card = cards.find((item) => item.id === cardId);
