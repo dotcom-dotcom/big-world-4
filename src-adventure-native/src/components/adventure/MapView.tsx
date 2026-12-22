@@ -1,5 +1,5 @@
 import { useI18n } from '../../i18n.tsx';
-import { useEffect, useRef, type ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import type { AdventureMap } from '../../adventure/types.ts';
 import { NODE_ICON, NODE_LABEL } from './nodeInfo.ts';
 
@@ -10,12 +10,6 @@ interface MapViewProps {
 
 export function MapView({map,available,visited,position,questTargets=[],onChoose}:MapViewProps):ReactElement{
  const {t}=useI18n();
- const mapRef=useRef<HTMLDivElement>(null);
- const availableKey=available.join(',');
- useEffect(()=>{
-  const first=mapRef.current?.querySelector<HTMLButtonElement>('button[data-available="true"]');
-  first?.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'});
- },[availableKey]);
  const nodes=Object.values(map.nodes);
  const ordered=[...nodes].sort((a,b)=>b.floor-a.floor||a.lane-b.lane);
  const explored=nodes.filter(node=>visited.includes(node.id)||node.id===position);
@@ -28,7 +22,16 @@ export function MapView({map,available,visited,position,questTargets=[],onChoose
   if(map.actId.includes('void'))return n<3?'🌌':'🪨';
   return n<3?'🌲':n<5?'🌿':'⛰️';
  };
- return <div ref={mapRef} style={{display:'grid',position:'relative',gridTemplateColumns:'repeat('+map.lanes+',minmax(0,1fr))',gridTemplateRows:'repeat('+(map.floors+1)+',minmax(64px,auto))',gap:0,padding:0,borderRadius:14,background:'linear-gradient(160deg,#163c39,#243044)',border:'1px solid #78958b',overflow:'hidden'}} aria-label={t('World map')}>
+ return <div style={{display:'flex',flexDirection:'column',gap:12}}>
+  <div className="fantasy-panel" style={{display:'flex',flexWrap:'wrap',gap:8,alignItems:'center'}}>
+   <strong>{t('Choose a connected path')}</strong>
+   {available.map(id=>{const node=map.nodes[id]; if(!node)return null;
+    return <button key={id} type="button" className="fantasy-btn fantasy-btn--primary" onClick={()=>onChoose(id)}>
+      {NODE_ICON[node.type]} {t(NODE_LABEL[node.type])} · {node.lane+1}
+    </button>;
+   })}
+  </div>
+  <div style={{display:'grid',position:'relative',gridTemplateColumns:'repeat('+map.lanes+',minmax(0,1fr))',gridTemplateRows:'repeat('+(map.floors+1)+',minmax(64px,auto))',gap:0,padding:0,borderRadius:14,background:'linear-gradient(160deg,#163c39,#243044)',border:'1px solid #78958b',overflow:'hidden'}} aria-label={t('World map')}>
   <svg aria-hidden="true" viewBox={'0 0 '+map.lanes+' '+(map.floors+1)} preserveAspectRatio="none" style={{position:'absolute',inset:0,width:'100%',height:'100%',zIndex:0,pointerEvents:'none'}}>
    {ordered.map(node=>node.next.map(nextId=>{
     const next=map.nodes[nextId];if(!next)return null;
@@ -56,5 +59,5 @@ export function MapView({map,available,visited,position,questTargets=[],onChoose
     <span style={{fontSize:10,lineHeight:1.15,overflowWrap:'anywhere'}}>{label}</span>
    </button>;
   })}
- </div>;
+ </div></div>;
 }
