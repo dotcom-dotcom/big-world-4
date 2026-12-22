@@ -3,7 +3,7 @@ import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
 import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
 import { validateBattleDeck } from '../engine/combat/validateCombatData.ts';
 import { useI18n } from '../i18n.tsx';
-import { useState, type ReactElement } from 'react';
+import { useState, useEffect, type ReactElement } from 'react';
 import { ADVENTURE_ACTS, REST_HEAL } from '../adventure/config.ts';
 import {
   acceptCourierQuest, courierQuestReady, claimCourierQuest, acceptRangerQuest, claimRangerQuest, rangerQuestProgress, bountyProgress, claimBounty, adventureEventStory, discoveryOptions, resolveDiscovery, useAdventureTactic, nextAct, chooseNode, endTurn, leaveBattle, leaveNode, newSession, playHandCard, reachableNodes, nodeRewardCards, resolveNodeChoice, type Session,
@@ -47,9 +47,33 @@ function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
   return newSession(freshSeed(), owned, deck);
 }
 
+const RUN_KEY = 'eternal_deck_adventure_session_v1';
+function restoreSession(owned: Readonly<Record<string, number>>): Session | null {
+  try {
+    const raw = localStorage.getItem(RUN_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as Session;
+    if (!saved || !['map', 'node', 'battle', 'over'].includes(saved.kind) ||
+        !saved.run || !saved.run.map?.nodes || !Array.isArray(saved.run.runDeck) ||
+        !Array.isArray(saved.run.visited) || !Number.isFinite(saved.run.hp)) return null;
+    const store = loadDeckStore();
+    const selected = store.decks.find(d => d.id === store.activeDeckId);
+    if (!selected || selected.cardIds.some((id, i, ids) =>
+      ids.slice(0, i + 1).filter(x => x === id).length > (owned[id] ?? 0))) return null;
+    if (saved.kind === 'battle' && (!saved.battle || !saved.enemy)) return null;
+    return saved;
+  } catch { return null; }
+}
+
 export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: AdventureScreenProps): ReactElement {
   const { t } = useI18n();
-  const [session, setSession] = useState<Session | null>(() => prepareRun(ownedQuantities));
+  const [session, setSession] = useState<Session | null>(() => restoreSession(ownedQuantities) ?? prepareRun(ownedQuantities));
+  useEffect(() => {
+    try {
+      if (session) localStorage.setItem(RUN_KEY, JSON.stringify(session));
+      else localStorage.removeItem(RUN_KEY);
+    } catch { /* Storage unavailable; current run remains playable. */ }
+  }, [session]);
   const [notice, setNotice] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const [showRunDeck, setShowRunDeck] = useState(false);
