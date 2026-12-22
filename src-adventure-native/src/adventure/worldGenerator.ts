@@ -56,6 +56,7 @@ export function generateWorld(seed:number,act:ActConfig):AdventureMap{
  }
 
 
+ const adjacentTo=(node:MapNode):MapNode[]=>[
   ...node.next.map(nextId=>nodes[nextId]).filter((value):value is MapNode=>Boolean(value)),
   ...Object.values(nodes).filter(other=>other.next.includes(node.id)),
  ];
