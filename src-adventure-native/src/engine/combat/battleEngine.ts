@@ -446,7 +446,7 @@ export function createBattle(setup: BattleSetup): BattleState {
   if (actualDeck.length !== expectedDeck.length || actualDeck.some((id, index) => id !== expectedDeck[index])) {
     throw new Error('Shuffle function must return an exact permutation of the input deck.');
   }
-  const openingHandSize = setup.openingHand ?? OPENING_HAND_SIZE;
+  const openingHandSize = setup.openingHand ?? Math.min(OPENING_HAND_SIZE, shuffled.length);
   if (!Number.isInteger(openingHandSize) || openingHandSize < 0 || openingHandSize > MAX_HAND_SIZE || openingHandSize > shuffled.length) {
     throw new Error('Opening hand size must be an integer from 0 to 10.');
   }
