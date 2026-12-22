@@ -421,7 +421,7 @@ export function createBattle(setup: BattleSetup): BattleState {
   // Validate the cards used by this run, not unrelated collection entries.
   const runIds = new Set(setup.deck);
   const runCards = setup.cards.filter(card => runIds.has(card.id));
-  const cardsValidation = validateCardDefinitions(runCards);
+  const cardsValidation = validateCardDefinitions(runCards, setup.cards);
   if (!cardsValidation.valid) {
     throw new Error(`Invalid run cards: ${cardsValidation.issues.map((item) => item.message).join('; ')}`);
   }
@@ -492,7 +492,7 @@ export function playCard(
   const next = structuredClone(state) as BattleState;
   const catalogueValidation = validateCardDefinitions(cards.filter(card =>
     state.hand.includes(card.id) || state.drawPile.includes(card.id) || state.discardPile.includes(card.id) ||
-    state.activePowers.some(power => power.card.id === card.id)));
+    state.activePowers.some(power => power.card.id === card.id)), cards);
   if (!catalogueValidation.valid) return { state: next, played: false, cancelledByFreeze: false, reason: 'Invalid run cards: ' + catalogueValidation.issues.map(issue => issue.message).join('; ') };
   if (next.phase !== 'player_action' || next.result) return { state: next, played: false, cancelledByFreeze: false, reason: 'Not the player action phase.' };
   if (next.playerActionSkipped) return { state: next, played: false, cancelledByFreeze: false, reason: 'Player is Stunned and cannot play cards this turn.' };
