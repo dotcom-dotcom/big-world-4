@@ -14,7 +14,6 @@ import { MapView } from '../components/adventure/MapView.tsx';
 import { NODE_ICON, NODE_LABEL } from '../components/adventure/nodeInfo.ts';
 import { ScreenHeader } from '../components/common/ScreenHeader.tsx';
 import { recordDailyActivity } from '../engine/dailyMissions.ts';
-import { COMBO_RECIPES } from '../engine/combat/comboCatalogue.ts';
 import { loadDiscoveredCombos, recordDiscoveredCombo } from '../engine/combat/comboBookStorage.ts';
 import { ComboBookModal } from '../components/adventure/ComboBookModal.tsx';
 
