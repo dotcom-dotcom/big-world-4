@@ -39,7 +39,23 @@ export function generateWorld(seed:number,act:ActConfig):AdventureMap{
    .filter(nextId=>Boolean(nodes[nextId]));
  }
 
- const adjacentTo=(node:MapNode):MapNode[]=>[
+ // Keep a branching route network, not a fully connected grid. Preserve at least
+ // one incoming edge per room and one outgoing edge per room.
+ for(let floor=0;floor<floors-1;floor+=1){
+  const row=Object.values(nodes).filter(node=>node.floor===floor);
+  const nextRow=Object.values(nodes).filter(node=>node.floor===floor+1);
+  const incoming=new Map(nextRow.map(node=>[node.id,row.filter(parent=>parent.next.includes(node.id)).length]));
+  const edges=row.flatMap(node=>node.next.map(target=>({node,target,order:rng()}))).sort((a,b)=>a.order-b.order);
+  for(const {node,target} of edges){
+   if(node.next.length<=1||(incoming.get(target)??0)<=1)continue;
+   if(node.next.length>2||rng()<0.48){
+    node.next=node.next.filter(id=>id!==target);
+    incoming.set(target,(incoming.get(target)??0)-1);
+   }
+  }
+ }
+
+
   ...node.next.map(nextId=>nodes[nextId]).filter((value):value is MapNode=>Boolean(value)),
   ...Object.values(nodes).filter(other=>other.next.includes(node.id)),
  ];
