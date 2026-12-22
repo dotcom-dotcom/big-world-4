@@ -29,7 +29,7 @@ export function startRun(input: StartRunInput): RunState {
   if (!Number.isInteger(maxHp) || maxHp < 1) throw new Error('Run max HP must be a positive integer.');
   const map = generateWorld(input.seed, input.config ?? ACT_I_PROVISIONAL);
   return {
-    seed: input.seed, actId: map.actId, map, position: null, pending: null, visited: [],
+    seed: input.seed, actId: map.actId, map, position: map.startNodeIds[0] ?? null, pending: null, visited: map.startNodeIds.slice(0, 1),
     runDeck: [...input.deck], hp: maxHp, maxHp, status: 'active', enemiesDefeated: 0,
   };
 }
