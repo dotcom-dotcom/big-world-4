@@ -49,12 +49,12 @@ function advancePity(old:PityCounters,rarity:RarityType):PityCounters{
  if(RARITY_RANK[rarity]>=1)n.rare=0;if(RARITY_RANK[rarity]>=2)n.epic=0;if(RARITY_RANK[rarity]>=3)n.legendary=0;if(RARITY_RANK[rarity]>=4)n.mythic=0;return n;
 }
 export interface PullResult {save:ShopSave;card:CardDefinitionV1;convertedToShards:number;pity:PityCounters;}
-export function summonCard(banner:BannerFamily,current:ShopSave):PullResult{
+export function summonCard(banner:BannerFamily,current:ShopSave,starterOwned:Readonly<Record<string,number>>={}):PullResult{
  const save=normalizeSave(current);const pity=save.pityCounters[banner];const forced=guaranteedRarity(pity);const rarity=forced??rollRarity();
- const pool=cardDefinitionsV1.filter(c=>c.rarity===rarity && (banner==='featured' ? c.id.startsWith('xmas-') : !c.id.startsWith('xmas-')));const eligible=pool.filter(c=>(save.recruitedCards[c.id]??0)<COPY_CAP[c.rarity]);
+ const pool=cardDefinitionsV1.filter(c=>c.rarity===rarity && (banner==='featured' ? c.id.startsWith('xmas-') : !c.id.startsWith('xmas-')));const eligible=pool.filter(c=>(save.recruitedCards[c.id]??0)+(starterOwned[c.id]??0)<COPY_CAP[c.rarity]);
  const chosenPool=eligible.length?eligible:pool.length?pool:cardDefinitionsV1.filter(c=>c.rarity==='common');
  const card=chosenPool[Math.floor(Math.random()*chosenPool.length)];
- const duplicate=(save.recruitedCards[card.id]??0)>=COPY_CAP[card.rarity];const shards=duplicate?SHARD_VALUE[card.rarity]:0;
+ const duplicate=(save.recruitedCards[card.id]??0)+(starterOwned[card.id]??0)>=COPY_CAP[card.rarity];const shards=duplicate?SHARD_VALUE[card.rarity]:0;
  const nextPity=advancePity(pity,card.rarity);const record:SummonRecord={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,cardId:card.id,cardName:card.name,rarity:card.rarity,banner,timestamp:Date.now(),convertedToShards:shards};
  const next:ShopSave={...save,cardShards:save.cardShards+shards,recruitedCards:duplicate?save.recruitedCards:{...save.recruitedCards,[card.id]:(save.recruitedCards[card.id]??0)+1},pityCounters:{...save.pityCounters,[banner]:nextPity},summonHistory:[record,...save.summonHistory].slice(0,100)};
  return{save:next,card,convertedToShards:shards,pity:nextPity};
