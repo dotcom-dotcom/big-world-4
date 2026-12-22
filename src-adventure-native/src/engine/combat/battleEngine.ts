@@ -559,7 +559,8 @@ export function endPlayerTurn(
 ): BattleState {
   const next = structuredClone(state) as BattleState;
   if (next.phase !== 'player_action' || next.result) return next;
-  const catalogueValidation = validateCardDefinitions(cards);
+  const runIds = new Set([...state.hand, ...state.drawPile, ...state.discardPile, ...state.activePowers.map(power => power.card.id)]);
+  const catalogueValidation = validateCardDefinitions(cards.filter(card => runIds.has(card.id)), cards);
   const enemyValidation = validateEnemyDefinitions([enemy]);
   if (!catalogueValidation.valid || !enemyValidation.valid || enemy.id !== next.enemyId) {
     throw new Error('Battle turn received an invalid or mismatched card catalogue/enemy definition.');
