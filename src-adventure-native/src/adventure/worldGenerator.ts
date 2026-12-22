@@ -56,6 +56,13 @@ export function generateWorld(seed:number,act:ActConfig):AdventureMap{
  }
 
 
+ // Allow wider forward choices without allowing travel to an earlier floor.
+ for(const node of Object.values(nodes)){
+  if(node.floor===0||node.floor>=floors-1)continue;
+  const options=[-2,2].map(delta=>id(node.floor+1,node.lane+delta)).filter(target=>Boolean(nodes[target])&&!node.next.includes(target));
+  for(const target of options)if(rng()<0.42)node.next.push(target);
+ }
+
  const adjacentTo=(node:MapNode):MapNode[]=>[
   ...node.next.map(nextId=>nodes[nextId]).filter((value):value is MapNode=>Boolean(value)),
   ...Object.values(nodes).filter(other=>other.next.includes(node.id)),
