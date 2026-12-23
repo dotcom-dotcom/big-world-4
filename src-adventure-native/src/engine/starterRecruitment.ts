@@ -83,7 +83,7 @@ export function loadStarterProgress(): StarterProgress {
 }
 
 export function saveStarterProgress(progress: StarterProgress): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { /* Keep recruitment playable when storage is unavailable. */ }
 }
 
 function weightedRarity(weights: Partial<Record<RarityType, number>>, available: readonly OwnedCard[]): RarityType | null {
