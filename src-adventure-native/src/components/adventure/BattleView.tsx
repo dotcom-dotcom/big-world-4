@@ -1,5 +1,5 @@
 import { AdventureCardEffects } from '../cards/AdventureCardEffects.tsx';
-import { fireCardCutout } from '../cards/FireScorchedEdge.tsx';
+import { fireCardCutout, FireScorchedEdge } from '../cards/FireScorchedEdge.tsx';
 import { EnemyPortrait } from './EnemyPortrait.tsx';
 import './battle-scene.css';
 import { useI18n } from '../../i18n.tsx';
@@ -266,6 +266,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <button key={`${id}-${index}`} type="button" disabled={locked || !verdict.ok} onClick={() => playCardWithAnimation(card)} title={verdict.ok ? undefined : verdict.reason}
               style={card.element === 'fire' ? { clipPath: fireCardCutout(card.rarity) } : undefined}
               data-rarity={card.rarity} className={`adv-card adv-card--${card.element}${verdict.ok ? '' : ' adv-card--dim'}`}>
+              {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
               <span className="adv-card__cost">{card.energyCost}</span>
               <span className="adv-card__art" style={{position:"relative", display:"block", overflow:"hidden"}}><AdventureCardEffects element={card.element} rarity={card.rarity} /><CardArtwork cardId={card.id} cardName={card.name} /></span>
               <span className="adv-card__name">{card.name}</span>
