@@ -215,3 +215,44 @@
   .adv-battle.adv-battle--cinematic .adv-hand-row { gap: 6px; }
   .adv-battle--cinematic .adv-hand-row .adv-deck-button { max-width: 76px; }
 }
+
+/* Hit feedback is attached to the enemy panel, not the card preview. */
+.adv-enemy { position: relative; }
+.adv-hit-fx {
+  --hit: #ffdd99; --hit-core: #fff8dc;
+  position: absolute; z-index: 8; pointer-events: none;
+  left: 50%; top: 24%; width: min(70%, 260px); height: 110px;
+  transform: translate(-50%, -50%); overflow: visible;
+}
+.adv-hit-fx--fire { --hit: #ff5620; --hit-core: #ffe582; }
+.adv-hit-fx--water { --hit: #26baff; --hit-core: #d6fbff; }
+.adv-hit-fx--lightning { --hit: #9471ff; --hit-core: #f5f2ff; }
+.adv-hit-fx--nature { --hit: #69d744; --hit-core: #e4ffac; }
+.adv-hit-fx--earth { --hit: #bd854d; --hit-core: #ffe0a2; }
+.adv-hit-fx--light { --hit: #ffcf45; --hit-core: #fffde1; }
+.adv-hit-fx--dark { --hit: #8734c9; --hit-core: #e6baff; }
+.adv-hit-fx i {
+  position:absolute; left: 12%; top: 43%; width: 76%; height: 10px;
+  background: linear-gradient(90deg,transparent,var(--hit-core) 22%,var(--hit) 70%,transparent);
+  border-radius: 50%; box-shadow: 0 0 18px var(--hit);
+  opacity:0; animation: adv-hit-slash .42s ease-out both;
+}
+.adv-hit-fx i:nth-child(1) { --angle: -32deg; }
+.adv-hit-fx i:nth-child(2) { --angle: 28deg; animation-delay: .06s; }
+.adv-hit-fx i:nth-child(3) { --angle: -12deg; animation-delay: .12s; }
+.adv-hit-fx b {
+  position:absolute; inset: 12%; border-radius:50%;
+  background: radial-gradient(ellipse,var(--hit-core),var(--hit) 22%,transparent 65%);
+  opacity:0; animation: adv-hit-flash .38s ease-out both;
+}
+@keyframes adv-hit-slash {
+  0% { opacity:0; transform:rotate(var(--angle)) scaleX(.15); }
+  25% { opacity:1; transform:rotate(var(--angle)) scaleX(1); }
+  100% { opacity:0; transform:rotate(var(--angle)) scaleX(1.2); }
+}
+@keyframes adv-hit-flash {
+  0% { opacity:0; transform:scale(.3); }
+  25% { opacity:.9; }
+  100% { opacity:0; transform:scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) { .adv-hit-fx { display:none; } }
