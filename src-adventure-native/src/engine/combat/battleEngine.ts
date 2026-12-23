@@ -511,6 +511,8 @@ export function playCard(
   next.energy.energy -= card.energyCost;
   next.cardsCommittedThisTurn += 1;
   next.hand.splice(handIndex, 1);
+  // A cancelled attack must not replay the previous card's minigame result.
+  next.lastMinigame = undefined;
 
   if (card.cardType === 'attack' && (next.player.statuses.freeze?.stacks ?? 0) > 0) {
     removeStatus(next.player, 'freeze', 1);
@@ -519,7 +521,6 @@ export function playCard(
   }
 
   const map = getCardMap(cards);
-  next.lastMinigame = undefined;
   for (const effect of card.effects) {
     resolveEffect(next, effect, 'player', map);
     if (next.result || next.enemy.hp <= 0) break;
