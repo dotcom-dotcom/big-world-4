@@ -219,6 +219,9 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
                 {discoveryOptions(session).map(option => <button key={option.action} type="button" className="fantasy-btn fantasy-btn--primary" disabled={option.disabled} onClick={() => apply(resolveDiscovery(session, option.action))}>{t(option.label)}</button>)}
                 <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => apply(resolveNodeChoice(session, 'leave'))}>{t('Continue')}</button>
               </div>
+            </> : node.type === 'empty' ? <>
+              <p>{t('A quiet stretch of road. Nothing happens here.')}</p>
+              <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(leaveNode(session))}>{t('Continue')}</button>
             </> : node.type === 'rest' ? <>
               <p>{t("You rest by a quiet campfire and recover")} {REST_HEAL} HP {t('(never above your maximum).')}</p>
               <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(leaveNode(session))}>{t("Rest and continue")}</button>
@@ -245,7 +248,7 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       {session.kind === 'over' && (
         <div className="fantasy-panel fantasy-panel--gold adv-node-panel">
           <h2>{run.status === 'victory' ? '👑 ' + t('Act conquered!') : '💀 ' + t('Your run has ended')}</h2>
-          <p>{run.status === 'victory' ? `${t('You defeated the boss with')} ${run.hp} HP ${t('left.')}` : `${t('You fell after clearing')} ${run.visited.length - 1} ${t('node(s).')}`}</p>
+          <p>{run.status === 'victory' ? `${t('You defeated the boss with')} ${run.hp} HP ${t('left.')}` : `${t('You fell after clearing')} ${Math.max(0, run.visited.length - 1)} ${t('node(s).')}`}</p>
           <div className="adv-actions">
             {run.status === 'victory' && ADVENTURE_ACTS.findIndex(a => a.id === run.actId) < ADVENTURE_ACTS.length - 1 &&
               <button type="button" className="fantasy-btn fantasy-btn--primary" onClick={() => apply(nextAct(session))}>{t("Continue to next act")}</button>}
