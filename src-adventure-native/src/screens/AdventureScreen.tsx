@@ -89,6 +89,14 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
   }, [session]);
   const [notice, setNotice] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  useEffect(() => {
+    if (!confirmReset) return;
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setConfirmReset(false); }
+    };
+    window.addEventListener('keydown', cancel, true);
+    return () => window.removeEventListener('keydown', cancel, true);
+  }, [confirmReset]);
   const [showRunDeck, setShowRunDeck] = useState(false);
   const [showComboBook, setShowComboBook] = useState(false);
   const [discoveredCombos, setDiscoveredCombos] = useState<string[]>(() => loadDiscoveredCombos());
