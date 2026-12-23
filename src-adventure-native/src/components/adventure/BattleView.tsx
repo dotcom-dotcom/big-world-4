@@ -114,6 +114,14 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
 export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onTactic, onLeave }: BattleViewProps): ReactElement {
   const { t } = useI18n();
   const [deckOpen, setDeckOpen] = useState(false);
+  useEffect(() => {
+    if (!deckOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setDeckOpen(false); }
+    };
+    window.addEventListener('keydown', close, true);
+    return () => window.removeEventListener('keydown', close, true);
+  }, [deckOpen]);
   const [deckTab, setDeckTab] = useState<'all' | 'draw' | 'discard'>('all');
   const [castingCard, setCastingCard] = useState<CardDefinitionV1 | null>(null);
   const playTimer = useRef<number | null>(null);
