@@ -107,13 +107,13 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
   const newRun = (): void => { setNotice(''); setConfirmReset(false); setSession(prepareRun(ownedQuantities)); };
-  const finishingBattle = useRef(false);
+  const rewardedBattles = useRef(new WeakSet<Extract<Session, { kind: 'battle' }>['battle']>());
   if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} subtitle={t("Choose your deck")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
   const run = session.run;
   const finishBattle = (finished: Extract<Session, { kind: 'battle' }>): void => {
-    if (finishingBattle.current || !finished.battle.result) return;
+    if (rewardedBattles.current.has(finished.battle) || !finished.battle.result) return;
     const next = leaveBattle(finished);
-    finishingBattle.current = true;
+    rewardedBattles.current.add(finished.battle);
     if (finished.battle.result === 'victory') {
       const node = finished.run.pending ? finished.run.map.nodes[finished.run.pending] : undefined;
       onEarnCoins(node?.type === 'boss' ? 500 : node?.type === 'elite' ? 200 : 75);
@@ -122,7 +122,6 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       if (node?.type === 'boss') recordDailyActivity('bossDefeats');
     }
     apply(next);
-    finishingBattle.current = false;
   };
 
   return (
