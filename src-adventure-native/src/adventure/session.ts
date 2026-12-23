@@ -79,7 +79,8 @@ export function playHandCard(session: Session, cardId: string): PlayOutcome {
     if (after.player.hp > battle.player.hp) lines.push(`You heal ${after.player.hp - battle.player.hp} HP.`);
     if (after.player.hp < battle.player.hp) lines.push(`You lose ${battle.player.hp - after.player.hp} HP.`);
     const mini = after.lastMinigame;
-    if (mini && JSON.stringify(mini) !== JSON.stringify(battle.lastMinigame)) {
+    // playCard clears the previous result before resolving this card.
+    if (mini) {
       lines.push(mini.kind === 'dice'
         ? 'Dice roll: ' + mini.rolls.join(' + ') + ' = ' + mini.total + '.'
         : 'Coin flip: ' + mini.face + '.');
