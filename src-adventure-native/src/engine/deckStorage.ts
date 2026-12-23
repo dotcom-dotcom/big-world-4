@@ -11,7 +11,7 @@ export function loadDeckStore():DeckStore {
  const activeDeckId=typeof candidate.activeDeckId==='string'&&decks.some(d=>d.id===candidate.activeDeckId)?candidate.activeDeckId:decks[0]?.id??null;
  return {decks,activeDeckId}; } catch {return {decks:[],activeDeckId:null};}
 }
-export function saveDeckStore(store:DeckStore):void {localStorage.setItem(KEY,JSON.stringify(store));}
+export function saveDeckStore(store:DeckStore):void {try {localStorage.setItem(KEY,JSON.stringify(store));} catch {/* Keep the current session playable if storage is unavailable. */}}
 export function getDeckCardCounts(ids:readonly string[]):Map<string,number>{const m=new Map<string,number>();ids.forEach(id=>m.set(id,(m.get(id)??0)+1));return m;}
 export function canAddCard(id:string,rarity:RarityType,ids:readonly string[],owned:number):boolean{return ids.length<MAX_DECK_BUILDER_SIZE&&(getDeckCardCounts(ids).get(id)??0)<Math.min(owned,RARITY_COPY_LIMITS[rarity]);}
 export function validateDeck(ids:readonly string[],rarities:ReadonlyMap<string,RarityType>,owned:ReadonlyMap<string,number>):string[]{const errors:string[]=[];if(ids.length>MAX_DECK_BUILDER_SIZE)errors.push(`Deck cannot contain more than ${MAX_DECK_BUILDER_SIZE} cards.`);for(const [id,count] of getDeckCardCounts(ids)){const rarity=rarities.get(id);if(!rarity)errors.push(`Unknown card: ${id}.`);else if(count>Math.min(owned.get(id)??0,RARITY_COPY_LIMITS[rarity]))errors.push(`${id} exceeds its copy limit.`);}return errors;}
