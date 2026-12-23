@@ -1,3 +1,4 @@
+import { fireCardCutout, FireScorchedEdge } from '../components/cards/FireScorchedEdge.tsx';
 import { CardArtwork } from '../components/cards/CardArtwork.tsx';
 import { AdventureCardEffects } from '../components/cards/AdventureCardEffects.tsx';
 import { loadDeckStore } from '../engine/deckStorage.ts';
@@ -227,7 +228,8 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
                 {nodeRewardCards(session).map(card => <button key={card.id} type="button" className="fantasy-btn adv-reward-card"
                   disabled={node.type === 'shop' && run.hp <= 3}
                   onClick={() => apply(resolveNodeChoice(session, 'reward', card.id))}>
-                  <span className="adv-card__art" style={{position:'relative', display:'block', overflow:'hidden', width:'100%', maxWidth:120, margin:'0 auto'}}>
+                  <span className="adv-card__art" style={{position:'relative', display:'block', overflow:'hidden', width:'100%', maxWidth:120, margin:'0 auto', ...(card.element === 'fire' ? { clipPath: fireCardCutout(card.rarity) } : {})}}>
+                    {card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}
                     <AdventureCardEffects element={card.element} rarity={card.rarity} />
                     <CardArtwork cardId={card.id} cardName={card.name} />
                   </span>
