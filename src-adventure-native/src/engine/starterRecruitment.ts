@@ -62,9 +62,7 @@ export function loadStarterProgress(): StarterProgress {
     const recoveredQuantities = quantitiesFromOpenedPacks(openedPacks);
     // Older saves included an extra automatic starter deck. Reconstruct the
     // recruitment inventory from the actual pack results once for those saves.
-    const ownedQuantities = value.starterDeckGranted === true
-      ? { ...recoveredQuantities }
-      : { ...storedQuantities };
+    const ownedQuantities = { ...storedQuantities };
     for (const [id, count] of Object.entries(recoveredQuantities)) {
       ownedQuantities[id] = Math.max(ownedQuantities[id] ?? 0, count);
     }
