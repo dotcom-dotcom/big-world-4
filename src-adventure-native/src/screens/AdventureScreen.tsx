@@ -56,11 +56,13 @@ function restoreSession(owned: Readonly<Record<string, number>>): Session | null
     if (!saved || !['map', 'node', 'battle', 'over'].includes(saved.kind) ||
         !saved.run || !saved.run.map?.nodes || !Array.isArray(saved.run.runDeck) ||
         !Array.isArray(saved.run.visited) || !Number.isFinite(saved.run.hp)) return null;
-    const store = loadDeckStore();
-    const selected = store.decks.find(d => d.id === store.activeDeckId);
-    if (!selected || selected.cardIds.some((id, i, ids) =>
-      ids.slice(0, i + 1).filter(x => x === id).length > (owned[id] ?? 0))) return null;
-    if (saved.kind === 'battle' && (!saved.battle || !saved.enemy)) return null;
+    // A run owns a snapshot of its deck, including temporary reward cards.
+    // Changing the selected deck outside Adventure must not invalidate it.
+    if (!validateBattleDeck(saved.run.runDeck, cardDefinitionsV1).valid) return null;
+    if (saved.kind === 'battle' && (!saved.battle || !saved.enemy ||
+        saved.run.pending === null || !saved.run.map.nodes[saved.run.pending] ||
+        saved.battle.enemyId !== saved.enemy.id)) return null;
+    if (saved.kind === 'node' && (saved.run.pending === null || !saved.run.map.nodes[saved.run.pending])) return null;
     return saved;
   } catch { return null; }
 }
@@ -103,9 +105,13 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
 
   const apply = (next: Session): void => { setNotice(''); setSession(next); };
   const newRun = (): void => { setNotice(''); setConfirmReset(false); setSession(prepareRun(ownedQuantities)); };
+  const finishingBattle = useRef(false);
   if (!session) return <section className="adv-screen"><ScreenHeader title={t("Adventure Mode")} subtitle={t("Choose your deck")} onBack={onBack} /><div className="fantasy-panel adv-node-panel"><p>{t("Choose a valid deck using only cards you own before starting an adventure.")}</p><button type="button" className="fantasy-btn" onClick={onBack}>{t("Main menu")}</button></div></section>;
   const run = session.run;
   const finishBattle = (finished: Extract<Session, { kind: 'battle' }>): void => {
+    if (finishingBattle.current || !finished.battle.result) return;
+    const next = leaveBattle(finished);
+    finishingBattle.current = true;
     if (finished.battle.result === 'victory') {
       const node = finished.run.pending ? finished.run.map.nodes[finished.run.pending] : undefined;
       onEarnCoins(node?.type === 'boss' ? 500 : node?.type === 'elite' ? 200 : 75);
@@ -113,7 +119,8 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
       if (node?.type === 'elite') recordDailyActivity('eliteDefeats');
       if (node?.type === 'boss') recordDailyActivity('bossDefeats');
     }
-    apply(leaveBattle(finished));
+    apply(next);
+    finishingBattle.current = false;
   };
 
   return (
