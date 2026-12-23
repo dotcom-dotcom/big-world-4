@@ -58,7 +58,11 @@ function AppContent(): ReactElement {
   useEffect(() => { saveSettings(settings); }, [settings]);
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && activeScreen !== 'menu') setActiveScreen('menu');
+      if (event.key === 'Escape' && !event.defaultPrevented && activeScreen !== 'menu') {
+        // Dialogs must close before leaving the current screen.
+        if (document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')) return;
+        setActiveScreen('menu');
+      }
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);

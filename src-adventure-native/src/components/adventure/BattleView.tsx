@@ -114,6 +114,14 @@ function Bar({ value, max, kind }: { value: number; max: number; kind: 'enemy' |
 export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndTurn, onTactic, onLeave }: BattleViewProps): ReactElement {
   const { t } = useI18n();
   const [deckOpen, setDeckOpen] = useState(false);
+  useEffect(() => {
+    if (!deckOpen) return;
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setDeckOpen(false); }
+    };
+    window.addEventListener('keydown', close, true);
+    return () => window.removeEventListener('keydown', close, true);
+  }, [deckOpen]);
   const [deckTab, setDeckTab] = useState<'all' | 'draw' | 'discard'>('all');
   const [castingCard, setCastingCard] = useState<CardDefinitionV1 | null>(null);
   const playTimer = useRef<number | null>(null);
@@ -239,7 +247,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={locked || session.tacticUsed || battle.player.hp >= battle.player.maxHp} onClick={() => onTactic('recover')}>✚ {t('Recover')} +3 HP</button>
           </div>
         </div>
-        <div className="adv-energy-hint">{t('Unused energy carries to the next turn (up to 4 bonus).')}</div>
+        <div className="adv-energy-hint">{t('Energy resets each turn. Unused energy expires.')}</div>
         <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
