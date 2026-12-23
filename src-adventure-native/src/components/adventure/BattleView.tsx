@@ -179,6 +179,12 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
   const intent = getCurrentEnemyIntent(battle, enemy);
   const attackTotal = intent.effects.reduce((sum, effect) => sum + (effect.kind === 'damage' ? effect.amount * effect.hits : 0), 0);
   const over = battle.result !== undefined;
+  const [showResult, setShowResult] = useState(false);
+  useEffect(() => {
+    if (!battle.result) { setShowResult(false); return; }
+    const timer = window.setTimeout(() => setShowResult(true), 550);
+    return () => window.clearTimeout(timer);
+  }, [battle.result]);
   const activeCombo = battle.lastCombo?.turn === battle.turn ? COMBO_RECIPES.find(combo => combo.id === battle.lastCombo?.id) : undefined;
   const locked = over || battle.playerActionSkipped || castingCard !== null;
 
@@ -301,7 +307,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
       {!over && <div className="adv-actions"><button type="button" className="fantasy-btn fantasy-btn--primary" disabled={castingCard !== null} onClick={onEndTurn}>{t("End Turn")}</button></div>}
 
 
-      {over && (
+      {over && showResult && (
         <div className="adv-overlay" role="dialog" aria-modal="true">
           <div className="fantasy-panel fantasy-panel--gold adv-overlay__box">
             <h2>{battle.result === 'victory' ? t('Victory!') : t('Defeated')}</h2>
