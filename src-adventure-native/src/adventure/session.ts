@@ -122,7 +122,7 @@ export function nodeRewardCards(session: Session): CardDefinitionV1[] {
   const pool = cardDefinitionsV1.filter(card =>
     validateBattleDeck([...deck, card.id], cardDefinitionsV1).valid);
   if (!pool.length) return [];
-  const offset = (session.run.seed + session.run.visited.length * 7) % pool.length;
+  const offset = ((session.run.seed + session.run.visited.length * 7) % pool.length + pool.length) % pool.length;
   return Array.from({ length: Math.min(3, pool.length) }, (_, i) => pool[(offset + i) % pool.length]);
 }
 
