@@ -1,3 +1,5 @@
+import { CardArtwork } from '../components/cards/CardArtwork.tsx';
+import { AdventureCardEffects } from '../components/cards/AdventureCardEffects.tsx';
 import { loadDeckStore } from '../engine/deckStorage.ts';
 import { cardDefinitionsV1 } from '../data/cardCatalogue.ts';
 import { STARTER_DECK_IDS } from '../data/starterDeck.ts';
@@ -226,7 +228,11 @@ export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: Advent
                 {nodeRewardCards(session).map(card => <button key={card.id} type="button" className="fantasy-btn adv-reward-card"
                   disabled={node.type === 'shop' && run.hp <= 3}
                   onClick={() => apply(resolveNodeChoice(session, 'reward', card.id))}>
-                  <strong>{card.name}</strong><span>{card.effectText}</span>
+                  <span className="adv-card__art" style={{position:'relative', display:'block', overflow:'hidden', width:'100%', maxWidth:120, margin:'0 auto'}}>
+                    <AdventureCardEffects element={card.element} rarity={card.rarity} />
+                    <CardArtwork cardId={card.id} cardName={card.name} />
+                  </span>
+                  <strong>{card.name}</strong><span>{t(card.effectText)}</span>
                 </button>)}
               </div>
               <button type="button" className="fantasy-btn fantasy-btn--ghost" onClick={() => apply(resolveNodeChoice(session, 'leave'))}>{t('Continue')}</button>

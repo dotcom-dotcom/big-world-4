@@ -220,7 +220,8 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
         {castingCard ? (
           <div className={`adv-cast-preview adv-cast-preview--${castingCard.element}`}>
             <SummonElement element={castingCard.element} />
-            <div className="adv-cast-preview__card" data-rarity={castingCard.rarity}>
+            <div className="adv-cast-preview__card" data-rarity={castingCard.rarity} style={castingCard.element === 'fire' ? { clipPath: fireCardCutout(castingCard.rarity), position: 'relative' } : undefined}>
+              {castingCard.element === 'fire' && <FireScorchedEdge rarity={castingCard.rarity} />}
               <span style={{position:"relative", display:"block", overflow:"hidden"}}><AdventureCardEffects element={castingCard.element} rarity={castingCard.rarity} /><CardArtwork cardId={castingCard.id} cardName={castingCard.name} /></span>
               <strong>{castingCard.name}</strong>
             </div>
@@ -285,7 +286,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           <div className="adv-row">{([ ['all', 'All', session.run.runDeck], ['draw', 'Draw', battle.drawPile], ['discard', 'Discard', battle.discardPile] ] as const).map(([tab, label, cards]) => <button type="button" key={tab} className="fantasy-btn" aria-pressed={deckTab === tab} onClick={() => setDeckTab(tab)}>{t(label)} ({cards.length})</button>)}</div>
           <div className="adv-deck-grid">{(deckTab === 'all' ? session.run.runDeck : deckTab === 'draw' ? battle.drawPile : battle.discardPile).map((id, index) => {
             const card = cardDefinitionsV1.find(c => c.id === id);
-            return card ? <div key={`${id}-${index}`} className={`adv-card adv-card--${card.element}`}><span className="adv-card__cost">{card.energyCost}</span><span className="adv-card__art" style={{position:"relative",display:"block",overflow:"hidden"}}><AdventureCardEffects element={card.element} rarity={card.rarity} /><CardArtwork cardId={card.id} cardName={card.name} /></span><span className="adv-card__name">{card.name}</span><span className="adv-card__text">{t(card.effectText)}</span></div> : null;
+            return card ? <div key={`${id}-${index}`} className={`adv-card adv-card--${card.element}`} data-rarity={card.rarity} style={card.element === 'fire' ? { clipPath: fireCardCutout(card.rarity) } : undefined}>{card.element === 'fire' && <FireScorchedEdge rarity={card.rarity} />}<span className="adv-card__cost">{card.energyCost}</span><span className="adv-card__art" style={{position:"relative",display:"block",overflow:"hidden"}}><AdventureCardEffects element={card.element} rarity={card.rarity} /><CardArtwork cardId={card.id} cardName={card.name} /></span><span className="adv-card__name">{card.name}</span><span className="adv-card__text">{t(card.effectText)}</span></div> : null;
           })}</div>
         </section>
       </div>}
