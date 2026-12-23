@@ -51,7 +51,7 @@ function prepareRun(owned: Readonly<Record<string, number>>): Session | null {
 }
 
 const RUN_KEY = 'eternal_deck_adventure_session_v1';
-function restoreSession(owned: Readonly<Record<string, number>>): Session | null {
+function restoreSession(): Session | null {
   try {
     const raw = localStorage.getItem(RUN_KEY);
     if (!raw) return null;
@@ -72,7 +72,7 @@ function restoreSession(owned: Readonly<Record<string, number>>): Session | null
 
 export function AdventureScreen({ ownedQuantities, onBack, onEarnCoins }: AdventureScreenProps): ReactElement {
   const { t } = useI18n();
-  const [session, setSession] = useState<Session | null>(() => restoreSession(ownedQuantities) ?? prepareRun(ownedQuantities));
+  const [session, setSession] = useState<Session | null>(() => restoreSession() ?? prepareRun(ownedQuantities));
   useEffect(() => {
     try {
       if (session) localStorage.setItem(RUN_KEY, JSON.stringify(session));
