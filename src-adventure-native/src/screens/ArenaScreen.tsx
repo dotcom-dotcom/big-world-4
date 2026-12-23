@@ -70,6 +70,10 @@ export function ArenaScreen({onBack}:{onBack:()=>void}) {
   },[room?.room]);
   const leave=async()=>{if(roomRef.current)await action('/leave',{room:roomRef.current.room});};
   const back=()=>{if(roomRef.current){void leave().then(()=>{if(!roomRef.current)onBack();});}else onBack();};
+  useEffect(()=>{
+    const keydown=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented){event.preventDefault();if(!busyRef.current)back();}};
+    window.addEventListener('keydown',keydown);return ()=>window.removeEventListener('keydown',keydown);
+  });
   const id=token.current.split('.')[0];
   const players=room?Object.entries(room.players):[];
   return <section className="adv-screen">
