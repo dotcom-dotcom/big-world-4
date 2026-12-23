@@ -405,6 +405,7 @@ function beginPlayerTurn(state: BattleState, cards: ReadonlyMap<string, CardDefi
   state.lastPlayedElement = undefined;
   state.comboTriggeredThisTurn = false;
   state.lastCombo = undefined;
+  state.lastMinigame = undefined;
   resolveRegeneration(state.player);
   emit(state, 'player_turn_start', 'player');
   drainPowerQueue(state, cards);
