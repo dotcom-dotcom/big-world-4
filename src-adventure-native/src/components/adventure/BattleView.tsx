@@ -134,7 +134,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
 
   // Combat feedback follows the actual resolved state, including enemy turns.
   const previous = useRef({ enemy: battle.enemy.hp, player: battle.player.hp, enemyBlock: battle.enemy.block, playerBlock: battle.player.block });
-  const [impacts, setImpacts] = useState<{ side: 'enemy' | 'player'; amount: number; kind: 'damage' | 'heal' | 'block'; key: number }[]>([]);
+  const [impacts, setImpacts] = useState<{ side: 'enemy' | 'player'; amount: number; kind: 'damage' | 'heal' | 'block'; key: number; element?: string }[]>([]);
   const impactId = useRef(0);
   const enemyPanel = useRef<HTMLElement>(null);
   const playerPanel = useRef<HTMLElement>(null);
@@ -159,7 +159,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
           shake.id = 'hp-hit';
         }
       }
-      if (delta) next.push({ side, amount: Math.abs(delta), kind: delta < 0 ? 'damage' : 'heal', key: ++impactId.current });
+      if (delta) next.push({ side, amount: Math.abs(delta), kind: delta < 0 ? 'damage' : 'heal', element: side === 'enemy' ? castingCard?.element : undefined, key: ++impactId.current });
       if (block > 0) next.push({ side, amount: block, kind: 'block', key: ++impactId.current });
     }
     previous.current = after;
@@ -193,6 +193,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
     <div className="adv-battle adv-battle--cinematic">
       <section ref={enemyPanel} className="fantasy-panel adv-enemy">
         {impactView('enemy')}
+        {impacts.filter(hit => hit.side === 'enemy' && hit.kind === 'damage').map(hit => <div key={hit.key} className={`adv-hit-fx adv-hit-fx--${hit.element ?? 'physical'}`} aria-hidden="true"><i/><i/><i/><b/></div>)}
         <div className="adv-enemy-stage">
           <div className="adv-enemy-card">
             <EnemyPortrait id={enemy.id} />
@@ -248,7 +249,7 @@ export function BattleView({ session, battle, enemy, log, notice, onPlay, onEndT
             <button type="button" className="fantasy-btn fantasy-btn--ghost" disabled={locked || session.tacticUsed || battle.player.hp >= battle.player.maxHp} onClick={() => onTactic('recover')}>✚ {t('Recover')} +3 HP</button>
           </div>
         </div>
-        <div className="adv-energy-hint">{t('Energy resets each turn. Unused energy expires.')}</div>
+        <div className="adv-energy-hint">{t('Gain 3 energy each turn. Unused energy carries over (max 6).')}</div>
         <div className="adv-piles">{t('Draw')} {battle.drawPile.length} · {t('Discard')} {battle.discardPile.length}</div>
         {battle.playerActionSkipped && !over && <div className="adv-notice">{t('You are Stunned and cannot play cards this turn.')}</div>}
       </section>
