@@ -399,8 +399,8 @@ function beginPlayerTurn(state: BattleState, cards: ReadonlyMap<string, CardDefi
   if (state.result) return;
   state.phase = 'player_action';
   state.player.block = 0;
-  // Each player turn starts with fresh base energy; unused energy expires.
-  state.energy = createTurnEnergy();
+  // Carry unused mana into the next turn, up to the six-mana cap.
+  state.energy = createTurnEnergy(state.energy.energy);
   state.cardsCommittedThisTurn = 0;
   state.lastPlayedElement = undefined;
   state.comboTriggeredThisTurn = false;
