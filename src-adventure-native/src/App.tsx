@@ -58,7 +58,7 @@ function AppContent(): ReactElement {
   useEffect(() => { saveSettings(settings); }, [settings]);
   useEffect(() => {
     const handleGlobalKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !event.defaultPrevented && activeScreen !== 'menu') {
+      if (event.key === 'Escape' && !event.defaultPrevented && activeScreen !== 'menu' && activeScreen !== 'arena') {
         // Dialogs must close before leaving the current screen.
         if (document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')) return;
         setActiveScreen('menu');
