@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { cardDefinitionsV1, type CardDefinitionV1 } from '../../data/cardCatalogue.ts';
 import { RARITY_LABELS } from '../../engine/cardRules.ts';
 import { useI18n } from '../../i18n.tsx';
@@ -23,6 +23,13 @@ function countRunCards(cardIds: readonly string[]): DeckEntry[] {
 export function AdventureDeckModal({ cardIds, onClose }: AdventureDeckModalProps): ReactElement {
   const { t } = useI18n();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); }
+    };
+    window.addEventListener('keydown', close, true);
+    return () => window.removeEventListener('keydown', close, true);
+  }, [onClose]);
   const entries = countRunCards(cardIds);
   const selected = entries.find(entry => entry.card.id === selectedId) ?? entries[0];
   const elementName = (element: string) => t(element.charAt(0).toUpperCase() + element.slice(1));
